@@ -4,12 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0891b2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DHLRzcOIPX0b3upeKi5kYZT9MddhRQFcqE5DNWeECG8=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-X6kJ8Ak9YE0bZet/VIXw+FU+ttxppabKkeYCteI3YWU=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'">
 <title>ورشة العريش</title>
 <meta name="description" content="ورشة العريش — انشر طلبك وتواصل مع صنايعي كهرباء أو سباكة أو نجارة في العريش.">
 <link rel="canonical" href="https://warshaelarish-source.github.io/Warsha-El-Arish/">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ورشة العريش">
 <meta property="og:title" content="ورشة العريش">
 <meta property="og:description" content="انشر طلبك وتواصل مع صنايعي في العريش.">
 <meta property="og:type" content="website">
@@ -1179,6 +1183,9 @@ document.addEventListener("click", ev => dispatch("data-act", ev));
 document.addEventListener("change", ev => dispatch("data-change", ev));
 document.addEventListener("input", ev => dispatch("data-input", ev));
 document.addEventListener("submit", ev => dispatch("data-submit", ev));
+
+/* تسجيل Service Worker لتشغيل الموقع كتطبيق PWA */
+if("serviceWorker" in navigator){ window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); }); }
 </script>
 </body>
 </html>
