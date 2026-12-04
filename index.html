@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0891b2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lhZ0+cHc7txO8ZBNtSL3XajzlVt1GN42SwnYfcvU51g=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
-<title>ورشة العريش | صنايعية في أي وقت</title>
-<meta name="description" content="ورشة العريش — انشر طلبك واتواصل مع صنايعي كهرباء أو سباكة أو نجارة في العريش.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DHLRzcOIPX0b3upeKi5kYZT9MddhRQFcqE5DNWeECG8=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>ورشة العريش</title>
+<meta name="description" content="ورشة العريش — انشر طلبك وتواصل مع صنايعي كهرباء أو سباكة أو نجارة في العريش.">
 <link rel="canonical" href="https://warshaelarish-source.github.io/Warsha-El-Arish/">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<meta property="og:title" content="ورشة العريش | صنايعية في أي وقت">
-<meta property="og:description" content="انشر طلبك واتواصل مع صنايعي في العريش.">
+<meta property="og:title" content="ورشة العريش">
+<meta property="og:description" content="انشر طلبك وتواصل مع صنايعي في العريش.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://warshaelarish-source.github.io/Warsha-El-Arish/">
@@ -193,9 +193,62 @@ body.in-chat #tabbar{display:none}
 .star.on{color:#f59e0b}
 .req.unread{background:#ecfeff;border:1.5px solid rgba(8,145,178,.4)}
 @media (min-width:700px){#s-chat{max-width:760px;margin:0 auto;width:100%}}
+
+/* ====== أيقونات SVG (بدل الإيموجي) ====== */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:1.15em;height:1.15em;fill:currentColor;flex-shrink:0;vertical-align:-.22em;margin-inline-end:.35em}
+.i.nm{margin:0}
+.i.st{color:#f59e0b}
+.back .i{margin:0}
+.cat .ic{display:flex;justify-content:center}
+.cat .ic .i{width:1em;height:1em;margin:0}
+.c-el{color:#d97706}.c-pl{color:#0891b2}.c-ca{color:#b45309}
+.stat b .i{width:1.15em;height:1.15em;margin:0;color:var(--pri)}
+.empty .big .i{width:1em;height:1em;margin:0;color:#94a3b8}
+#tabbar .ic{display:flex}
+#tabbar .i{width:1em;height:1em;margin:0}
+#bell{display:flex;align-items:center;justify-content:center;color:var(--dark)}
+#bell .i{width:22px;height:22px;margin:0}
+.eye{color:var(--mut);display:flex;align-items:center}
+.eye .i{margin:0}
+.send{display:flex;align-items:center;justify-content:center}
+.send .i{margin:0;width:20px;height:20px}
+.star .i{width:1em;height:1em;margin:0}
+.rt{font-weight:700}
+.bub small .i{margin:0 .25em;width:1.1em;height:1.1em}
+.badge .i{width:1em;height:1em;vertical-align:-.17em}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;font-weight:800;flex:none;margin-top:5px}
+
+/* ====== مودال + حذف الحساب + إبلاغ/حظر ====== */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.md-bg{position:absolute;inset:0;background:rgba(15,23,42,.55)}
+.md-box{position:relative;background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;outline:0;animation:fade .2s ease}
+@media (min-width:700px){.modal{align-items:center}.md-box{border-radius:22px;max-width:460px}}
+.md-box h2{margin-bottom:6px}
+.md-p{line-height:1.9;margin:6px 0 14px;font-size:14px;color:#334155}
+.md-box .btn{margin-top:10px}
+.btn-danger{background:#fff;border:1.5px solid var(--bad);color:var(--bad)}
+.btn-dsolid{background:var(--bad);color:#fff;box-shadow:0 6px 16px rgba(220,38,38,.3)}
+.btn-dsolid:disabled{opacity:.45;box-shadow:none}
+.danger{margin-top:28px;padding:16px;border:1.5px solid #fecaca;background:#fef2f2;border-radius:16px}
+.danger h3{color:#991b1b;margin-bottom:4px}
+.danger .btn{margin-top:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:700;line-height:1.7;cursor:pointer;color:#334155}
+.chk input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--bad)}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;font-weight:700;font-size:14px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--pri);flex:none}
+.opt:has(input:checked){border-color:var(--pri);background:#ecfeff;color:var(--pri)}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;background:#f8fafc;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px;text-align:start;color:var(--dark)}
+.menu-item.bad{color:var(--bad)}
+.menu-item .i{width:22px;height:22px;margin:0}
+.icon-btn{flex:none;width:40px;height:40px;border:0;background:#f1f5f9;border-radius:50%;color:#334155;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn .i{width:22px;height:22px;margin:0}
+.blocked-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7ed;border-top:1px solid #fed7aa;padding:12px 14px;font-size:13px;font-weight:700;color:#9a3412;line-height:1.7}
+.blocked-bar .btn-s{flex:none;padding:9px 14px}
 </style>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-home" viewBox="0 0 24 24"><path d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3"/></symbol><symbol id="i-req" viewBox="0 0 24 24"><path d="m14.1 9 .9.9L5.9 19H5v-.9zm3.6-6c-.2 0-.5.1-.7.3l-1.8 1.8 3.7 3.8L20.7 7c.4-.4.4-1 0-1.4l-2.3-2.3c-.2-.2-.5-.3-.7-.3m-3.6 3.2L3 17.2V21h3.8l11-11.1zM7 2v3h3v2H7v3H5V7H2V5h3V2z"/></symbol><symbol id="i-post" viewBox="0 0 24 24"><path d="M12 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-4h3l5 4V4zm3 7.6L13 14H4v-4h9l2-1.6zm6.5-3.6c0 1.71-.96 3.26-2.5 4V8c1.53.75 2.5 2.3 2.5 4"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1M7 7h10V5h2v14H5V5h2zm5 10v-2h5v2zm0-6V9h5v2zm-4 1V9H7V8h2v4zm1.25 2c.41 0 .75.34.75.75 0 .2-.08.39-.21.52L8.12 17H10v1H7v-.92L9 15H7v-1z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2zM4 4v13.17L5.17 16H20V4zm2 3h12v2H6zm0 4h9v2H6z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"/></symbol><symbol id="i-jobs" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.25 1.44 12.53.64 11 1.2c-.86.3-1.5.96-1.82 1.8H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm10 4H7V9h10zm-2 4H7v-2h8z"/></symbol><symbol id="i-hat" viewBox="0 0 24 24"><path d="M9.87 12.15 9 6.46a9.9 9.9 0 0 1 6 0l-.87 5.69c-.07.49-.5.85-1 .85h-2.27a1 1 0 0 1-.99-.85M22 16c0-.79-.47-1.5-1.2-1.83A9.08 9.08 0 0 0 17 8.5l-1.76 4.84c-.14.4-.52.66-.94.66H9.7c-.42 0-.8-.26-.94-.66L7 8.5a9.09 9.09 0 0 0-3.8 5.66C2.47 14.5 2 15.2 2 16l6.45 1.84c.36.1.73.16 1.1.16h4.88c.37 0 .74-.06 1.1-.16z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4"/></symbol><symbol id="i-saw" viewBox="0 0 24 24"><path d="M20 15s-1.4 1.3 1.1 2l-2.8 2.8h-2.8s-1.9-.1-.5 2.2h-4l-2-2s-1.3-1.4-2 1.1l-2.8-2.8v-2.8s.1-1.9-2.2-.5v-4l2-2s1.4-1.3-1.2-1.9l2.8-2.9h2.9s1.9.1.5-2.2h4l2 2s1.3 1.4 2-1.2l2.8 2.8v2.9s-.1 1.9 2.2.5v4zm-6-3a2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></symbol><symbol id="i-star-o" viewBox="0 0 24 24"><path d="m12 15.39-3.76 2.27.99-4.28-3.32-2.88 4.38-.37L12 6.09l1.71 4.04 4.38.37-3.32 2.88.99 4.28M22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 21h4c0 1.1-.9 2-2 2s-2-.9-2-2m11-2v1H3v-1l2-2v-6c0-3.1 2-5.8 5-6.7V4c0-1.1.9-2 2-2s2 .9 2 2v.3c3 .9 5 3.6 5 6.7v6zm-4-8c0-2.8-2.2-5-5-5s-5 2.2-5 5v7h10z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m2 21 21-9L2 3v7l15 2-15 2z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M.41 13.41 6 19l1.41-1.42L1.83 12m20.41-6.42L11.66 16.17 7.5 12l-1.43 1.41L11.66 19l12-12M18 7l-1.41-1.42-6.35 6.35 1.42 1.41z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 5.27 3.28 4 20 20.72 18.73 22l-3.08-3.08c-1.15.38-2.37.58-3.65.58-5 0-9.27-3.11-11-7.5.69-1.76 1.79-3.31 3.19-4.54zM12 9a3 3 0 0 1 3 3 3 3 0 0 1-.17 1L11 9.17A3 3 0 0 1 12 9m0-4.5c5 0 9.27 3.11 11 7.5a11.8 11.8 0 0 1-4 5.19l-1.42-1.43A9.86 9.86 0 0 0 20.82 12 9.82 9.82 0 0 0 12 6.5c-1.09 0-2.16.18-3.16.5L7.3 5.47c1.44-.62 3.03-.97 4.7-.97M3.18 12A9.82 9.82 0 0 0 12 17.5c.69 0 1.37-.07 2-.21L11.72 15A3.064 3.064 0 0 1 9 12.28L5.6 8.87c-.99.85-1.82 1.91-2.42 3.13"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M12 16a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2m0-6a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="m12.36 6 .4 2H18v6h-3.36l-.4-2H7V6zM14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6"/></symbol><symbol id="i-block" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 1 12 12 12 12 0 0 1-12 12A12 12 0 0 1 0 12 12 12 0 0 1 12 0m0 2A10 10 0 0 0 2 12c0 2.4.85 4.6 2.26 6.33L18.33 4.26A10 10 0 0 0 12 2m0 20a10 10 0 0 0 10-10c0-2.4-.85-4.6-2.26-6.33L5.67 19.74A10 10 0 0 0 12 22"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 6.5A2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7m0 2a5 5 0 0 0-5 5c0 1 0 3 5 9.71C17 12 17 10 17 9a5 5 0 0 0-5-5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M12 12h5v5h-5zm7-9h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 2v2H5V5zM5 19V9h14v10z"/></symbol><symbol id="i-deal" viewBox="0 0 24 24"><path d="M21.71 8.71c1.25-1.25.68-2.71 0-3.42l-3-3c-1.26-1.25-2.71-.68-3.42 0L13.59 4H11C9.1 4 8 5 7.44 6.15L3 10.59v4l-.71.7c-1.25 1.26-.68 2.71 0 3.42l3 3c.54.54 1.12.74 1.67.74.71 0 1.36-.35 1.75-.74l2.7-2.71H15c1.7 0 2.56-1.06 2.87-2.1 1.13-.3 1.75-1.16 2-2C21.42 14.5 22 13.03 22 12V9h-.59zM20 12c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-4.41l-3.28 3.28c-.31.29-.49.12-.6.01l-2.99-2.98c-.29-.31-.12-.49-.01-.6L5 15.41v-4l2-2V11c0 1.21.8 3 3 3s3-1.79 3-3h7zm.29-4.71L18.59 9H11v2c0 .45-.19 1-1 1s-1-.55-1-1V8c0-.46.17-2 2-2h3.41l2.28-2.28c.31-.29.49-.12.6-.01l2.99 2.98c.29.31.12.49.01.6"/></symbol><symbol id="i-cash" viewBox="0 0 24 24"><path d="M3 6h18v12H3zm9 3a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3M7 8a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2v-4a2 2 0 0 1-2-2z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M22 12v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h3.17A3 3 0 0 1 6 5a3 3 0 0 1 3-3c1 0 1.88.5 2.43 1.24v-.01L12 4l.57-.77v.01C13.12 2.5 14 2 15 2a3 3 0 0 1 3 3 3 3 0 0 1-.17 1H21a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1M4 20h7v-8H4zm16 0v-8h-7v8zM9 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m6 0a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M3 8v2h8V8zm10 0v2h8V8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M5 19v-2h3.13a4.13 4.13 0 0 0 1.27 2m9.6 0h-4.4a4.13 4.13 0 0 0 1.27-2H19m0-2h-5v1a2 2 0 0 1-4 0v-1H5V5h14Z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3zM7 6h10v13H7zm2 2v9h2V8zm4 0v9h2V8z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></symbol></svg>
 <div class="phone">
 
 <!-- ============ HOME ============ -->
@@ -204,19 +257,19 @@ body.in-chat #tabbar{display:none}
     <div class="logo"><img class="brand-ic" src="logo.png" alt="" width="34" height="34"><span>ورشة العريش</span></div>
     <h1>محتاج صنايعي<br>في العريش؟</h1>
     <p>انشر طلبك والصنايعية المناسبين هيتواصلوا معاك.</p>
-    <button class="cta" type="button" data-act="goRequest">⚡ انشر طلبك دلوقتي</button>
+    <button class="cta" type="button" data-act="goRequest"><svg class="i" aria-hidden="true"><use href="#i-post"/></svg>انشر طلبك دلوقتي</button>
   </div>
   <div class="stats">
-    <div class="stat"><b>🆓</b><span>الطلب مجاني</span></div>
-    <div class="stat"><b>💵</b><span>الدفع بعد الشغل</span></div>
-    <div class="stat"><b>📍</b><span>داخل العريش</span></div>
+    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></b><span>الطلب مجاني</span></div>
+    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg></b><span>الدفع بعد الشغل</span></div>
+    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></b><span>داخل العريش</span></div>
   </div>
   <div class="sec">
-    <div class="sec-h"><h2>الأقسام</h2><span class="mut" style="font-size:12px">وأقسام تانية قريب 🔜</span></div>
+    <div class="sec-h"><h2>الأقسام</h2><span class="mut" style="font-size:12px">وأقسام تانية قريب</span></div>
     <div class="cats">
-      <button class="cat" type="button" data-act="quickRequest" data-arg="كهرباء"><div class="ic">⚡</div><b>كهرباء</b><small>أعطال وتأسيس</small></button>
-      <button class="cat" type="button" data-act="quickRequest" data-arg="سباكة"><div class="ic">🔧</div><b>سباكة</b><small>أعطال وتأسيس</small></button>
-      <button class="cat" type="button" data-act="quickRequest" data-arg="نجارة"><div class="ic">🪚</div><b>نجارة</b><small>أبواب وأثاث</small></button>
+      <button class="cat" type="button" data-act="quickRequest" data-arg="كهرباء"><div class="ic c-el"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></div><b>كهرباء</b><small>أعطال وتأسيس</small></button>
+      <button class="cat" type="button" data-act="quickRequest" data-arg="سباكة"><div class="ic c-pl"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></div><b>سباكة</b><small>أعطال وتأسيس</small></button>
+      <button class="cat" type="button" data-act="quickRequest" data-arg="نجارة"><div class="ic c-ca"><svg class="i" aria-hidden="true"><use href="#i-saw"/></svg></div><b>نجارة</b><small>أبواب وأثاث</small></button>
     </div>
   </div>
   <div class="sec sec-steps">
@@ -229,9 +282,9 @@ body.in-chat #tabbar{display:none}
     <b class="brand"><img class="brand-ic" src="logo.png" alt="" width="34" height="34"><span>ورشة العريش</span></b>
     <p style="margin-top:8px;font-size:13px">بنساعد أهالي العريش يوصلوا لصنايعي كهرباء وسباكة ونجارة. الطلب مجاني والدفع للصنايعي كاش بعد ما الشغل يخلص.</p>
     <div class="row">
-      <a class="chip" href="https://wa.me/201508207016" target="_blank" rel="noopener">💬 تواصل معنا</a>
-      <button class="chip" type="button" data-act="goJoin">🛠️ انضم كصنايعي</button>
-      <button class="chip" type="button" data-act="showScreen" data-arg="s-privacy">🔒 الخصوصية والشروط</button>
+      <a class="chip" href="https://wa.me/201508207016" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>تواصل معنا</a>
+      <button class="chip" type="button" data-act="goJoin"><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>انضم كصنايعي</button>
+      <button class="chip" type="button" data-act="showScreen" data-arg="s-privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>الخصوصية والشروط</button>
     </div>
     <p style="margin-top:16px;font-size:11px;opacity:.6">© 2026 ورشة العريش — جميع الحقوق محفوظة</p>
   </div>
@@ -240,8 +293,8 @@ body.in-chat #tabbar{display:none}
 <!-- ============ AUTH ============ -->
 <section id="s-auth" class="screen">
   <div class="pad">
-    <button class="back" type="button" data-act="showScreen" data-arg="s-home">→ رجوع</button>
-    <h1 style="margin-bottom:4px">أهلاً بيك 👋</h1>
+    <button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button>
+    <h1 style="margin-bottom:4px">أهلاً بيك</h1>
     <p class="mut" id="auth-msg" style="margin-bottom:16px">ادخل برقم موبايلك وكلمة السر، أو اعمل حساب جديد</p>
     <div class="tabs">
       <button type="button" id="t-login" class="on" data-act="authTab" data-arg="login">دخول</button>
@@ -250,7 +303,7 @@ body.in-chat #tabbar{display:none}
 
     <form class="card" id="f-login" data-submit="doLogin" novalidate>
       <div class="field"><label for="l-phone">رقم الموبايل</label><input class="inp" id="l-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
-      <div class="field"><label for="l-pass">كلمة السر</label><div class="pw"><input class="inp" id="l-pass" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="l-pass">👁️</button></div></div>
+      <div class="field"><label for="l-pass">كلمة السر</label><div class="pw"><input class="inp" id="l-pass" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="l-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <button class="btn btn-pri" id="l-btn" type="submit">دخول</button>
       <div class="or">أو</div>
       <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
@@ -259,19 +312,19 @@ body.in-chat #tabbar{display:none}
     <form class="card hidden" id="f-signup" data-submit="doSignup" novalidate>
       <div class="field"><label>أنا:</label>
         <div class="radio-row">
-          <label><input type="radio" name="s-role" value="customer" checked data-change="roleChange"><span>🙋 عميل</span></label>
-          <label><input type="radio" name="s-role" value="craftsman" data-change="roleChange"><span>🛠️ صنايعي</span></label>
+          <label><input type="radio" name="s-role" value="customer" checked data-change="roleChange"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>عميل</span></label>
+          <label><input type="radio" name="s-role" value="craftsman" data-change="roleChange"><span><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>صنايعي</span></label>
         </div>
       </div>
       <div class="field"><label for="s-name">الاسم بالكامل</label><input class="inp" id="s-name" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
       <div class="field"><label for="s-phone">رقم الموبايل</label><input class="inp" id="s-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
-      <div class="field"><label for="s-pass">كلمة السر</label><div class="pw"><input class="inp" id="s-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل (احفظها كويس)"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="s-pass">👁️</button></div></div>
+      <div class="field"><label for="s-pass">كلمة السر</label><div class="pw"><input class="inp" id="s-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل (احفظها كويس)"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="s-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <div id="craft-fields" class="hidden">
         <div class="field"><label for="s-cat">التخصص</label><select class="inp" id="s-cat"><option>كهرباء</option><option>سباكة</option><option>نجارة</option></select></div>
         <div class="field"><label for="s-area">منطقتك في العريش</label><select class="inp" id="s-area"></select></div>
         <div class="field"><label for="s-exp">سنين الخبرة</label><input class="inp" id="s-exp" inputmode="numeric" maxlength="2" placeholder="مثال: 7"></div>
         <div class="field"><label for="s-bio">نبذة عن شغلك (اختياري)</label><textarea class="inp" id="s-bio" rows="3" maxlength="500"></textarea></div>
-        <p class="mut" style="margin-bottom:12px">⏳ حساب الصنايعي بيتراجع قبل التفعيل، وبعدها تشوف الطلبات.</p>
+        <p class="mut" style="margin-bottom:12px"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>حساب الصنايعي بيتراجع قبل التفعيل، وبعدها تشوف الطلبات.</p>
       </div>
       <button class="btn btn-pri" id="s-btn" type="submit">إنشاء الحساب</button>
       <div class="or">أو</div>
@@ -283,13 +336,13 @@ body.in-chat #tabbar{display:none}
 <!-- ============ COMPLETE PROFILE (Google) ============ -->
 <section id="s-complete" class="screen">
   <div class="pad" style="max-width:660px;margin:0 auto;width:100%">
-    <h1 style="margin-bottom:4px">كمّل بياناتك 📝</h1>
+    <h1 style="margin-bottom:4px">كمّل بياناتك</h1>
     <p class="mut" style="margin-bottom:16px">دخلت بجوجل، محتاجين كام معلومة بس عشان نفتحلك حسابك</p>
     <form class="card" data-submit="completeProfile" novalidate>
       <div class="field"><label>أنا:</label>
         <div class="radio-row">
-          <label><input type="radio" name="c-role" value="customer" checked data-change="cRoleChange"><span>🙋 عميل</span></label>
-          <label><input type="radio" name="c-role" value="craftsman" data-change="cRoleChange"><span>🛠️ صنايعي</span></label>
+          <label><input type="radio" name="c-role" value="customer" checked data-change="cRoleChange"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>عميل</span></label>
+          <label><input type="radio" name="c-role" value="craftsman" data-change="cRoleChange"><span><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>صنايعي</span></label>
         </div>
       </div>
       <div class="field"><label for="c-name">الاسم بالكامل</label><input class="inp" id="c-name" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
@@ -299,7 +352,7 @@ body.in-chat #tabbar{display:none}
         <div class="field"><label for="c-area">منطقتك في العريش</label><select class="inp" id="c-area"></select></div>
         <div class="field"><label for="c-exp">سنين الخبرة</label><input class="inp" id="c-exp" inputmode="numeric" maxlength="2" placeholder="مثال: 7"></div>
         <div class="field"><label for="c-bio">نبذة عن شغلك (اختياري)</label><textarea class="inp" id="c-bio" rows="3" maxlength="500"></textarea></div>
-        <p class="mut" style="margin-bottom:12px">⏳ حساب الصنايعي بيتراجع قبل التفعيل، وبعدها تشوف الطلبات.</p>
+        <p class="mut" style="margin-bottom:12px"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>حساب الصنايعي بيتراجع قبل التفعيل، وبعدها تشوف الطلبات.</p>
       </div>
       <button class="btn btn-pri" id="c-btn" type="submit">حفظ وإكمال</button>
       <button class="btn btn-ghost" type="button" data-act="logout">إلغاء وتسجيل خروج</button>
@@ -310,30 +363,30 @@ body.in-chat #tabbar{display:none}
 <!-- ============ REQUEST ============ -->
 <section id="s-request" class="screen">
   <div class="pad">
-    <button class="back" type="button" data-act="showScreen" data-arg="s-home">→ رجوع</button>
-    <h1 style="margin-bottom:4px">انشر طلبك 📝</h1>
+    <button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button>
+    <h1 style="margin-bottom:4px">انشر طلبك</h1>
     <p class="mut" style="margin-bottom:16px">اكتب طلبك بالتفصيل عشان الصنايعي يوصلك جاهز</p>
     <div class="guide">
       <h3>إيه اللي هيحصل بعد ما تنشر؟</h3>
       <ul>
-        <li><span>1️⃣</span><span>طلبك بيظهر في <b>طلباتي</b> بكل التفاصيل، وتقدر تلغيه في أي وقت.</span></li>
-        <li><span>2️⃣</span><span>الصنايعية المعتمدين في نفس التخصص بيشوفوا الطلب.</span></li>
-        <li><span>3️⃣</span><span>التواصل بيتم في <b>شات جوه الموقع</b>، ورقمك مش بيظهر لأي صنايعي.</span></li>
+        <li><span class="num">1</span><span>طلبك بيظهر في <b>طلباتي</b> بكل التفاصيل، وتقدر تلغيه في أي وقت.</span></li>
+        <li><span class="num">2</span><span>الصنايعية المعتمدين في نفس التخصص بيشوفوا الطلب.</span></li>
+        <li><span class="num">3</span><span>التواصل بيتم في <b>شات جوه الموقع</b>، ورقمك مش بيظهر لأي صنايعي.</span></li>
       </ul>
     </div>
     <form class="card" data-submit="submitRequest" novalidate>
-      <div class="field"><label for="q-cat">1️⃣ نوع الشغل</label>
+      <div class="field"><label for="q-cat">نوع الشغل</label>
         <select class="inp" id="q-cat">
-          <optgroup label="⚡ كهرباء"><option>كهرباء — أعطال وأسلاك</option><option>كهرباء — تأسيس وتشطيب</option><option>كهرباء — لوحات وأجهزة</option><option>كهرباء — تركيب سخانات وأجهزة</option></optgroup>
-          <optgroup label="🔧 سباكة"><option>سباكة — أعطال وتسريبات</option><option>سباكة — تأسيس</option><option>سباكة — سخانات مياه</option><option>سباكة — أطقم حمامات ومطابخ</option></optgroup>
-          <optgroup label="🪚 نجارة"><option>نجارة — أبواب وشبابيك</option><option>نجارة — غرف وأثاث</option><option>نجارة — مطابخ خشبية</option><option>نجارة — تصليح وصيانة</option></optgroup>
+          <optgroup label="كهرباء"><option>كهرباء — أعطال وأسلاك</option><option>كهرباء — تأسيس وتشطيب</option><option>كهرباء — لوحات وأجهزة</option><option>كهرباء — تركيب سخانات وأجهزة</option></optgroup>
+          <optgroup label="سباكة"><option>سباكة — أعطال وتسريبات</option><option>سباكة — تأسيس</option><option>سباكة — سخانات مياه</option><option>سباكة — أطقم حمامات ومطابخ</option></optgroup>
+          <optgroup label="نجارة"><option>نجارة — أبواب وشبابيك</option><option>نجارة — غرف وأثاث</option><option>نجارة — مطابخ خشبية</option><option>نجارة — تصليح وصيانة</option></optgroup>
         </select>
       </div>
-      <div class="field"><label for="q-area">2️⃣ المكان (العريش)</label><select class="inp" id="q-area"></select></div>
-      <div class="field"><label for="q-details">3️⃣ تفاصيل الشغل</label>
+      <div class="field"><label for="q-area">المكان (العريش)</label><select class="inp" id="q-area"></select></div>
+      <div class="field"><label for="q-details">تفاصيل الشغل</label>
         <textarea class="inp" id="q-details" rows="4" maxlength="1000" placeholder="مثال: السخان بيسرّب مياه ومحتاج حد يشوفه النهاردة"></textarea>
       </div>
-      <button class="btn btn-pri" id="q-btn" type="submit">📣 انشر طلبك</button>
+      <button class="btn btn-pri" id="q-btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-post"/></svg>انشر طلبك</button>
     </form>
   </div>
 </section>
@@ -341,7 +394,7 @@ body.in-chat #tabbar{display:none}
 <!-- ============ MY REQUESTS ============ -->
 <section id="s-myreq" class="screen">
   <div class="pad">
-    <h1 style="margin-bottom:4px">طلباتي 📋</h1>
+    <h1 style="margin-bottom:4px">طلباتي</h1>
     <p class="mut" style="margin-bottom:16px">كل الطلبات اللي نشرتها</p>
     <div id="myreq-list"></div>
   </div>
@@ -350,7 +403,7 @@ body.in-chat #tabbar{display:none}
 <!-- ============ JOBS (craftsman) ============ -->
 <section id="s-jobs" class="screen">
   <div class="pad">
-    <h1 style="margin-bottom:4px">الطلبات 🛠️</h1>
+    <h1 style="margin-bottom:4px">الطلبات</h1>
     <p class="mut" id="jobs-sub" style="margin-bottom:16px"></p>
     <div id="jobs-list"></div>
   </div>
@@ -359,7 +412,7 @@ body.in-chat #tabbar{display:none}
 <!-- ============ ACCOUNT ============ -->
 <section id="s-account" class="screen">
   <div class="pad">
-    <h1 style="margin-bottom:16px">حسابي 👤</h1>
+    <h1 style="margin-bottom:16px">حسابي</h1>
     <div id="acc-box"></div>
   </div>
 </section>
@@ -367,8 +420,8 @@ body.in-chat #tabbar{display:none}
 <!-- ============ PRIVACY ============ -->
 <section id="s-privacy" class="screen">
   <div class="pad legal">
-    <button class="back" type="button" data-act="showScreen" data-arg="s-home">→ رجوع</button>
-    <h1 style="margin-bottom:10px">الخصوصية والشروط 🔒</h1>
+    <button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button>
+    <h1 style="margin-bottom:10px">الخصوصية والشروط</h1>
     <h3>إيه البيانات اللي بنجمعها؟</h3>
     <p>اسمك ورقم موبايلك ومنطقتك وتفاصيل الطلبات اللي بتنشرها. وللصنايعية: التخصص وسنين الخبرة.</p>
     <h3>بنخزنها فين وبنستخدمها في إيه؟</h3>
@@ -376,29 +429,33 @@ body.in-chat #tabbar{display:none}
     <h3>مين يشوف رقمك؟</h3>
     <p>التواصل بيتم بالشات جوه الموقع ورقمك مش بيظهر للصنايعي، إلا لو إنت اديته له بنفسك.</p>
     <h3>حذف البيانات</h3>
-    <p>لو عايز حسابك وبياناتك يتمسحوا، كلمنا من "تواصل معنا".</p>
+    <p>تقدر تحذف حسابك وبياناتك نهائيًا بنفسك من صفحة "حسابي" (زرار "حذف الحساب نهائيًا")، ولو احتجت مساعدة كلمنا من "تواصل معنا".</p>
     <h3>شروط الاستخدام</h3>
     <p>ورشة العريش بتوصّلك بصنايعي، لكن الاتفاق على السعر وتنفيذ الشغل بيتم بينك وبين الصنايعي مباشرة. الدفع كاش للصنايعي بعد ما الشغل يخلص. اتأكد من الشغل قبل ما تدفع.</p>
+    <h3>السلوك داخل المحادثات</h3>
+    <p>التحرش أو الألفاظ المسيئة أو محاولات النصب ممنوعة، وممكن تؤدي لإيقاف الحساب. تقدر تبلّغ عن أي مستخدم أو تحظره من جوه المحادثة، وإحنا بنراجع البلاغات.</p>
   </div>
 </section>
 
-<section id="s-chats" class="screen"><div class="pad"><h1 style="margin-bottom:4px">المحادثات 💬</h1><p class="mut" style="margin-bottom:16px">كل محادثاتك جوه الموقع</p><div id="chats-list" style="max-width:760px"></div></div></section>
+<section id="s-chats" class="screen"><div class="pad"><h1 style="margin-bottom:4px">المحادثات</h1><p class="mut" style="margin-bottom:16px">كل محادثاتك جوه الموقع</p><div id="chats-list" style="max-width:760px"></div></div></section>
 <section id="s-chat" class="screen">
-  <div class="chat-head"><button class="back" style="margin:0" type="button" data-act="showScreen" data-arg="s-chats">→</button><div style="flex:1;min-width:0"><b id="ch-name"></b><div class="mut" id="ch-sub" style="font-size:12px"></div></div><button class="btn-s ok hidden" id="ch-done" type="button" style="flex:none;padding:9px 12px" data-act="finishJob">✅ تم الشغل</button></div>
+  <div class="chat-head"><button class="back" style="margin:0" type="button" data-act="showScreen" data-arg="s-chats" aria-label="رجوع"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><b id="ch-name"></b><div class="mut" id="ch-sub" style="font-size:12px"></div></div><button class="btn-s ok hidden" id="ch-done" type="button" style="flex:none;padding:9px 12px" data-act="finishJob"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>تم الشغل</button><button class="icon-btn" id="ch-menu" type="button" data-act="chatMenu" aria-label="خيارات المحادثة (إبلاغ / حظر)"><svg class="i nm" aria-hidden="true"><use href="#i-more"/></svg></button></div>
   <div class="chat-msgs" id="ch-msgs"></div>
-  <button class="btn btn-pri hidden" id="ch-rate" type="button" style="border-radius:0" data-act="rateCurrent">⭐ قيّم الصنايعي</button>
+  <button class="btn btn-pri hidden" id="ch-rate" type="button" style="border-radius:0" data-act="rateCurrent"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>قيّم الصنايعي</button>
   <p class="hidden mut" id="ch-closed" style="text-align:center;padding:12px;background:#fff"></p>
-  <form class="composer" id="ch-comp" data-submit="sendMsg"><textarea id="ch-in" class="inp" rows="1" maxlength="1000" placeholder="اكتب رسالتك..." data-input="autosize"></textarea><button class="send" type="submit" aria-label="إرسال">➤</button></form>
+  <div class="blocked-bar hidden" id="ch-blocked"><span id="ch-blocked-t"></span><button class="btn-s g hidden" id="ch-unblock" type="button" data-act="unblockUser">إلغاء الحظر</button></div>
+  <form class="composer" id="ch-comp" data-submit="sendMsg"><textarea id="ch-in" class="inp" rows="1" maxlength="1000" placeholder="اكتب رسالتك..." data-input="autosize"></textarea><button class="send" type="submit" aria-label="إرسال"><svg class="i nm" aria-hidden="true"><use href="#i-send"/></svg></button></form>
 </section>
-<section id="s-rate" class="screen"><div class="pad" style="max-width:660px;margin:0 auto;width:100%"><h1 style="margin-bottom:4px">قيّم الصنايعي ⭐</h1><p class="mut" style="margin-bottom:16px">الطلب خلص ✅ — رأيك بيفيد باقي العملاء</p>
+<section id="s-rate" class="screen"><div class="pad" style="max-width:660px;margin:0 auto;width:100%"><h1 style="margin-bottom:4px">قيّم الصنايعي</h1><p class="mut" style="margin-bottom:16px">الطلب خلص — رأيك بيفيد باقي العملاء</p>
 <form class="card" data-submit="submitRate"><h3 id="rt-name" style="text-align:center"></h3><div class="stars" id="rt-stars"></div><div class="field"><label for="rt-txt">تعليق (اختياري)</label><textarea class="inp" id="rt-txt" rows="3" maxlength="500"></textarea></div><button class="btn btn-pri" type="submit">إرسال التقييم</button><button class="btn btn-ghost" type="button" data-act="showScreen" data-arg="s-myreq">تخطي</button></form></div></section>
-<section id="s-notifs" class="screen"><div class="pad" style="max-width:760px;margin:0 auto;width:100%"><button class="back" type="button" data-act="showScreen" data-arg="s-home">→ رجوع</button><div class="sec-h"><h1>الإشعارات 🔔</h1><button class="chip" style="background:#e2e8f0;color:#334155" type="button" data-act="readAll">قراءة الكل</button></div><div id="nt-list"></div></div></section>
+<section id="s-notifs" class="screen"><div class="pad" style="max-width:760px;margin:0 auto;width:100%"><button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button><div class="sec-h"><h1>الإشعارات</h1><button class="chip" style="background:#e2e8f0;color:#334155" type="button" data-act="readAll">قراءة الكل</button></div><div id="nt-list"></div></div></section>
 
 </div>
 
-<button id="bell" class="hidden" type="button" data-act="showScreen" data-arg="s-notifs" aria-label="الإشعارات">🔔<b id="bell-n" class="hidden">0</b></button>
+<button id="bell" class="hidden" type="button" data-act="showScreen" data-arg="s-notifs" aria-label="الإشعارات"><svg class="i nm" aria-hidden="true"><use href="#i-bell"/></svg><b id="bell-n" class="hidden">0</b></button>
 <nav id="tabbar" aria-label="التنقل"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="md-title"><div class="md-bg" data-act="closeModal"></div><div class="md-box" id="md-box" tabindex="-1"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
@@ -411,6 +468,8 @@ const SUPPORT_WA = "201508207016";
 const AREAS = ["حي أول العريش","حي ثاني العريش","حي ثالث العريش","حي رابع العريش","حي السلام","حي النصر","حي الزهور","حي المستقبل","وسط البلد","المنطقة الصناعية","كفر العريش الجديدة","أبو صقل"];
 
 const $ = id => document.getElementById(id);
+// أيقونات SVG ثابتة (من الـ sprite اللي في أول الصفحة) بدل الإيموجي
+const I = (n, c) => '<svg class="i' + (c ? " " + c : "") + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const validPhone = p => /^01[0-9]{9}$/.test(p);
 const AR_DIGITS = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
@@ -425,7 +484,7 @@ const fmtDate = d => new Date(d).toLocaleDateString("ar-EG", {day:"numeric", mon
 function togglePw(id, btn){
   const i = $(id), show = i.type === "password";
   i.type = show ? "text" : "password";
-  btn.textContent = show ? "🙈" : "👁️";
+  btn.innerHTML = show ? I("eyeoff", "nm") : I("eye", "nm");
   btn.setAttribute("aria-label", show ? "إخفاء كلمة السر" : "إظهار كلمة السر");
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),3000)}
@@ -441,11 +500,11 @@ const role = () => profile ? profile.role : null;
 const isCraft = () => role() === "craftsman";
 
 function buildTabs(){
-  const t = [{id:"s-home", ic:"🏠", n:"الرئيسية"}];
-  if(!me) t.push({id:"s-request", ic:"📝", n:"انشر طلبك"}, {id:"s-auth", ic:"👤", n:"دخول"});
-  else if(isCraft()) t.push({id:"s-jobs", ic:"🛠️", n:"الطلبات"}, {id:"s-chats", ic:"💬", n:"المحادثات"}, {id:"s-account", ic:"👤", n:"حسابي"});
-  else t.push({id:"s-request", ic:"📝", n:"انشر طلبك"}, {id:"s-myreq", ic:"📋", n:"طلباتي"}, {id:"s-chats", ic:"💬", n:"المحادثات"}, {id:"s-account", ic:"👤", n:"حسابي"});
-  $("tabbar").innerHTML = t.map(x => `<button type="button" data-t="${x.id}" data-act="showScreen" data-arg="${x.id}"><span class="ic">${x.ic}</span>${x.n}${x.id==="s-chats"?'<i class="dot hidden"></i>':""}</button>`).join("");
+  const t = [{id:"s-home", ic:"home", n:"الرئيسية"}];
+  if(!me) t.push({id:"s-request", ic:"req", n:"انشر طلبك"}, {id:"s-auth", ic:"user", n:"دخول"});
+  else if(isCraft()) t.push({id:"s-jobs", ic:"jobs", n:"الطلبات"}, {id:"s-chats", ic:"chat", n:"المحادثات"}, {id:"s-account", ic:"user", n:"حسابي"});
+  else t.push({id:"s-request", ic:"req", n:"انشر طلبك"}, {id:"s-myreq", ic:"list", n:"طلباتي"}, {id:"s-chats", ic:"chat", n:"المحادثات"}, {id:"s-account", ic:"user", n:"حسابي"});
+  $("tabbar").innerHTML = t.map(x => `<button type="button" data-t="${x.id}" data-act="showScreen" data-arg="${x.id}"><span class="ic">${I(x.ic)}</span>${x.n}${x.id==="s-chats"?'<i class="dot hidden"></i>':""}</button>`).join("");
   markTab(); paintBadges();
 }
 function markTab(){ document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.t === current)); }
@@ -589,7 +648,7 @@ async function completeProfile(e){
   await loadProfile();
   if(!profile) return toast("مقدرناش نحمّل بياناتك، حدّث الصفحة");
   buildTabs();
-  toast(r === "craftsman" ? "تم! حسابك قيد المراجعة ⏳" : "تم إنشاء حسابك 🎉");
+  toast(r === "craftsman" ? "تم! حسابك قيد المراجعة" : "تم إنشاء حسابك");
   const go = afterLogin; afterLogin = null;
   showScreen(go || (isCraft() ? "s-jobs" : "s-home"));
 }
@@ -613,7 +672,7 @@ async function doLogin(e){
   b.disabled = false;
   if(error || !data.session) return toast(authError(error));
   $("l-pass").value = "";
-  toast("أهلاً بيك 👋");
+  toast("أهلاً بيك");
   afterAuth(data.session);
 }
 async function doSignup(e){
@@ -637,7 +696,7 @@ async function doSignup(e){
   if(error) return toast(authError(error));
   if(!data.session) return toast("تم إنشاء الحساب، جرّب تدخل برقم الموبايل وكلمة السر");
   $("s-pass").value = "";
-  toast(r === "craftsman" ? "تم! حسابك قيد المراجعة ⏳" : "تم إنشاء حسابك 🎉");
+  toast(r === "craftsman" ? "تم! حسابك قيد المراجعة" : "تم إنشاء حسابك");
   afterAuth(data.session);
 }
 async function logout(){
@@ -666,12 +725,12 @@ async function submitRequest(e){
   finally { b.disabled = false; } // الزرار مايفضلش مقفول لو حصل استثناء
   if(error) return toast("ماقدرناش ننشر الطلب، جرب تاني");
   $("q-details").value = "";
-  toast("تم نشر طلبك ✅");
+  toast("تم نشر طلبك");
   showScreen("s-myreq");
 }
 
 /* ================= طلباتي (عميل) ================= */
-const STATUS = { open:["b-open","منشور"], cancelled:["b-cancel","ملغي"], closed:["b-ok","✅ تم الشغل"] };
+const STATUS = { open:["b-open","منشور"], cancelled:["b-cancel","ملغي"], closed:["b-ok", '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>تم الشغل'] };
 async function fetchMyRequests(){
   const r = await sb.from("requests").select("*").eq("customer_id", me.id).order("created_at", { ascending:false });
   if(r.error) return null;
@@ -688,16 +747,16 @@ async function loadMyRequests(){
   const box = $("myreq-list");
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
   const list = await fetchMyRequests();
-  if(!list) return box.innerHTML = '<div class="empty"><div class="big">⚠️</div><p>مقدرناش نحمّل طلباتك، حدّث الصفحة</p></div>';
-  if(!list.length) return box.innerHTML = '<div class="empty"><div class="big">📭</div><h3>لسه مفيش طلبات</h3><button class="btn btn-pri" style="margin-top:14px" data-act="showScreen" data-arg="s-request">انشر أول طلب</button></div>';
+  if(!list) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل طلباتك، حدّث الصفحة</p></div>';
+  if(!list.length) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div><h3>لسه مفيش طلبات</h3><button class="btn btn-pri" style="margin-top:14px" data-act="showScreen" data-arg="s-request">انشر أول طلب</button></div>';
   box.innerHTML = list.map(r => {
     const [cls, txt] = STATUS[r.status] || STATUS.open;
     return `<div class="req">
       <div class="top"><b>${esc(r.work_type)}</b><span class="badge ${cls}">${txt}</span></div>
-      <div class="meta">📍 ${esc(r.area)} — 🗓️ ${fmtDate(r.created_at)}</div>
+      <div class="meta">${I("pin")}${esc(r.area)} — ${I("cal")}${fmtDate(r.created_at)}</div>
       <div class="det">${esc(r.details)}</div>
-      <div class="meta">${r.n ? `🤝 تواصل معاك ${r.n} صنايعي` : "⏳ لسه ماحدش تواصل"}</div>
-      <div class="acts">${r.n ? `<button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="showChats">💬 المحادثات</button>` : ""}${r.status === "open" ? `<button class="btn-s bad" type="button" data-id="${esc(r.id)}" data-act="cancelRequest">إلغاء الطلب</button>` : ""}${r.status === "closed" && r.completed_by ? (r.rate ? `<span class="meta">⭐ قيّمت: ${stars(r.rate)}</span>` : `<button class="btn-s ok" type="button" data-r="${esc(r.id)}" data-c="${esc(r.completed_by)}" data-act="rateReq">⭐ قيّم الصنايعي</button>`) : ""}</div>
+      <div class="meta">${r.n ? `${I("deal")}تواصل معاك ${r.n} صنايعي` : `${I("clock")}لسه ماحدش تواصل`}</div>
+      <div class="acts">${r.n ? `<button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="showChats">${I("chat")}المحادثات</button>` : ""}${r.status === "open" ? `<button class="btn-s bad" type="button" data-id="${esc(r.id)}" data-act="cancelRequest">إلغاء الطلب</button>` : ""}${r.status === "closed" && r.completed_by ? (r.rate ? `<span class="meta">${I("star", "st")}قيّمت: ${stars(r.rate)}</span>` : `<button class="btn-s ok" type="button" data-r="${esc(r.id)}" data-c="${esc(r.completed_by)}" data-act="rateReq">${I("star")}قيّم الصنايعي</button>`) : ""}</div>
     </div>`;
   }).join("");
 }
@@ -716,7 +775,7 @@ async function loadJobs(){
   if(!profile) await loadProfile();
   if(!profile || !profile.approved){
     sub.textContent = "";
-    return box.innerHTML = '<div class="empty"><div class="big">⏳</div><h3>حسابك قيد المراجعة</h3><p style="margin-top:6px;line-height:1.9">هنراجع بياناتك ونفعّل حسابك، وبعدها هتشوف الطلبات هنا.</p></div>';
+    return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>حسابك قيد المراجعة</h3><p style="margin-top:6px;line-height:1.9">هنراجع بياناتك ونفعّل حسابك، وبعدها هتشوف الطلبات هنا.</p></div>';
   }
   sub.textContent = "طلبات " + profile.category + " المنشورة";
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
@@ -724,7 +783,7 @@ async function loadJobs(){
     sb.from("requests").select("id,work_type,area,details,created_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false }),
     sb.from("contacts").select("request_id").eq("craftsman_id", me.id)
   ]);
-  if(r.error) return box.innerHTML = '<div class="empty"><div class="big">⚠️</div><p>مقدرناش نحمّل الطلبات، حدّث الصفحة</p></div>';
+  if(r.error) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل الطلبات، حدّث الصفحة</p></div>';
   contacted = new Set((c.data || []).map(x => x.request_id));
   jobs = r.data;
   renderJobs();
@@ -732,15 +791,15 @@ async function loadJobs(){
 function renderJobs(){
   const box = $("jobs-list");
   const list = jobs.filter(j => contacted.has(j.id) || !ignored.has(j.id));
-  if(!list.length) return box.innerHTML = '<div class="empty"><div class="big">📭</div><h3>مفيش طلبات دلوقتي</h3><p>هتظهر هنا أول ما حد ينشر طلب في تخصصك</p></div>';
+  if(!list.length) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div><h3>مفيش طلبات دلوقتي</h3><p>هتظهر هنا أول ما حد ينشر طلب في تخصصك</p></div>';
   box.innerHTML = list.map(j => {
     const done = contacted.has(j.id);
     return `<div class="req">
-      <div class="top"><b>${esc(j.work_type)}</b>${done ? '<span class="badge b-ok">✓ تم التواصل</span>' : ""}</div>
-      <div class="meta">📍 ${esc(j.area)} — 🗓️ ${fmtDate(j.created_at)}</div>
+      <div class="top"><b>${esc(j.work_type)}</b>${done ? '<span class="badge b-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>تم التواصل</span>' : ""}</div>
+      <div class="meta">${I("pin")}${esc(j.area)} — ${I("cal")}${fmtDate(j.created_at)}</div>
       <div class="det">${esc(j.details)}</div>
       <div class="acts">
-        <button class="btn-s ok" type="button" data-id="${esc(j.id)}" data-act="contactJob">${done ? "💬 افتح المحادثة" : "💬 تواصل"}</button>
+        <button class="btn-s ok" type="button" data-id="${esc(j.id)}" data-act="contactJob">${I("chat")}${done ? "افتح المحادثة" : "تواصل"}</button>
         ${done ? "" : `<button class="btn-s g" type="button" data-id="${esc(j.id)}" data-act="ignoreJob">تجاهل</button>`}
       </div>
     </div>`;
@@ -763,7 +822,7 @@ async function loadAccount(){
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
   if(!profile) await loadProfile();
   if(!me) return; // اتعمل تسجيل خروج تلقائي
-  if(!profile) return box.innerHTML = '<div class="empty"><div class="big">⚠️</div><p>مقدرناش نحمّل بياناتك، حدّث الصفحة</p></div>';
+  if(!profile) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل بياناتك، حدّث الصفحة</p></div>';
   const p = profile;
   let html = `<div class="card"><div class="kv"><span>الاسم</span><b>${esc(p.full_name)}</b></div>
     <div class="kv"><span>رقم الموبايل</span><b dir="ltr">${esc(p.phone)}</b></div>
@@ -774,20 +833,21 @@ async function loadAccount(){
     const rv = (await sb.from("reviews").select("rating").eq("craftsman_id", me.id)).data || [], avg = rv.length ? (rv.reduce((t, x) => t + x.rating, 0) / rv.length).toFixed(1) : null;
     const list = data || [];
     html += `<div class="kv"><span>التخصص</span><b>${esc(p.category)}</b></div>
-      <div class="kv"><span>حالة الحساب</span><b>${p.approved ? "✅ معتمد" : "⏳ قيد المراجعة"}</b></div>
-      <div class="kv"><span>التقييم</span><b>${avg ? "⭐ " + avg + " (" + rv.length + ")" : "لسه مفيش"}</b></div>
+      <div class="kv"><span>حالة الحساب</span><b>${p.approved ? I("check") + "معتمد" : I("clock") + "قيد المراجعة"}</b></div>
+      <div class="kv"><span>التقييم</span><b>${avg ? I("star", "st") + avg + " (" + rv.length + ")" : "لسه مفيش"}</b></div>
       <div class="kv"><span>طلبات تواصلت معاها</span><b>${list.length}</b></div></div>`;
     history = list.length ? list.map(x => `<div class="req"><div class="top"><b>${esc(x.work_type)}</b><span class="badge b-info">${fmtDate(x.contacted_at)}</span></div>
-      <div class="meta">👤 ${esc(x.customer_name)} — 📍 ${esc(x.area)}</div></div>`).join("") : '<p class="mut">لسه ماتواصلتش مع أي عميل</p>';
+      <div class="meta">${I("user")}${esc(x.customer_name)} — ${I("pin")}${esc(x.area)}</div></div>`).join("") : '<p class="mut">لسه ماتواصلتش مع أي عميل</p>';
   } else {
     const list = (await fetchMyRequests()) || [];
     html += `<div class="kv"><span>عدد الطلبات المنشورة</span><b>${list.length}</b></div></div>`;
     history = list.length ? list.map(x => { const [cls, txt] = STATUS[x.status] || STATUS.open;
       return `<div class="req"><div class="top"><b>${esc(x.work_type)}</b><span class="badge ${cls}">${txt}</span></div>
-      <div class="meta">🗓️ ${fmtDate(x.created_at)} — ${x.n ? "🤝 تواصل معاك " + x.n + " صنايعي" : "⏳ لسه ماحدش تواصل"}</div></div>`; }).join("") : '<p class="mut">لسه مفيش معاملات</p>';
+      <div class="meta">${I("cal")}${fmtDate(x.created_at)} — ${x.n ? I("deal") + "تواصل معاك " + x.n + " صنايعي" : I("clock") + "لسه ماحدش تواصل"}</div></div>`; }).join("") : '<p class="mut">لسه مفيش معاملات</p>';
   }
   html += `<div class="sec-h" style="margin-top:20px"><h3>سجل المعاملات مع الصنايعية</h3></div>${history}
-    <button class="btn btn-ghost" type="button" data-act="logout" style="margin-top:20px">تسجيل الخروج</button>`;
+    <button class="btn btn-ghost" type="button" data-act="logout" style="margin-top:20px">تسجيل الخروج</button>
+    <section class="danger"><h3>حذف الحساب</h3><p class="mut">لو حذفت حسابك، بياناتك وطلباتك ومحادثاتك بتتمسح نهائيًا ومش بترجع.</p><button class="btn btn-danger" type="button" data-act="deleteAccount">${I("trash")}حذف الحساب نهائيًا</button></section>`;
   box.innerHTML = html;
 }
 
@@ -795,8 +855,19 @@ async function loadAccount(){
 const BASE_TITLE = document.title;
 let chats = [], cur = null, chatCh = null, notifCh = null, notifs = [], rateSel = 0, rateT = null, chatFilter = null, keepF = false;
 const hm = d => new Date(d).toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"});
-const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
-async function loadChats(){ const { data } = await sb.rpc("my_chats"); chats = data || []; return chats; }
+const stars = n => I("star", "st nm").repeat(n) + I("star-o", "st nm").repeat(5 - n);
+async function loadChats(){
+  const { data } = await sb.rpc("my_chats"); chats = data || [];
+  // حالة الحظر (لو الدالة لسه مش متركّبة على السيرفر، الشات بيشتغل عادي)
+  try {
+    const r = await sb.rpc("my_blocked_chats");
+    if(!r.error && r.data){
+      const m = new Map(r.data.map(x => [x.req_id + "|" + x.craft_id, x.by_me ? "me" : "them"]));
+      chats.forEach(c => { c.blocked = m.get(c.req_id + "|" + c.craft_id) || null; });
+    }
+  } catch(e) {}
+  return chats;
+}
 function showChats(f){ chatFilter = f || null; keepF = true; showScreen("s-chats"); }
 async function renderChats(){
   const box = $("chats-list");
@@ -804,8 +875,8 @@ async function renderChats(){
   await loadChats();
   const l = chats.filter(c => !chatFilter || c.req_id === chatFilter);
   box.innerHTML = l.length ? l.map(c => `<div class="req" style="cursor:pointer" data-r="${esc(c.req_id)}" data-c="${esc(c.craft_id)}" data-act="openChat">
-    <div class="top"><b>${esc(c.other_name)}${c.other_rating ? ` <small>⭐ ${esc(c.other_rating)}</small>` : ""}</b>${c.unread ? `<span class="badge b-open">${c.unread} جديد</span>` : c.req_status !== "open" ? '<span class="badge b-ok">منتهي</span>' : ""}</div>
-    <div class="meta">${esc(c.work_type)} — ${esc(c.area)}</div><div class="det">${esc(c.last_body || "ابدأ المحادثة")}</div></div>`).join("") : '<div class="empty"><div class="big">💬</div><h3>مفيش محادثات لسه</h3></div>';
+    <div class="top"><b>${esc(c.other_name)}${c.other_rating ? ` <small class="rt">${I("star", "st nm")} ${esc(c.other_rating)}</small>` : ""}</b>${c.blocked ? `<span class="badge b-cancel">${c.blocked === "me" ? "محظور" : "متوقفة"}</span>` : c.unread ? `<span class="badge b-open">${c.unread} جديد</span>` : c.req_status !== "open" ? '<span class="badge b-ok">منتهي</span>' : ""}</div>
+    <div class="meta">${esc(c.work_type)} — ${esc(c.area)}</div><div class="det">${esc(c.last_body || "ابدأ المحادثة")}</div></div>`).join("") : '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>مفيش محادثات لسه</h3></div>';
 }
 async function openChat(r, c){
   if(!chats.find(x => x.req_id === r && x.craft_id === c)) await loadChats();
@@ -822,13 +893,10 @@ function closeChatCh(){
 async function startChat(){
   closeChatCh(); // اقفل أي قناة قديمة قبل ما نفتح واحدة جديدة
   const c = cur, my = chatSeq, open = c.req_status === "open";
-  $("ch-name").textContent = c.other_name + (c.other_rating ? " ⭐" + c.other_rating : "");
+  $("ch-name").innerHTML = esc(c.other_name) + (c.other_rating ? ' <small class="rt">' + I("star", "st nm") + " " + esc(c.other_rating) + "</small>" : "");
   $("ch-sub").textContent = c.work_type + " — " + c.area;
-  $("ch-done").classList.toggle("hidden", !(open && !isCraft()));
   $("ch-rate").classList.toggle("hidden", !(!isCraft() && c.req_status === "closed" && c.completed_by === c.craft_id && !c.reviewed));
-  $("ch-comp").classList.toggle("hidden", !open);
-  $("ch-closed").classList.toggle("hidden", open);
-  $("ch-closed").textContent = c.req_status === "cancelled" ? "الطلب اتلغى" : "الطلب خلص — المحادثة للقراءة فقط";
+  paintChatBar();
   await fetchMsgs();
   if(my !== chatSeq || current !== "s-chat" || cur !== c) return; // المستخدم خرج أو فتح محادثة تانية
   $("ch-msgs").scrollTop = 1e9;
@@ -841,7 +909,7 @@ async function fetchMsgs(){
   const c = cur; if(!c) return;
   const { data } = await sb.from("messages").select("*").eq("request_id", c.req_id).eq("craftsman_id", c.craft_id).order("created_at").limit(300);
   const b = $("ch-msgs"), low = b.scrollHeight - b.scrollTop - b.clientHeight < 90;
-  b.innerHTML = (data || []).map(m => `<div class="bub ${m.sender_id === me.id ? "me" : "them"}">${esc(m.body)}<small>${hm(m.created_at)}${m.sender_id === me.id && m.read_at ? " ✓✓" : ""}</small></div>`).join("") || '<p class="mut" style="text-align:center">ابدأ المحادثة 👋</p>';
+  b.innerHTML = (data || []).map(m => `<div class="bub ${m.sender_id === me.id ? "me" : "them"}">${esc(m.body)}<small>${hm(m.created_at)}${m.sender_id === me.id && m.read_at ? I("checks", "nm") : ""}</small></div>`).join("") || '<p class="mut" style="text-align:center">ابدأ المحادثة</p>';
   if(low) b.scrollTop = b.scrollHeight;
 }
 async function sendMsg(e){
@@ -849,7 +917,18 @@ async function sendMsg(e){
   const i = $("ch-in"), t = i.value.trim(); if(!t || !cur) return;
   i.value = ""; i.style.height = "";
   const { error } = await sb.rpc("send_message", { p_request_id: cur.req_id, p_craftsman_id: cur.craft_id, p_body: t });
-  if(error){ i.value = t; return toast("الرسالة ماتبعتتش، جرب تاني"); }
+  if(error){
+    i.value = t;
+    if(/chat_blocked/.test(error.message || "")){
+      await loadChats();
+      const x = chats.find(v => v.req_id === cur.req_id && v.craft_id === cur.craft_id);
+      if(x){ cur = x; }
+      cur.blocked = cur.blocked || "them";
+      paintChatBar();
+      return toast("المحادثة دي متوقفة");
+    }
+    return toast("الرسالة ماتبعتتش، جرب تاني");
+  }
   await fetchMsgs(); $("ch-msgs").scrollTop = 1e9;
 }
 async function finishJob(){
@@ -863,14 +942,131 @@ async function rateReq(r, c){ await loadChats(); const x = chats.find(v => v.req
 function goRate(c){ rateT = c; rateSel = 0; paintStars(); $("rt-name").textContent = c.other_name; $("rt-txt").value = ""; showScreen("s-rate"); }
 function setStar(n){ rateSel = +n; paintStars(); }
 function rateCurrent(){ rateReq(cur.req_id, cur.craft_id); }
-function paintStars(){ $("rt-stars").innerHTML = [1,2,3,4,5].map(n => `<button type="button" class="star ${n <= rateSel ? "on" : ""}" data-act="setStar" data-arg="${n}">★</button>`).join(""); }
+function paintStars(){ $("rt-stars").innerHTML = [1,2,3,4,5].map(n => `<button type="button" class="star ${n <= rateSel ? "on" : ""}" data-act="setStar" data-arg="${n}" aria-label="${n} من 5">${I("star", "nm")}</button>`).join(""); }
 async function submitRate(e){
   e.preventDefault();
   if(!rateSel) return toast("اختار عدد النجوم");
   const { error } = await sb.rpc("submit_review", { p_request_id: rateT.req_id, p_rating: rateSel, p_comment: $("rt-txt").value.trim() });
   if(error) return toast(/already/.test(error.message || "") ? "قيّمت الطلب ده قبل كده" : "ماقدرناش نحفظ التقييم");
-  toast("شكراً لتقييمك ⭐"); showScreen("s-myreq");
+  toast("شكراً لتقييمك"); showScreen("s-myreq");
 }
+
+/* ================= مودال ================= */
+let modalPrev = null;
+function openModal(html){
+  modalPrev = document.activeElement;
+  $("md-box").innerHTML = html;
+  $("modal").classList.remove("hidden");
+  $("md-box").focus();
+}
+function closeModal(){
+  if($("modal").classList.contains("hidden")) return;
+  $("modal").classList.add("hidden");
+  $("md-box").innerHTML = "";
+  try { modalPrev && modalPrev.focus && modalPrev.focus(); } catch(e) {}
+  modalPrev = null;
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+
+/* ================= حذف الحساب ================= */
+function deleteAccount(){
+  openModal(`<h2 id="md-title">حذف الحساب نهائيًا</h2>
+    <p class="md-p">هيتمسح حسابك وكل بياناتك وطلباتك ومحادثاتك${isCraft() ? " وتقييماتك" : ""} من الموقع، ومش هتقدر ترجعهم تاني.</p>
+    <label class="chk"><input type="checkbox" id="del-ok" data-change="delCheck"><span>فاهم إن الحذف نهائي وعايز أحذف حسابي</span></label>
+    <button class="btn btn-dsolid" id="del-btn" type="button" data-act="confirmDelete" disabled>${I("trash")}احذف حسابي</button>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+function delCheck(){ $("del-btn").disabled = !$("del-ok").checked; }
+async function confirmDelete(){
+  if(!$("del-ok") || !$("del-ok").checked) return;
+  const b = $("del-btn"); b.disabled = true;
+  const { error } = await sb.rpc("delete_my_account");
+  if(error){ b.disabled = false; return toast("ماقدرناش نحذف الحساب، جرب تاني"); }
+  try { localStorage.removeItem(ignKey()); } catch(e) {}
+  closeModal();
+  await forceLogout("تم حذف حسابك نهائيًا");
+}
+
+/* ================= إبلاغ / حظر داخل الشات ================= */
+const REPORT_REASONS = ["تحرش أو إساءة", "ألفاظ خارجة أو تهديد", "محاولة نصب أو طلب فلوس مقدّم", "رسائل مزعجة أو غير مناسبة", "سبب تاني"];
+function paintChatBar(){
+  const c = cur; if(!c) return;
+  const open = c.req_status === "open", bl = c.blocked || null;
+  $("ch-done").classList.toggle("hidden", !(open && !isCraft() && !bl));
+  $("ch-comp").classList.toggle("hidden", !(open && !bl));
+  $("ch-closed").classList.toggle("hidden", open || !!bl);
+  $("ch-closed").textContent = c.req_status === "cancelled" ? "الطلب اتلغى" : "الطلب خلص — المحادثة للقراءة فقط";
+  $("ch-blocked").classList.toggle("hidden", !bl);
+  $("ch-unblock").classList.toggle("hidden", bl !== "me");
+  $("ch-blocked-t").textContent = bl === "me" ? "حظرت المستخدم ده، ومش هتقدر تتبادل معاه رسايل." : "المحادثة دي متوقفة.";
+}
+function setBlocked(c, v){
+  c.blocked = v;
+  const x = chats.find(k => k.req_id === c.req_id && k.craft_id === c.craft_id);
+  if(x) x.blocked = v;
+  if(cur && cur.req_id === c.req_id && cur.craft_id === c.craft_id){ cur.blocked = v; paintChatBar(); }
+}
+function chatMenu(){
+  if(!cur) return;
+  const bl = cur.blocked;
+  openModal(`<h2 id="md-title">${esc(cur.other_name)}</h2>
+    <p class="md-p">لو حصلك تحرش أو ألفاظ مسيئة أو محاولة نصب، بلّغنا وهنراجع الموضوع.</p>
+    <button class="menu-item" type="button" data-act="reportUser">${I("flag", "nm")}إبلاغ عن المستخدم</button>
+    ${bl === "me" ? `<button class="menu-item" type="button" data-act="unblockUser">${I("block", "nm")}إلغاء حظر المستخدم</button>` : bl ? "" : `<button class="menu-item bad" type="button" data-act="blockUser">${I("block", "nm")}حظر المستخدم</button>`}
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إغلاق</button>`);
+}
+function reportUser(){
+  if(!cur) return;
+  openModal(`<h2 id="md-title">الإبلاغ عن ${esc(cur.other_name)}</h2>
+    <p class="md-p">اختار السبب وهنراجع البلاغ في أقرب وقت.</p>
+    ${REPORT_REASONS.map(r => `<label class="opt"><input type="radio" name="rp-reason" value="${esc(r)}"><span>${esc(r)}</span></label>`).join("")}
+    <div class="field" style="margin-top:12px"><label for="rp-txt">تفاصيل (اختياري)</label><textarea class="inp" id="rp-txt" rows="3" maxlength="500" placeholder="اكتب اللي حصل باختصار"></textarea></div>
+    ${cur.blocked === "me" ? "" : `<label class="chk"><input type="checkbox" id="rp-blk" checked><span>احظر المستخدم ده كمان</span></label>`}
+    <button class="btn btn-dsolid" id="rp-btn" type="button" data-act="submitReport">إرسال البلاغ</button>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+async function doBlock(c){
+  const { error } = await sb.rpc("block_user", { p_request_id: c.req_id, p_craftsman_id: c.craft_id });
+  if(error) return false;
+  setBlocked(c, "me");
+  return true;
+}
+async function submitReport(){
+  const c = cur; if(!c) return;
+  const sel = document.querySelector('input[name="rp-reason"]:checked');
+  if(!sel) return toast("اختار سبب البلاغ");
+  const b = $("rp-btn"); b.disabled = true;
+  const { error } = await sb.rpc("report_user", { p_request_id: c.req_id, p_craftsman_id: c.craft_id, p_reason: sel.value, p_details: $("rp-txt").value.trim() || null });
+  if(error){ b.disabled = false; return toast("ماقدرناش نبعت البلاغ، جرب تاني"); }
+  const blk = $("rp-blk"), also = !!(blk && blk.checked);
+  const ok = also ? await doBlock(c) : false;
+  closeModal();
+  toast(also ? (ok ? "وصلنا بلاغك وتم حظر المستخدم" : "وصلنا بلاغك، بس ماقدرناش نحظر المستخدم") : "وصلنا بلاغك وهنراجعه");
+}
+function blockUser(){
+  if(!cur) return;
+  openModal(`<h2 id="md-title">حظر ${esc(cur.other_name)}؟</h2>
+    <p class="md-p">مش هتقدروا تتبادلوا رسايل، وتقدر تلغي الحظر في أي وقت من نفس المحادثة.</p>
+    <button class="btn btn-dsolid" id="bl-btn" type="button" data-act="confirmBlock">${I("block")}حظر</button>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+async function confirmBlock(){
+  const c = cur; if(!c) return;
+  const b = $("bl-btn"); if(b) b.disabled = true;
+  const ok = await doBlock(c);
+  if(!ok){ if(b) b.disabled = false; return toast("ماقدرناش نحظر المستخدم، جرب تاني"); }
+  closeModal();
+  toast("تم حظر المستخدم");
+}
+async function unblockUser(){
+  const c = cur; if(!c) return;
+  closeModal();
+  const { error } = await sb.rpc("unblock_user", { p_request_id: c.req_id, p_craftsman_id: c.craft_id });
+  if(error) return toast("ماقدرناش نلغي الحظر، جرب تاني");
+  setBlocked(c, null);
+  toast("تم إلغاء الحظر");
+}
+
 /* الإشعارات */
 async function loadNotifs(){
   if(!me) return;
@@ -901,8 +1097,8 @@ function startNotifs(){
 }
 function stopNotifs(){ closeChatCh(); if(notifCh && sb){ sb.removeChannel(notifCh); } notifCh = null; notifs = []; paintBadges(); }
 function renderNotifs(){
-  const ask = window.Notification && Notification.permission === "default" ? '<button class="btn btn-ghost" style="margin:0 0 12px" type="button" data-act="askPerm">🔔 فعّل إشعارات المتصفح</button>' : "";
-  $("nt-list").innerHTML = ask + (notifs.length ? notifs.map(n => `<div class="req ${n.read ? "" : "unread"}" style="cursor:pointer" data-i="${esc(n.id)}" data-act="openNotif"><div class="top"><b>${esc(n.title)}</b><span class="meta">${fmtDate(n.created_at)} ${hm(n.created_at)}</span></div><div class="det">${esc(n.body || "")}</div></div>`).join("") : '<div class="empty"><div class="big">🔔</div><h3>مفيش إشعارات</h3></div>');
+  const ask = window.Notification && Notification.permission === "default" ? '<button class="btn btn-ghost" style="margin:0 0 12px" type="button" data-act="askPerm"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>فعّل إشعارات المتصفح</button>' : "";
+  $("nt-list").innerHTML = ask + (notifs.length ? notifs.map(n => `<div class="req ${n.read ? "" : "unread"}" style="cursor:pointer" data-i="${esc(n.id)}" data-act="openNotif"><div class="top"><b>${esc(n.title)}</b><span class="meta">${fmtDate(n.created_at)} ${hm(n.created_at)}</span></div><div class="det">${esc(n.body || "")}</div></div>`).join("") : '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div><h3>مفيش إشعارات</h3></div>');
 }
 async function askPerm(){ try { await Notification.requestPermission(); } catch(e) {} renderNotifs(); }
 async function openNotif(id){
@@ -941,7 +1137,7 @@ async function init(){
       } catch(e) {}
       if(location.hash.includes("access_token") || location.search.includes("code=")) history.replaceState(null, "", location.pathname);
       if(needComplete) showScreen("s-complete");
-      else if(fromGoogle && profile){ toast("أهلاً بيك 👋"); const go = afterLogin; afterLogin = null; showScreen(go || (isCraft() ? "s-jobs" : "s-home")); }
+      else if(fromGoogle && profile){ toast("أهلاً بيك"); const go = afterLogin; afterLogin = null; showScreen(go || (isCraft() ? "s-jobs" : "s-home")); }
     } else { try { localStorage.removeItem("warsha_google"); } catch(e) {} }
   } catch(e) {}
   if(oauthErr){
