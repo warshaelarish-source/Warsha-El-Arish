@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0891b2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-X6kJ8Ak9YE0bZet/VIXw+FU+ttxppabKkeYCteI3YWU=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fsSyiZpfOxD63ozNIHcHZKvdOMJEsRX7BU/JAjol69g=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://oliyswglvrhxdmkijann.supabase.co wss://oliyswglvrhxdmkijann.supabase.co; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'">
 <title>ورشة العريش</title>
 <meta name="description" content="ورشة العريش — انشر طلبك وتواصل مع صنايعي كهرباء أو سباكة أو نجارة في العريش.">
 <link rel="canonical" href="https://warshaelarish-source.github.io/Warsha-El-Arish/">
@@ -249,6 +249,18 @@ body.in-chat #tabbar{display:none}
 .icon-btn .i{width:22px;height:22px;margin:0}
 .blocked-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7ed;border-top:1px solid #fed7aa;padding:12px 14px;font-size:13px;font-weight:700;color:#9a3412;line-height:1.7}
 .blocked-bar .btn-s{flex:none;padding:9px 14px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:800;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.forgot{display:block;margin:12px auto 0;background:none;border:0;color:var(--pri);font-weight:700;font-size:14px;cursor:pointer;padding:6px}
+.btn-s:disabled{opacity:.6}
+a.btn{text-decoration:none}
+.prof-head{text-align:center}
+.prof-head .av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#0891b2,#0d9488);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto 10px}
+.rv{padding:12px 0;border-bottom:1px solid var(--line)}
+.rv:last-child{border-bottom:0}
+.rv .rv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}
+.rv p{font-size:14px;line-height:1.8;color:#334155;white-space:pre-wrap;word-break:break-word}
+.holdbox{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;font-weight:700;line-height:1.8;color:#9a3412}
+.holdbox .acts{margin-top:8px}
 </style>
 </head>
 <body>
@@ -309,6 +321,7 @@ body.in-chat #tabbar{display:none}
       <div class="field"><label for="l-phone">رقم الموبايل</label><input class="inp" id="l-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
       <div class="field"><label for="l-pass">كلمة السر</label><div class="pw"><input class="inp" id="l-pass" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="l-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <button class="btn btn-pri" id="l-btn" type="submit">دخول</button>
+      <button class="forgot" type="button" data-act="forgotPw">نسيت كلمة السر؟</button>
       <div class="or">أو</div>
       <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
     </form>
@@ -320,7 +333,7 @@ body.in-chat #tabbar{display:none}
           <label><input type="radio" name="s-role" value="craftsman" data-change="roleChange"><span><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>صنايعي</span></label>
         </div>
       </div>
-      <div class="field"><label for="s-name">الاسم بالكامل</label><input class="inp" id="s-name" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
+      <div class="field"><label for="s-name">الاسم بالكامل</label><input class="inp" id="s-name" maxlength="18" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
       <div class="field"><label for="s-phone">رقم الموبايل</label><input class="inp" id="s-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
       <div class="field"><label for="s-pass">كلمة السر</label><div class="pw"><input class="inp" id="s-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل (احفظها كويس)"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="s-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <div id="craft-fields" class="hidden">
@@ -349,7 +362,7 @@ body.in-chat #tabbar{display:none}
           <label><input type="radio" name="c-role" value="craftsman" data-change="cRoleChange"><span><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>صنايعي</span></label>
         </div>
       </div>
-      <div class="field"><label for="c-name">الاسم بالكامل</label><input class="inp" id="c-name" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
+      <div class="field"><label for="c-name">الاسم بالكامل</label><input class="inp" id="c-name" maxlength="18" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
       <div class="field"><label for="c-phone">رقم الموبايل</label><input class="inp" id="c-phone" type="tel" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
       <div id="c-craft" class="hidden">
         <div class="field"><label for="c-cat">التخصص</label><select class="inp" id="c-cat"><option>كهرباء</option><option>سباكة</option><option>نجارة</option></select></div>
@@ -453,6 +466,7 @@ body.in-chat #tabbar{display:none}
 <section id="s-rate" class="screen"><div class="pad" style="max-width:660px;margin:0 auto;width:100%"><h1 style="margin-bottom:4px">قيّم الصنايعي</h1><p class="mut" style="margin-bottom:16px">الطلب خلص — رأيك بيفيد باقي العملاء</p>
 <form class="card" data-submit="submitRate"><h3 id="rt-name" style="text-align:center"></h3><div class="stars" id="rt-stars"></div><div class="field"><label for="rt-txt">تعليق (اختياري)</label><textarea class="inp" id="rt-txt" rows="3" maxlength="500"></textarea></div><button class="btn btn-pri" type="submit">إرسال التقييم</button><button class="btn btn-ghost" type="button" data-act="showScreen" data-arg="s-myreq">تخطي</button></form></div></section>
 <section id="s-notifs" class="screen"><div class="pad" style="max-width:760px;margin:0 auto;width:100%"><button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button><div class="sec-h"><h1>الإشعارات</h1><button class="chip" style="background:#e2e8f0;color:#334155" type="button" data-act="readAll">قراءة الكل</button></div><div id="nt-list"></div></div></section>
+<section id="s-profile" class="screen"><div class="pad" style="max-width:660px;margin:0 auto;width:100%"><button class="back" type="button" data-act="profBack"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button><div id="prof-box"></div></div></section>
 
 </div>
 
@@ -537,6 +551,7 @@ function showScreen(id){
   if(id === "s-chats"){ if(!keepF) chatFilter = null; keepF = false; renderChats(); }
   if(id === "s-chat") startChat();
   if(id === "s-notifs") renderNotifs();
+  if(id === "s-profile") loadProfilePage();
   document.body.classList.toggle("in-chat", id === "s-chat");
   $("bell").classList.toggle("hidden", !(me && profile) || ["s-chat","s-notifs","s-auth","s-complete","s-rate"].includes(id));
 }
@@ -638,6 +653,7 @@ async function completeProfile(e){
   const r = document.querySelector('input[name="c-role"]:checked').value;
   const full_name = $("c-name").value.trim(), phone = normPhone($("c-phone").value);
   if(full_name.length < 3) return toast("اكتب اسمك بالكامل");
+  if(full_name.length > 18) return toast("الاسم أقصاه 18 حرف");
   if(!validPhone(phone)) return toast("رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01");
   const args = { p_role: r, p_full_name: full_name, p_phone: phone, p_category: null, p_area: null, p_experience_years: null, p_bio: null };
   if(r === "craftsman"){
@@ -685,6 +701,7 @@ async function doSignup(e){
   const full_name = $("s-name").value.trim(), phone = normPhone($("s-phone").value);
   const password = $("s-pass").value;
   if(full_name.length < 3) return toast("اكتب اسمك بالكامل");
+  if(full_name.length > 18) return toast("الاسم أقصاه 18 حرف");
   if(!validPhone(phone)) return toast("رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01");
   if(password.length < 8) return toast("كلمة السر لازم 8 على الأقل");
   if(password === phone || /^(.)\1+$/.test(password)) return toast("كلمة السر ضعيفة، اختار حاجة أصعب");
@@ -738,29 +755,30 @@ const STATUS = { open:["b-open","منشور"], cancelled:["b-cancel","ملغي"]
 async function fetchMyRequests(){
   const r = await sb.from("requests").select("*").eq("customer_id", me.id).order("created_at", { ascending:false });
   if(r.error) return null;
-  const ids = r.data.map(x => x.id), counts = {};
+  const ids = r.data.map(x => x.id), counts = {}, crafts = {};
   if(ids.length){
-    const c = await sb.from("contacts").select("request_id").in("request_id", ids);
-    (c.data || []).forEach(x => counts[x.request_id] = (counts[x.request_id] || 0) + 1);
+    const c = await sb.from("contacts").select("request_id,craftsman_id").in("request_id", ids);
+    (c.data || []).forEach(x => { counts[x.request_id] = (counts[x.request_id] || 0) + 1; (crafts[x.request_id] = crafts[x.request_id] || []).push(x.craftsman_id); });
   }
   const rv = await sb.from("reviews").select("request_id,rating").eq("customer_id", me.id), rm = {};
   (rv.data || []).forEach(v => rm[v.request_id] = v.rating);
-  return r.data.map(x => ({ ...x, n: counts[x.id] || 0, rate: rm[x.id] }));
+  return r.data.map(x => ({ ...x, n: counts[x.id] || 0, rate: rm[x.id], crafts: crafts[x.id] || [] }));
 }
 async function loadMyRequests(){
   const box = $("myreq-list");
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
   const list = await fetchMyRequests();
+  myReqs = list || [];
   if(!list) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل طلباتك، حدّث الصفحة</p></div>';
   if(!list.length) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div><h3>لسه مفيش طلبات</h3><button class="btn btn-pri" style="margin-top:14px" data-act="showScreen" data-arg="s-request">انشر أول طلب</button></div>';
   box.innerHTML = list.map(r => {
-    const [cls, txt] = STATUS[r.status] || STATUS.open;
+    const [cls, txt] = reqBadge(r);
     return `<div class="req">
       <div class="top"><b>${esc(r.work_type)}</b><span class="badge ${cls}">${txt}</span></div>
       <div class="meta">${I("pin")}${esc(r.area)} — ${I("cal")}${fmtDate(r.created_at)}</div>
       <div class="det">${esc(r.details)}</div>
       <div class="meta">${r.n ? `${I("deal")}تواصل معاك ${r.n} صنايعي` : `${I("clock")}لسه ماحدش تواصل`}</div>
-      <div class="acts">${r.n ? `<button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="showChats">${I("chat")}المحادثات</button>` : ""}${r.status === "open" ? `<button class="btn-s bad" type="button" data-id="${esc(r.id)}" data-act="cancelRequest">إلغاء الطلب</button>` : ""}${r.status === "closed" && r.completed_by ? (r.rate ? `<span class="meta">${I("star", "st")}قيّمت: ${stars(r.rate)}</span>` : `<button class="btn-s ok" type="button" data-r="${esc(r.id)}" data-c="${esc(r.completed_by)}" data-act="rateReq">${I("star")}قيّم الصنايعي</button>`) : ""}</div>
+      ${reqNote(r)}<div class="acts">${r.n ? `<button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="showChats">${I("chat")}المحادثات</button>` : ""}${r.status === "open" ? `<button class="btn-s bad" type="button" data-id="${esc(r.id)}" data-act="cancelRequest">إلغاء الطلب</button>` : ""}${r.status === "closed" && r.completed_by ? (r.rate ? `<span class="meta">${I("star", "st")}قيّمت: ${stars(r.rate)}</span>` : `<button class="btn-s ok" type="button" data-r="${esc(r.id)}" data-c="${esc(r.completed_by)}" data-act="rateReq">${I("star")}قيّم الصنايعي</button>`) : ""}</div>
     </div>`;
   }).join("");
 }
@@ -783,10 +801,11 @@ async function loadJobs(){
   }
   sub.textContent = "طلبات " + profile.category + " المنشورة";
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
-  const [r, c] = await Promise.all([
-    sb.from("requests").select("id,work_type,area,details,created_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false }),
+  let [r, c] = await Promise.all([
+    sb.from("requests").select("id,work_type,area,details,created_at,held,expires_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false }),
     sb.from("contacts").select("request_id").eq("craftsman_id", me.id)
   ]);
+  if(r.error) r = await sb.from("requests").select("id,work_type,area,details,created_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false });
   if(r.error) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل الطلبات، حدّث الصفحة</p></div>';
   contacted = new Set((c.data || []).map(x => x.request_id));
   jobs = r.data;
@@ -794,7 +813,7 @@ async function loadJobs(){
 }
 function renderJobs(){
   const box = $("jobs-list");
-  const list = jobs.filter(j => contacted.has(j.id) || !ignored.has(j.id));
+  const list = jobs.filter(j => contacted.has(j.id) || (!ignored.has(j.id) && jobVisible(j)));
   if(!list.length) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div><h3>مفيش طلبات دلوقتي</h3><p>هتظهر هنا أول ما حد ينشر طلب في تخصصك</p></div>';
   box.innerHTML = list.map(j => {
     const done = contacted.has(j.id);
@@ -810,14 +829,27 @@ function renderJobs(){
   }).join("");
 }
 function ignoreJob(id){ ignored.add(id); saveIgnored(); renderJobs(); }
+const busyJobs = new Set();
 async function contactJob(id){
-  const was = contacted.has(id);
-  const { data, error } = await sb.rpc("contact_request", { p_request_id: id });
-  if(error || !data || !data.length){ toast("الطلب ده مش متاح دلوقتي"); return loadJobs(); }
-  const j = jobs.find(x => x.id === id);
-  contacted.add(id); renderJobs();
-  if(!was) await sb.rpc("send_message", { p_request_id: id, p_craftsman_id: me.id, p_body: `أهلاً ${data[0].customer_name}، أنا ${profile.full_name} صنايعي ${profile.category}. شفت طلبك${j ? " (" + j.work_type + " في " + j.area + ")" : ""} وأقدر أساعدك. ينفع نتفق؟` });
-  openChat(id, me.id);
+  if(busyJobs.has(id)) return;
+  busyJobs.add(id);
+  const btns = [...document.querySelectorAll('[data-act="contactJob"]')].filter(b => b.dataset.id === id);
+  btns.forEach(b => { b.disabled = true; });
+  try {
+    const was = contacted.has(id);
+    const { data, error } = await sb.rpc("contact_request", { p_request_id: id });
+    if(error || !data || !data.length){ toast("الطلب ده مش متاح دلوقتي (ممكن يكون انتهى أو اتعلّق مع صنايعي تاني)"); return await loadJobs(); }
+    const j = jobs.find(x => x.id === id);
+    contacted.add(id); renderJobs();
+    if(!was){
+      const m = await sb.rpc("send_message", { p_request_id: id, p_craftsman_id: me.id, p_body: `أهلاً ${data[0].customer_name}، أنا ${profile.full_name} صنايعي ${profile.category}. شفت طلبك${j ? " (" + j.work_type + " في " + j.area + ")" : ""} وأقدر أساعدك. ينفع نتفق؟` });
+      if(m.error) toast("اتفتحت المحادثة بس رسالة الترحيب ماتبعتتش");
+    }
+    openChat(id, me.id);
+  } finally {
+    busyJobs.delete(id);
+    btns.forEach(b => { b.disabled = false; });
+  }
 }
 
 /* ================= حسابي ================= */
@@ -845,10 +877,11 @@ async function loadAccount(){
   } else {
     const list = (await fetchMyRequests()) || [];
     html += `<div class="kv"><span>عدد الطلبات المنشورة</span><b>${list.length}</b></div></div>`;
-    history = list.length ? list.map(x => { const [cls, txt] = STATUS[x.status] || STATUS.open;
+    history = list.length ? list.map(x => { const [cls, txt] = reqBadge(x);
       return `<div class="req"><div class="top"><b>${esc(x.work_type)}</b><span class="badge ${cls}">${txt}</span></div>
       <div class="meta">${I("cal")}${fmtDate(x.created_at)} — ${x.n ? I("deal") + "تواصل معاك " + x.n + " صنايعي" : I("clock") + "لسه ماحدش تواصل"}</div></div>`; }).join("") : '<p class="mut">لسه مفيش معاملات</p>';
   }
+  html += `<button class="btn btn-pri" type="button" data-act="editAccount" style="margin-top:14px">${I("user")}تعديل بياناتي</button>` + (p.role === "craftsman" && p.approved ? `<button class="btn btn-ghost" type="button" data-act="viewMyProfile">${I("hat")}عرض ملفي العام</button>` : "");
   html += `<div class="sec-h" style="margin-top:20px"><h3>سجل المعاملات مع الصنايعية</h3></div>${history}
     <button class="btn btn-ghost" type="button" data-act="logout" style="margin-top:20px">تسجيل الخروج</button>
     <section class="danger"><h3>حذف الحساب</h3><p class="mut">لو حذفت حسابك، بياناتك وطلباتك ومحادثاتك بتتمسح نهائيًا ومش بترجع.</p><button class="btn btn-danger" type="button" data-act="deleteAccount">${I("trash")}حذف الحساب نهائيًا</button></section>`;
@@ -897,7 +930,7 @@ function closeChatCh(){
 async function startChat(){
   closeChatCh(); // اقفل أي قناة قديمة قبل ما نفتح واحدة جديدة
   const c = cur, my = chatSeq, open = c.req_status === "open";
-  $("ch-name").innerHTML = esc(c.other_name) + (c.other_rating ? ' <small class="rt">' + I("star", "st nm") + " " + esc(c.other_rating) + "</small>" : "");
+  $("ch-name").innerHTML = nameLink(c) + (c.other_rating ? ' <small class="rt">' + I("star", "st nm") + " " + esc(c.other_rating) + "</small>" : "");
   $("ch-sub").textContent = c.work_type + " — " + c.area;
   $("ch-rate").classList.toggle("hidden", !(!isCraft() && c.req_status === "closed" && c.completed_by === c.craft_id && !c.reviewed));
   paintChatBar();
@@ -953,6 +986,162 @@ async function submitRate(e){
   const { error } = await sb.rpc("submit_review", { p_request_id: rateT.req_id, p_rating: rateSel, p_comment: $("rt-txt").value.trim() });
   if(error) return toast(/already/.test(error.message || "") ? "قيّمت الطلب ده قبل كده" : "ماقدرناش نحفظ التقييم");
   toast("شكراً لتقييمك"); showScreen("s-myreq");
+}
+
+/* ================= نسيت كلمة السر ================= */
+let fpPhone = "", fpVerified = false;
+const weakPw = (pw, phone) => pw.length < 8 || pw === phone || /^(.)\1+$/.test(pw);
+function forgotPw(){
+  fpVerified = false;
+  openModal(`<h2 id="md-title">استرجاع كلمة السر</h2>
+    <p class="md-p">اكتب رقم موبايلك وهنبعتلك كود تأكيد على رسالة SMS.</p>
+    <div class="field"><label for="fp-phone">رقم الموبايل</label><input class="inp" id="fp-phone" type="tel" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx" value="${esc($("l-phone").value)}"></div>
+    <button class="btn btn-pri" id="fp-btn" type="button" data-act="fpSend">ابعت الكود</button>
+    <a class="btn btn-ghost" href="https://wa.me/${SUPPORT_WA}" target="_blank" rel="noopener">الكود مش بيوصل؟ كلّمنا على واتساب</a>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+async function fpSend(){
+  if(!sb) return toast("حدّث الصفحة وجرب تاني");
+  const phone = normPhone($("fp-phone").value);
+  if(!validPhone(phone)) return toast("رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01");
+  const b = $("fp-btn"); b.disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ phone: toE164(phone), options: { shouldCreateUser: false } });
+  if(error){ b.disabled = false; return toast(/rate|too many|seconds/i.test(error.message || "") ? "استنى شوية قبل ما تطلب كود تاني" : "ماقدرناش نبعت الكود، راجع الرقم أو كلّمنا على واتساب"); }
+  fpPhone = phone;
+  openModal(`<h2 id="md-title">اكتب الكود وكلمة السر الجديدة</h2>
+    <p class="md-p">بعتنا كود لرقم <b dir="ltr">${esc(phone)}</b>.</p>
+    <div class="field"><label for="fp-code">كود التأكيد</label><input class="inp" id="fp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr"></div>
+    <div class="field"><label for="fp-pass">كلمة السر الجديدة</label><div class="pw"><input class="inp" id="fp-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="fp-pass">${I("eye", "nm")}</button></div></div>
+    <button class="btn btn-pri" id="fp-btn2" type="button" data-act="fpReset">غيّر كلمة السر</button>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+async function fpReset(){
+  const code = String($("fp-code").value || "").replace(/[٠-٩۰-۹]/g, c => AR_DIGITS[c]).replace(/\D/g, ""), pw = $("fp-pass").value;
+  if(!fpVerified && code.length < 4) return toast("اكتب كود التأكيد");
+  if(weakPw(pw, fpPhone)) return toast("كلمة السر لازم 8 على الأقل وماتكونش ضعيفة");
+  const b = $("fp-btn2"); b.disabled = true;
+  if(!fpVerified){
+    const { data, error } = await sb.auth.verifyOtp({ phone: toE164(fpPhone), token: code, type: "sms" });
+    if(error || !data || !data.session){ b.disabled = false; return toast("الكود غلط أو انتهت صلاحيته"); }
+    fpVerified = true;
+  }
+  const up = await sb.auth.updateUser({ password: pw });
+  if(up.error){ b.disabled = false; return toast(/same|different/i.test(up.error.message || "") ? "اختار كلمة سر مختلفة عن القديمة" : "ماقدرناش نغيّر كلمة السر، جرب تاني"); }
+  const { data: cs } = await sb.auth.getSession();
+  closeModal(); toast("تم تغيير كلمة السر");
+  if(cs && cs.session) afterAuth(cs.session);
+}
+
+/* ================= الطلبات: أسبوعين + التعليق ================= */
+let myReqs = [];
+const DAY = 864e5;
+const jobVisible = j => !j.held && !(j.expires_at && new Date(j.expires_at) < new Date());
+const reqExpired = r => r.status === "open" && !r.held && r.expires_at && new Date(r.expires_at) < new Date();
+function reqBadge(r){
+  if(r.status === "open"){
+    if(r.held) return ["b-info", "معلّق — استنى قرارك"];
+    if(reqExpired(r)) return ["b-cancel", "منتهي"];
+  }
+  return STATUS[r.status] || STATUS.open;
+}
+function reqNote(r){
+  if(r.status !== "open") return "";
+  if(r.held) return `<div class="holdbox">${I("clock")}صنايعي بدأ يتواصل معاك، والطلب معلّق لحد ما تقرر. الشغل خلص؟<div class="acts"><button class="btn-s ok" type="button" data-id="${esc(r.id)}" data-act="holdDone">${I("check")}تم الشغل</button><button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="holdNotDone">لسه ماخلصش</button></div></div>`;
+  if(reqExpired(r)) return `<div class="holdbox">${I("clock")}الطلب عدّى أسبوعين وبطّل يظهر للصنايعية.<div class="acts"><button class="btn-s ok" type="button" data-id="${esc(r.id)}" data-act="renewRequest">جدّد الطلب</button></div></div>`;
+  if(r.expires_at){ const d = Math.max(1, Math.ceil((new Date(r.expires_at) - Date.now()) / DAY)); return `<div class="meta">${I("clock")}بيفضل ظاهر للصنايعية ${d} يوم كمان</div>`; }
+  return "";
+}
+async function holdDone(id){
+  const r = myReqs.find(x => x.id === id); if(!r) return;
+  const cs = (r.crafts || []).filter(Boolean);
+  if(cs.length !== 1){ toast("اختار الصنايعي اللي خلّص الشغل من المحادثات"); return showChats(id); }
+  if(!confirm("الشغل خلص؟ هيتقفل الطلب.")) return;
+  const { error } = await sb.rpc("complete_request", { p_request_id: id, p_craftsman_id: cs[0] });
+  if(error) return toast("ماقدرناش ننهي الطلب، جرب تاني");
+  await loadChats();
+  const x = chats.find(v => v.req_id === id && v.craft_id === cs[0]);
+  if(x) goRate(x); else loadMyRequests();
+}
+async function releaseReq(id, msg){
+  const { error } = await sb.rpc("release_request", { p_request_id: id });
+  if(error) return toast("ماقدرناش نحدّث الطلب، جرب تاني");
+  toast(msg); loadMyRequests();
+}
+function holdNotDone(id){ return releaseReq(id, "تمام، الطلب رجع ظاهر للصنايعية أسبوعين"); }
+function renewRequest(id){ return releaseReq(id, "تم تجديد الطلب أسبوعين"); }
+
+/* ================= تعديل بيانات الحساب ================= */
+const CATS = ["كهرباء", "سباكة", "نجارة"];
+const optsHtml = (list, sel) => list.map(x => `<option${x === sel ? " selected" : ""}>${esc(x)}</option>`).join("");
+const normDigits = v => String(v || "").replace(/[٠-٩۰-۹]/g, c => AR_DIGITS[c]);
+function editAccount(){
+  const p = profile; if(!p) return;
+  const craft = p.role === "craftsman";
+  openModal(`<h2 id="md-title">تعديل بياناتي</h2>
+    <div class="field"><label for="ed-name">الاسم بالكامل (حتى 18 حرف)</label><input class="inp" id="ed-name" maxlength="18" autocomplete="name" value="${esc(p.full_name)}"></div>
+    <div class="field"><label for="ed-phone">رقم الموبايل</label><input class="inp" id="ed-phone" dir="ltr" value="${esc(p.phone)}" disabled><p class="mut" style="margin-top:4px;font-size:12px">الرقم مش بيتغيّر من هنا لأنه بيتستخدم في الدخول.</p></div>
+    ${craft ? `<div class="field"><label for="ed-cat">التخصص</label><select class="inp" id="ed-cat">${optsHtml(CATS, p.category)}</select></div>
+    <div class="field"><label for="ed-area">منطقتك في العريش</label><select class="inp" id="ed-area">${optsHtml(AREAS, p.area)}</select></div>
+    <div class="field"><label for="ed-exp">سنين الخبرة</label><input class="inp" id="ed-exp" inputmode="numeric" maxlength="2" value="${esc(p.experience_years)}"></div>
+    <div class="field"><label for="ed-bio">نبذة عن شغلك (اختياري)</label><textarea class="inp" id="ed-bio" rows="3" maxlength="500">${esc(p.bio || "")}</textarea></div>` : ""}
+    <button class="btn btn-pri" id="ed-btn" type="button" data-act="saveAccount">حفظ التعديلات</button>
+    <button class="btn btn-ghost" type="button" data-act="closeModal">إلغاء</button>`);
+}
+async function saveAccount(){
+  const p = profile; if(!p || !me) return;
+  const full_name = $("ed-name").value.trim();
+  if(full_name.length < 3) return toast("اكتب اسمك بالكامل");
+  if(full_name.length > 18) return toast("الاسم أقصاه 18 حرف");
+  const patch = { full_name };
+  if(p.role === "craftsman"){
+    const exp = normDigits($("ed-exp").value).trim();
+    if(!/^\d{1,2}$/.test(exp)) return toast("اكتب سنين خبرتك بالأرقام");
+    Object.assign(patch, { category: $("ed-cat").value, area: $("ed-area").value, experience_years: parseInt(exp, 10), bio: $("ed-bio").value.trim() || null });
+  }
+  const b = $("ed-btn"); b.disabled = true;
+  const { data, error } = await sb.from("profiles").update(patch).eq("id", me.id).select("*");
+  if(error || !data || !data.length){ b.disabled = false; return toast("ماقدرناش نحفظ التعديلات، جرب تاني"); }
+  profile = data[0]; closeModal(); toast("تم حفظ التعديلات"); loadAccount();
+}
+
+/* ================= ملف الصنايعي العام ================= */
+let profId = null, profPrev = "s-home";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function nameLink(c){ return isCraft() ? esc(c.other_name) : '<button class="linkbtn" type="button" data-act="openProfile" data-arg="' + esc(c.craft_id) + '">' + esc(c.other_name) + '</button>'; }
+function openProfile(id){
+  if(!UUID_RE.test(id || "")) return;
+  if(current !== "s-profile") profPrev = current;
+  profId = id; showScreen("s-profile");
+}
+function viewMyProfile(){ if(me) openProfile(me.id); }
+function profBack(){ showScreen(profPrev && profPrev !== "s-profile" ? profPrev : "s-home"); }
+async function loadProfilePage(){
+  const box = $("prof-box"), id = profId;
+  const noPage = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>الملف ده مش متاح</p></div>';
+  box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
+  if(!sb) return box.innerHTML = noPage;
+  const [a, b] = await Promise.all([ sb.rpc("craftsman_public_profile", { p_id: id }), sb.rpc("craftsman_public_reviews", { p_id: id }) ]);
+  if(id !== profId || current !== "s-profile") return;
+  if(a.error || !a.data || !a.data.length) return box.innerHTML = noPage;
+  const p = a.data[0], rv = (b.data || []).filter(x => x.comment && String(x.comment).trim());
+  const avg = p.avg_rating != null ? Number(p.avg_rating) : null, n = Number(p.reviews_count || 0);
+  box.innerHTML = `<div class="card prof-head">
+      <div class="av">${esc([...String(p.full_name || "")][0] || "؟")}</div>
+      <h1 style="font-size:22px">${esc(p.full_name)}</h1>
+      <p class="mut" style="margin-top:4px">صنايعي ${esc(p.category)}${p.area ? " — " + esc(p.area) : ""}</p>
+      <p style="margin-top:10px;font-weight:800">${avg ? stars(Math.round(avg)) + " " + avg.toFixed(1) + ' <span class="mut">(' + n + " تقييم)</span>" : '<span class="mut">لسه مفيش تقييمات</span>'}</p>
+      ${p.experience_years != null ? `<p class="mut" style="margin-top:6px">${esc(p.experience_years)} سنة خبرة</p>` : ""}
+      ${p.bio ? `<p style="margin-top:12px;line-height:1.9;font-size:14px;white-space:pre-wrap;word-break:break-word">${esc(p.bio)}</p>` : ""}
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">التعليقات</h3>
+      ${rv.length ? rv.map(x => `<div class="rv"><div class="rv-top"><b>${esc(x.reviewer || "عميل")}</b><span>${stars(Number(x.rating) || 0)}</span></div><p>${esc(x.comment)}</p><span class="mut" style="font-size:12px">${fmtDate(x.created_at)}</span></div>`).join("") : '<p class="mut">لسه مفيش تعليقات</p>'}
+    </div>
+    <button class="btn btn-ghost" type="button" data-act="shareProfile">مشاركة الملف</button>`;
+}
+async function shareProfile(){
+  const url = location.origin + location.pathname + "?c=" + profId;
+  try { if(navigator.share){ await navigator.share({ title: BASE_TITLE, url }); return; } } catch(e) { if(e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("تم نسخ الرابط"); } catch(e) { toast(url); }
 }
 
 /* ================= مودال ================= */
@@ -1149,6 +1338,8 @@ async function init(){
     showScreen("s-auth");
     $("auth-msg").textContent = "خطأ من الدخول بجوجل: " + oauthErr;
   }
+  // رابط ملف صنايعي مباشر: ?c=<id>
+  try { const cp = new URLSearchParams(location.search).get("c"); if(cp && UUID_RE.test(cp) && !oauthErr && !needComplete) openProfile(cp); } catch(e) {}
   // لو المستخدم رجع للصفحة بعد ما حسابه اتحذف، نتأكد ونطلّعه
   document.addEventListener("visibilitychange", async () => {
     if(document.visibilityState === "visible" && me && !(await checkUserStillExists())) forceLogout();
@@ -1167,6 +1358,7 @@ init();
 const D = e => e.dataset;
 const ACT_ARGS = {
   showChats: e => [D(e).id], cancelRequest: e => [D(e).id], contactJob: e => [D(e).id], ignoreJob: e => [D(e).id],
+  holdDone: e => [D(e).id], holdNotDone: e => [D(e).id], renewRequest: e => [D(e).id],
   openNotif: e => [D(e).i], openChat: e => [D(e).r, D(e).c], rateReq: e => [D(e).r, D(e).c]
 };
 const INPUT_FX = { autosize: el => { el.style.height = ""; el.style.height = Math.min(el.scrollHeight, 110) + "px"; } };
