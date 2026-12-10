@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a0e">
+<title>ورشة العريش — شغل الصنايعية في العريش</title>
+<meta name="description" content="ورشة العريش: بتشتغل كهرباء أو سباكة أو نجارة في العريش؟ سجّل اسمك وتخصصك ومنطقتك، وطلبات تخصصك توصلك على الشات جوه الموقع. العميل بينشر طلبه مجانًا، ورقمه مش بيظهر، والفلوس كاش بعد ما الشغل يخلص.">
+<link rel="preload" href="assets/fonts/amiri700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="config.js" defer></script>
+<script src="join.js" defer></script>
+<script src="reveals.js" defer></script>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <img src="assets/img/backdrop.jpg" alt="" width="1920" height="1200" decoding="async">
+  <span class="scrim"></span>
+</div>
+
+<div class="veil" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 560 112" role="presentation" focusable="false">
+    <g class="mk-paper">
+      <text class="mk-stroke" x="280" y="82">ورشة العريش</text>
+      <text class="mk-fill" x="280" y="82">ورشة العريش</text>
+    </g>
+  </svg>
+</div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top"><b>ورشة العريش</b><span>العريش · شمال سيناء</span></a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#trades">الأقسام</a>
+      <a href="#how">إزاي بتشتغل</a>
+      <a href="#client">للعميل</a>
+      <a href="#privacy">الخصوصية</a>
+    </nav>
+    <a class="hd-login" href="#sheet" data-sheet="login">دخول</a>
+    <a class="btn btn--sm" href="#join" data-sheet="join">انضم كصنايعي
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>
+      <span class="ln"><span class="ln-i">بتشتغل صنايعي</span></span>
+      <span class="ln"><span class="ln-i">في العريش؟</span></span>
+    </h1>
+    <p class="lede">سجّل اسمك وتخصصك ومنطقتك، وبنراجع طلبك قبل ما الحساب يفتح. بعد كده طلبات تخصصك في العريش بتوصلك على الشات جوه الموقع، وتتفق مع العميل بنفسك.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#join" data-sheet="join">انضم كصنايعي
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="#client" data-sheet="request">عندي شغل في البيت — انشر طلب</a>
+    </div>
+    <p class="hero-meta">التسجيل مجاني · بنراجع كل طلب قبل ما الحساب يفتح · الشغل جوه العريش</p>
+  </div>
+</section>
+
+<section class="facts" aria-label="معلومات أساسية">
+  <div class="wrap">
+    <div class="facts-in">
+      <div class="fact"><span class="mono">01</span><b>طلبات تخصصك بس</b></div>
+      <div class="fact"><span class="mono">02</span><b>الحساب بعد المراجعة</b></div>
+      <div class="fact"><span class="mono">03</span><b>رقم العميل محفوظ</b></div>
+      <div class="fact"><span class="mono">04</span><b>الشغل جوه العريش</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trades">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>تلات تخصصات، وكل واحد ليه طلباته</h2>
+      <p>الطلب بيروح للصنايعية في نفس التخصص بس، عشان اللي يرد يكون فاهم شغله من أول مرة.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <figure class="plate"><img src="assets/img/electric.jpg" width="640" height="480" alt="لوحة كهرباء وأسلاك"></figure>
+        <div class="card-b">
+          <h3>كهرباء</h3>
+          <p>أعطال وأسلاك، تأسيس وتشطيب، لوحات وأجهزة، وتركيب سخانات.</p>
+          <a class="card-link" href="#join" data-sheet="join" data-trade="كهرباء">سجّل في كهرباء
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <figure class="plate"><img src="assets/img/plumb.jpg" width="565" height="424" alt="مواسير سباكة"></figure>
+        <div class="card-b">
+          <h3>سباكة</h3>
+          <p>أعطال وتسريبات، تأسيس، سخانات مياه، وأطقم حمامات ومطابخ.</p>
+          <a class="card-link" href="#join" data-sheet="join" data-trade="سباكة">سجّل في سباكة
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <figure class="plate"><img src="assets/img/carp.jpg" width="569" height="427" alt="نجار بيشتغل في خشب"></figure>
+        <div class="card-b">
+          <h3>نجارة</h3>
+          <p>أبواب وشبابيك، غرف وأثاث، مطابخ خشبية، وتصليح وصيانة.</p>
+          <a class="card-link" href="#join" data-sheet="join" data-trade="نجارة">سجّل في نجارة
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+    <p class="trades-note">وأقسام تانية قريب.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>من التسجيل لأول طلب</h2>
+    </div>
+    <div class="panel steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>سجّل بياناتك</h3>
+        <p>الاسم، التخصص، المنطقة، وسنين الخبرة. أربع حاجات وبس.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>بنراجع الطلب</h3>
+        <p>الحساب بيفتح بعد المراجعة، مش على طول.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>الطلبات توصلك</h3>
+        <p>طلبات تخصصك في العريش توصلك على الشات، وترد على اللي يناسبك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band">
+  <div class="wrap">
+    <figure class="plate plate--wide">
+      <img src="assets/img/band.jpg" width="1200" height="675" alt="نجار بيشتغل على خشب في ورشة">
+    </figure>
+    <figcaption class="cap"><span class="mono">PLATE 01</span><span>صورة مؤقتة للعرض. المكان ده محجوز لصورة من العريش.</span></figcaption>
+    <div class="panel statement-panel">
+      <p class="statement">العميل بينشر طلبه مجانًا، والفلوس بتوصلك كاش بعد ما الشغل يخلص.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <div class="wrap">
+    <div class="panel join">
+      <div class="join-t">
+        <h2>انضم، وخلي الشغل يوصلك</h2>
+        <p>التسجيل بالاسم والتخصص والمنطقة وسنين الخبرة. بنراجع الطلب، وبعد ما الحساب يفتح بتوصل لك طلبات تخصصك في العريش.</p>
+        <ul>
+          <li><span class="mono">01</span>التسجيل بالاسم والتخصص والمنطقة وسنين الخبرة.</li>
+          <li><span class="mono">02</span>بنراجع الطلب، والحساب بيفتح بعد المراجعة.</li>
+          <li><span class="mono">03</span>رقم العميل مش بيظهر لك إلا لو هو اده لك بنفسه.</li>
+        </ul>
+        <a class="btn btn--primary" href="#join" data-sheet="join">انضم كصنايعي
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+        </a>
+      </div>
+      <figure class="plate">
+        <img src="assets/img/join.jpg" width="675" height="506" alt="طاولة عليها عدة وشنط شغل">
+      </figure>
+    </div>
+    <figcaption class="cap"><span class="mono">PLATE 02</span><span>صورة مؤقتة للعرض.</span></figcaption>
+  </div>
+</section>
+
+<section class="sec" id="client">
+  <div class="wrap">
+    <div class="panel client">
+      <div class="sec-h">
+        <h2>عندك شغل في البيت؟</h2>
+        <p>انشر طلبك مرة واحدة، والصنايعية المعتمدين في نفس التخصص هيتواصلوا معاك على الشات جوه الموقع.</p>
+      </div>
+      <a class="btn btn--primary" href="#client" data-sheet="request">انشر طلبك
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 5 8l6 5"/></svg>
+      </a>
+      <div class="client-list">
+        <div class="fact"><span class="mono">01</span><b>الطلب مجاني</b></div>
+        <div class="fact"><span class="mono">02</span><b>رقمك مش بيظهر</b></div>
+        <div class="fact"><span class="mono">03</span><b>الدفع كاش بعد الشغل</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="areas">
+  <div class="wrap">
+    <div class="panel areas-panel">
+      <div class="sec-h">
+        <h2>بنشتغل في أحياء العريش كلها</h2>
+      </div>
+      <div class="areas">
+        <div class="area"><span class="mono">01</span>حي أول العريش</div>
+        <div class="area"><span class="mono">02</span>حي ثاني العريش</div>
+        <div class="area"><span class="mono">03</span>حي ثالث العريش</div>
+        <div class="area"><span class="mono">04</span>حي رابع العريش</div>
+        <div class="area"><span class="mono">05</span>حي السلام</div>
+        <div class="area"><span class="mono">06</span>حي النصر</div>
+        <div class="area"><span class="mono">07</span>حي الزهور</div>
+        <div class="area"><span class="mono">08</span>حي المستقبل</div>
+        <div class="area"><span class="mono">09</span>وسط البلد</div>
+        <div class="area"><span class="mono">10</span>المنطقة الصناعية</div>
+        <div class="area"><span class="mono">11</span>كفر العريش الجديدة</div>
+        <div class="area"><span class="mono">12</span>أبو صقل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="privacy">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>اللي بتوافق عليه قبل ما تسجّل أو تنشر طلب</h2>
+    </div>
+    <div class="legal">
+      <div class="legal-card">
+        <h3>إيه البيانات اللي بنجمعها؟</h3>
+        <p>اسمك ورقم موبايلك ومنطقتك وتفاصيل الطلبات اللي بتنشرها. وللصنايعية: التخصص وسنين الخبرة.</p>
+      </div>
+      <div class="legal-card">
+        <h3>بنخزنها فين وبنستخدمها في إيه؟</h3>
+        <p>بتتخزن في قاعدة بيانات مؤمّنة، وبنستخدمها بس عشان نوصّلك بالصنايعي المناسب أو نراجع طلب انضمامك كصنايعي.</p>
+      </div>
+      <div class="legal-card">
+        <h3>مين يشوف رقمك؟</h3>
+        <p>التواصل بيتم بالشات جوه الموقع ورقمك مش بيظهر للصنايعي، إلا لو إنت اديته له بنفسك.</p>
+      </div>
+      <div class="legal-card">
+        <h3>حذف البيانات</h3>
+        <p>تقدر تحذف حسابك وبياناتك نهائيًا بنفسك من صفحة «حسابي» (زرار «حذف الحساب نهائيًا»)، ولو احتجت مساعدة كلمنا من «تواصل معنا».</p>
+      </div>
+      <div class="legal-card">
+        <h3>شروط الاستخدام</h3>
+        <p>ورشة العريش بتوصّلك بصنايعي، لكن الاتفاق على السعر وتنفيذ الشغل بيتم بينك وبين الصنايعي مباشرة. الدفع كاش للصنايعي بعد ما الشغل يخلص. اتأكد من الشغل قبل ما تدفع.</p>
+      </div>
+      <div class="legal-card">
+        <h3>السلوك داخل المحادثات</h3>
+        <p>التحرش أو الألفاظ المسيئة أو محاولات النصب ممنوعة، وممكن تؤدي لإيقاف الحساب. تقدر تبلّغ عن أي مستخدم أو تحظره من جوه المحادثة، وإحنا بنراجع البلاغات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-in">
+      <div>
+        <a class="brand" href="#top"><b>ورشة العريش</b></a>
+        <p>بنوصّل صنايعية العريش بأهل العريش. التسجيل بيتراجع قبل ما الحساب يفتح، والتخصص هو اللي بيحدد الطلبات اللي توصلك.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="https://wa.me/201508207016">تواصل معنا على واتساب</a></li>
+          <li><a href="#join" data-sheet="join">انضم كصنايعي</a></li>
+          <li><a href="#client" data-sheet="request">انشر طلبك</a></li>
+          <li><a href="#privacy">الخصوصية والشروط</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credits">الصور في الصفحة دي مؤقتة للعرض، ومرخّصة من Unsplash: استخدام تجاري مجاني، من غير إذن ومن غير مقابل. الأماكن المعلّمة <span class="mono">PLATE</span> هي اللي هتتبدل بصور العريش الحقيقية.</p>
+    <p class="credits credits-names">صورة الكثبان: <b>Wolfgang Hasselmann</b>. باقي الصور: <span dir="ltr">Bailey Alexander · Alice Roncato · Toolmash Expo · Samuel Cruz · Roger Starnes Sr · Barn Images</span></p>
+    <p class="copy">© 2026 ورشة العريش — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- join + request, in place. Without JS both panels sit at the end of the page. -->
+<div class="sheet" id="sheet">
+  <div class="sheet-veil" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-join-title">
+    <button class="sheet-x" type="button" data-close aria-label="إغلاق">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+
+    <div class="sheet-view is-active" data-view="join">
+      <h2 id="sheet-join-title">انضم كصنايعي</h2>
+      <p class="sheet-sub">خمس حاجات وبس. بنراجع كل طلب، والحساب بيفتح بعد المراجعة.</p>
+      <form class="form" data-form="join" novalidate>
+        <div class="field field--wide">
+          <label for="j-name">الاسم بالكامل</label>
+          <input id="j-name" name="name" type="text" autocomplete="name" required>
+          <span class="err">اكتب اسمك</span>
+        </div>
+        <div class="field">
+          <label for="j-trade">التخصص</label>
+          <select id="j-trade" name="trade" required>
+            <option value="" selected disabled>اختار التخصص</option>
+            <option>كهرباء</option>
+            <option>سباكة</option>
+            <option>نجارة</option>
+          </select>
+          <span class="err">اختار التخصص</span>
+        </div>
+        <div class="field">
+          <label for="j-area">المنطقة</label>
+          <select id="j-area" name="area" required>
+            <option value="" selected disabled>اختار المنطقة</option>
+            <option>حي أول العريش</option>
+            <option>حي ثاني العريش</option>
+            <option>حي ثالث العريش</option>
+            <option>حي رابع العريش</option>
+            <option>حي السلام</option>
+            <option>حي النصر</option>
+            <option>حي الزهور</option>
+            <option>حي المستقبل</option>
+            <option>وسط البلد</option>
+            <option>المنطقة الصناعية</option>
+            <option>كفر العريش الجديدة</option>
+            <option>أبو صقل</option>
+          </select>
+          <span class="err">اختار المنطقة</span>
+        </div>
+        <div class="field">
+          <label for="j-years">سنين الخبرة</label>
+          <input id="j-years" name="years" type="number" min="0" max="60" inputmode="numeric" required>
+          <span class="err">اكتب عدد سنين الخبرة</span>
+        </div>
+        <div class="field">
+          <label for="j-phone">رقم الموبايل</label>
+          <input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+          <span class="err">اكتب رقم موبايل صحيح</span>
+        </div>
+        <div class="field field--wide">
+          <label for="j-note">حاجة تحب تضيفها؟ <span class="opt">اختياري</span></label>
+          <textarea id="j-note" name="note" rows="3"></textarea>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">ابعت طلب الانضمام</button>
+        <p class="form-note">رقمك مش بيظهر للعملاء. التواصل بيتم على الشات جوه الموقع.</p>
+      </form>
+      <p class="form-note switch-line">عندك حساب خلاص؟ <a class="linkish" href="#sheet" data-sheet="login">ادخل من هنا</a></p>
+      <div class="sheet-done" hidden>
+        <h2>وصلنا طلبك</h2>
+        <p class="done-msg"></p>
+        <p class="done-ref mono"></p>
+        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
+      </div>
+    </div>
+
+    <div class="sheet-view" data-view="login">
+      <h2 id="sheet-login-title">دخول الصنايعي</h2>
+      <p class="sheet-sub">ادخل برقم الموبايل وكلمة السر اللي جالك بعد ما طلب انضمامك اتقبل.</p>
+      <form class="form form--login" data-form="login" novalidate>
+        <div class="field field--float">
+          <input id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required>
+          <label for="l-phone">رقم الموبايل</label>
+          <span class="err">اكتب رقم موبايل صح</span>
+        </div>
+        <div class="field field--float">
+          <input id="l-pass" name="password" type="password" autocomplete="current-password" placeholder=" " required>
+          <label for="l-pass">كلمة السر</label>
+          <span class="err">كلمة السر ٦ حروف على الأقل</span>
+        </div>
+        <div class="login-row">
+          <label class="check"><input type="checkbox" name="remember" value="1"><span>افتكرني على الجهاز ده</span></label>
+          <button class="linkish" type="button" data-forgot aria-expanded="false" aria-controls="forgot-note">نسيت كلمة السر؟</button>
+        </div>
+        <p class="forgot-note" id="forgot-note">الاسترجاع التلقائي لسه مش متوصل. ابعتلنا على واتساب من نفس الرقم اللي سجلت بيه، وهنرجعلك كلمة السر بعد ما نتأكد منك.</p>
+        <button class="btn btn--primary btn--block" type="submit">دخول</button>
+        <p class="form-note switch-line">معندكش حساب؟ <a class="linkish" href="#sheet" data-sheet="join">انضم كصنايعي</a></p>
+      </form>
+      <div class="sheet-done" hidden>
+        <h2>الدخول لسه مش شغال</h2>
+        <p class="done-msg"></p>
+        <p class="done-ref mono"></p>
+        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
+      </div>
+    </div>
+
+    <div class="sheet-view" data-view="request">
+      <h2 id="sheet-request-title">انشر طلبك</h2>
+      <p class="sheet-sub">الطلب مجاني، ورقمك مش بيظهر. الصنايعية في نفس التخصص هيتواصلوا معاك على الشات.</p>
+      <form class="form" data-form="request" novalidate>
+        <div class="field">
+          <label for="r-name">الاسم</label>
+          <input id="r-name" name="name" type="text" autocomplete="name" required>
+          <span class="err">اكتب اسمك</span>
+        </div>
+        <div class="field">
+          <label for="r-phone">رقم الموبايل</label>
+          <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+          <span class="err">اكتب رقم موبايل صحيح</span>
+        </div>
+        <div class="field">
+          <label for="r-trade">التخصص المطلوب</label>
+          <select id="r-trade" name="trade" required>
+            <option value="" selected disabled>اختار التخصص</option>
+            <option>كهرباء</option>
+            <option>سباكة</option>
+            <option>نجارة</option>
+          </select>
+          <span class="err">اختار التخصص</span>
+        </div>
+        <div class="field">
+          <label for="r-area">المنطقة</label>
+          <select id="r-area" name="area" required>
+            <option value="" selected disabled>اختار المنطقة</option>
+            <option>حي أول العريش</option>
+            <option>حي ثاني العريش</option>
+            <option>حي ثالث العريش</option>
+            <option>حي رابع العريش</option>
+            <option>حي السلام</option>
+            <option>حي النصر</option>
+            <option>حي الزهور</option>
+            <option>حي المستقبل</option>
+            <option>وسط البلد</option>
+            <option>المنطقة الصناعية</option>
+            <option>كفر العريش الجديدة</option>
+            <option>أبو صقل</option>
+          </select>
+          <span class="err">اختار المنطقة</span>
+        </div>
+        <div class="field field--wide">
+          <label for="r-desc">الشغل المطلوب</label>
+          <textarea id="r-desc" name="description" rows="4" required placeholder="مثال: عايز أظبط سباكة الحمام كله"></textarea>
+          <span class="err">اكتب الشغل المطلوب</span>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">انشر الطلب</button>
+        <p class="form-note">رقمك مش بيظهر للصنايعي. الدفع كاش بعد ما الشغل يخلص.</p>
+      </form>
+      <div class="sheet-done" hidden>
+        <h2>وصلنا طلبك</h2>
+        <p class="done-msg"></p>
+        <p class="done-ref mono"></p>
+        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
