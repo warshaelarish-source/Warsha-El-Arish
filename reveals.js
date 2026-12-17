@@ -26,7 +26,7 @@
   gsap.set('.hero h1 .ln-i', { yPercent: 112 });
   gsap.set('.hero .lede, .hero .actions, .hero-meta', { y: 18, opacity: 0 });
 
-  var veil = root.classList.contains('intro-off') ? 0 : 0.62;
+  var veil = root.classList.contains('intro-off') ? 0 : 8;
   var tl = gsap.timeline({ delay: veil, defaults: { ease: E } });
   tl.to('.hero h1 .ln-i', { yPercent: 0, duration: 1.05, stagger: 0.09 }, 0)
     .to('.hero .lede', { y: 0, opacity: 1, duration: D }, 0.32)

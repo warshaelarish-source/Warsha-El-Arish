@@ -8,14 +8,14 @@
 
   var root = document.documentElement;
   root.classList.add('has-js');
-  var KEY = 'warsha-intro-v1';
+  var KEY = 'warsha-intro-v2';
   var seen = false;
   var reduce = false;
 
   try { seen = window.sessionStorage.getItem(KEY) === '1'; } catch (e) { seen = false; }
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
 
-  if (seen || reduce) {
+  if (reduce) {
     root.classList.add('intro-off');
   } else {
     try { window.sessionStorage.setItem(KEY, '1'); } catch (e) {}
@@ -29,7 +29,7 @@
     for (var i = 0; i < events.length; i++) {
       window.addEventListener(events[i], off, true);
     }
-    window.setTimeout(off, 1400);
+    window.setTimeout(off, 8000);
   }
 
   /* Hide the things that will be revealed, before the first paint.
@@ -37,7 +37,7 @@
      and the page is simply a page. */
   if (!reduce) {
     root.classList.add('js');
-    window.setTimeout(function () { root.classList.remove('js'); }, 3500);
+    window.setTimeout(function () { root.classList.remove('js'); }, 9000);
   }
 
 })();
