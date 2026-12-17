@@ -1,532 +1,1210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a1a0e">
-<title>ورشة العريش — شغل الصنايعية في العريش</title>
-<meta name="description" content="ورشة العريش: أي صنايعي في العريش.. كهرباء أو سباكة أو نجارة. اطلب صنايعي دلوقتي أو انضم كصنايعي بدون عمولة، والدفع كاش بعد الشغل.">
-<link rel="preload" href="amiri700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js"></script>
-<script src="gsap.min.js" defer></script>
-<script src="ScrollTrigger.min.js" defer></script>
-<script src="config.js" defer></script>
-<script src="join.js" defer></script>
-<script src="reveals.js" defer></script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#021024">
+<noscript><style>#intro{display:none!important}body{overflow:auto!important}</style></noscript>
+<link rel="icon" href="data:,">
+<title>ورشة العريش — مرحلة التصميم والهيكل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--abyss:#021024; --deep:#052659; --mid:#5483B3; --soft:#7DA0CA; --foam:#C1E8FF;
+--gold:#8A5F00; --gold-bright:#D99A00; --gold-soft:#FFF2D3; --gold-line:#E3BC55;
+--ink:#021024; --ink2:#33587F; --muted:#4A6E94; --sand:#F7FBFF; --card:#FFFFFF;
+--copper:#8A5F00; --copper-d:#8A5F00; --copper-soft:#FFF2D3; --teal:#052659; --teal-soft:#E3F2FF;
+--red:#021024; --red-soft:#EAF4FF; --line:#CFE7FA;
+--shadow:0 12px 32px rgba(2,16,36,.08); --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button,[role=button],select,summary{min-height:42px}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+::placeholder{color:#5B7FA6;opacity:1}
+::selection{background:var(--gold-bright);color:var(--abyss)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.logo{font-family:"Readex Pro",sans-serif;font-size:1.4rem;font-weight:700;color:#fff}
+.notice{background:var(--gold-soft);color:#5C4000;border-bottom:1px solid var(--gold-line);font-size:.88rem;font-weight:600;text-align:center}
+.notice .wrap{padding-top:8px;padding-bottom:8px}
+.view{display:block;position:relative;scroll-margin-top:10px;background:rgba(255,255,255,.74);border-top:1px solid var(--line)}
+.view.alt{background:rgba(234,244,255,.64)}
+#view-home{border-top:0}
+#view-notify{background:rgba(234,244,255,.64)}
+#view-policies{background:rgba(255,255,255,.74)}
+.form,.bill,.trade{border-color:#B9D9F2}
+section{padding:44px 0 60px}
+.sec-h{font-size:clamp(1.85rem,5vw,2.7rem);margin:0 0 10px;color:var(--abyss)}
+.lead{color:var(--ink2);max-width:64ch;margin:0 0 26px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--deep);border-radius:14px;padding:12px 26px;font-weight:700;background:var(--deep);color:#fff;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 10px 22px rgba(5,38,89,.22)}
+.btn:hover{background:var(--abyss)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--soft);box-shadow:none}
+.btn.ghost:hover{background:#E3F2FF}
+.btn.teal{background:#2E5C8A;color:#fff;border-color:#2E5C8A;box-shadow:0 10px 22px rgba(84,131,179,.3)}
+.btn.teal:hover{background:var(--deep)}
+.btn.red{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-bright);box-shadow:none}
+.btn.red:hover{background:#FFE7B3}
+.btn.sm{padding:9px 18px;font-size:.92rem;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:999px;font-size:.8rem;font-weight:700;background:#E3F2FF;color:var(--deep);border:1px solid var(--foam)}
+.chip.teal{background:var(--foam);color:var(--abyss)}
+.chip.red{background:var(--abyss);color:var(--foam);border-color:var(--abyss)}
+.chip.amber{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
+.chip.grey{background:#F0F7FE;color:var(--muted);border-color:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.hero{width:100vw;margin-inline-start:calc(50% - 50vw);position:relative;overflow:hidden;color:#fff;
+padding:58px max(20px,calc((100vw - 1180px)/2 + 20px)) 68px;
+background:radial-gradient(900px 520px at 88% -12%,rgba(84,131,179,.6),transparent 62%),radial-gradient(700px 460px at -10% 115%,rgba(125,160,202,.35),transparent 60%),linear-gradient(158deg,var(--abyss) 0%,var(--deep) 82%);background-size:170% 170%;animation:heroSea 16s ease-in-out infinite alternate}
+.hero::before,.hero::after{content:"";position:absolute;border:1.5px solid rgba(193,232,255,.16);border-radius:50%;pointer-events:none}
+.hero::before{width:560px;height:560px;inset-inline-end:-190px;top:-240px}
+.hero::after{width:380px;height:380px;inset-inline-start:-150px;bottom:-210px}
+.hero-grid{display:grid;gap:34px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.35rem,7.5vw,4.1rem);font-weight:700;line-height:1.3;margin-top:0}
+.hero h1 em{font-style:normal;color:var(--gold-bright)}
+.hero p{font-size:1.1rem;color:#CFE7FA;max-width:54ch;margin:16px 0 0}
+.searchbar{display:flex;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow);margin-top:24px}
+.searchbar input{flex:1;border:0;background:transparent;padding:9px 14px;min-width:0;color:var(--ink)}
+.searchbar input:focus{outline:none}
+.searchbar .btn{border-radius:13px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero .hero-cta .btn:first-child{background:var(--gold-bright);color:var(--abyss);border-color:var(--gold-bright);box-shadow:0 12px 26px rgba(217,154,0,.35)}
+.hero .hero-cta .btn:first-child:hover{background:#E8AC1A}
+.hero .btn.ghost{color:var(--foam);border-color:rgba(193,232,255,.55)}
+.hero .btn.ghost:hover{background:rgba(193,232,255,.14)}
+.hero-img{position:relative;border-radius:190px 190px 26px 26px;overflow:hidden;box-shadow:0 30px 60px rgba(2,16,36,.45);border:6px solid rgba(217,154,0,.55);margin:0}
+.hero-img img{width:100%;height:340px;object-fit:cover;transform:scale(1.14);will-change:transform;filter:saturate(.92)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(5,38,89,0) 45%,rgba(2,16,36,.55) 88%);pointer-events:none}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:1px solid rgba(193,232,255,.22)}
+.trust div{padding:16px 14px 4px;font-size:.92rem;color:#B9D9F2}
+.trust b{display:block;font-size:1rem;color:var(--gold-bright);margin-bottom:2px}
+.marquee{overflow:hidden;border-radius:16px;background:linear-gradient(90deg,var(--abyss),var(--deep) 55%,var(--abyss));margin-top:30px;padding:12px 0}
+.marquee-track{display:flex;width:max-content;animation:marq 26s linear infinite}
+.marquee-track span{white-space:nowrap;font-weight:700;color:var(--foam);padding:0 14px}
+.marquee-track b{color:var(--gold-bright)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.trade{display:grid;gap:0;overflow:hidden;margin-bottom:20px;border-radius:26px}
+.trade img{height:210px;width:100%;object-fit:cover;filter:saturate(.92)}
+.trade .tb{padding:24px}
+.trade h3{font-size:1.65rem;margin-top:12px}
+.trade p{color:var(--ink2);margin:8px 0 14px}
+.price-hint{display:inline-block;font-weight:700;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:12px;padding:7px 14px}
+.trade .tb .btn{margin-top:14px}
+.steps{display:grid;gap:0;border-top:2px solid var(--gold-line)}
+.step{display:flex;gap:18px;padding:22px 6px;border-bottom:1px solid var(--line)}
+.step .n{font-family:"Readex Pro",sans-serif;font-size:2.1rem;font-weight:700;color:var(--gold-bright);line-height:1.1;flex:0 0 44px;text-align:center}
+.step b{font-size:1.08rem;color:var(--abyss)}
+.step p{margin:4px 0 0;color:var(--ink2);font-size:.96rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-weight:700;color:var(--ink2);transition:background .2s,color .2s}
+.filters button:hover{border-color:var(--soft)}
+.filters button.on{background:var(--gold-bright);color:var(--abyss);border-color:var(--gold-bright)}
+.grid{display:grid;gap:16px}
+.craft{padding:22px;display:flex;flex-direction:column;gap:9px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.craft:hover{transform:translateY(-4px);border-color:var(--gold-line);box-shadow:0 20px 40px rgba(5,38,89,.14)}
+.craft .top{display:flex;gap:13px;align-items:center}
+.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,var(--deep),var(--mid));color:var(--foam);display:grid;place-items:center;font-family:"Readex Pro",sans-serif;font-size:1.55rem;font-weight:700;flex:0 0 auto}
+.craft h3{font-size:1.28rem}
+.meta{color:var(--muted);font-size:.89rem}
+.stars{color:var(--gold-bright);letter-spacing:2px}
+.craft .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.avail{font-size:.85rem;font-weight:700}
+.avail.yes{color:var(--gold)}
+.avail.no{color:var(--muted)}
+.form{padding:26px;display:grid;gap:18px;border-radius:26px}
+label{font-weight:700;font-size:.96rem;display:block;margin-bottom:7px;color:var(--abyss)}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+width:100%;border:1.5px solid #B9D9F2;border-radius:14px;padding:13px 16px;background:#F7FBFF;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=email]:focus,input[type=password]:focus,input[type=number]:focus,select:focus,textarea:focus{
+outline:none;border-color:var(--mid);box-shadow:0 0 0 4px rgba(193,232,255,.75)}
+textarea{min-height:112px;resize:vertical}
+.hint{font-size:.87rem;color:var(--muted);margin-top:6px}
+.err{font-size:.9rem;color:var(--abyss);font-weight:700;margin-top:6px;display:none}
+.err::before{content:"⚠ ";color:var(--mid)}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{border:1.5px solid #B9D9F2;background:#fff;border-radius:14px;padding:11px 20px;font-weight:700;color:var(--ink2);transition:background .2s,color .2s}
+.pick button:hover{border-color:var(--soft)}
+.pick button.on{background:var(--deep);border-color:var(--deep);color:var(--foam)}
+.tabs{display:flex;background:#E3F2FF;border-radius:16px;padding:5px;margin-bottom:6px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:12px;padding:11px;font-weight:700;color:var(--ink2)}
+.tabs button.on{background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(5,38,89,.14)}
+.gbtn{width:100%;background:#fff;border:1.5px solid #B9D9F2;border-radius:14px;padding:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--abyss)}
+.gbtn:hover{border-color:var(--soft);background:#F7FBFF}
+.gbtn .g{font-weight:900;color:#4285f4;font-size:1.15rem}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.86rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.meter{height:8px;background:#E3F2FF;border-radius:99px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--soft);transition:width .3s,background .3s}
+.code-row{display:flex;gap:8px;direction:ltr}
+.code-row input{text-align:center;font-size:1.3rem;font-weight:700;padding:11px 0}
+#view-chat{background:radial-gradient(800px 480px at 90% -8%,rgba(84,131,179,.5),transparent 60%),linear-gradient(165deg,var(--abyss),var(--deep) 85%);background-size:170% 170%;animation:heroSea 18s ease-in-out infinite alternate;border-top:0}
+#view-chat .sec-h{color:#fff}
+#view-chat .lead{color:#CFE7FA}
+#view-chat .chip.grey{background:rgba(193,232,255,.13);color:var(--foam);border-color:rgba(193,232,255,.35)}
+.chat-layout{display:grid;gap:16px}
+.convos{display:grid;gap:10px;align-content:start}
+.convo{display:flex;gap:12px;align-items:center;text-align:start;width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(193,232,255,.22);border-radius:18px;padding:13px;color:#fff;transition:background .2s,border-color .2s}
+.convo:hover{background:rgba(193,232,255,.13)}
+.convo.on{border-color:var(--gold-bright);background:rgba(193,232,255,.16)}
+.convo .avatar{width:48px;height:48px;border-radius:15px;font-size:1.25rem;background:linear-gradient(145deg,var(--mid),var(--soft));color:var(--abyss)}
+.convo small{color:#B9D9F2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.badge{background:var(--gold-bright);color:var(--abyss);border-radius:99px;min-width:23px;height:23px;display:grid;place-items:center;font-size:.76rem;font-weight:700;padding:0 7px}
+.thread{display:flex;flex-direction:column;overflow:hidden;border-radius:26px;border:0;box-shadow:0 30px 60px rgba(2,16,36,.4)}
+.thread-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:#fff}
+.thread-head .avatar{width:48px;height:48px;border-radius:15px;font-size:1.25rem}
+.msgs{padding:18px;display:flex;flex-direction:column;gap:11px;min-height:330px;max-height:52vh;overflow-y:auto;background:linear-gradient(180deg,#EEF6FF,#E3F2FF)}
+.msg{max-width:82%;padding:11px 15px;border-radius:18px;font-size:.98rem;box-shadow:0 2px 8px rgba(5,38,89,.08)}
+.msg.me{align-self:flex-start;background:var(--deep);color:#fff;border-end-start-radius:6px}
+.msg.them{align-self:flex-end;background:#fff;border:1px solid var(--line);color:var(--ink);border-end-end-radius:6px}
+.msg.sys{align-self:center;background:#fff;border:1.5px dashed var(--soft);color:var(--deep);font-size:.87rem;font-weight:700;text-align:center;box-shadow:none}
+.msg time{display:block;font-size:.71rem;opacity:.75;margin-top:3px}
+.offer{align-self:flex-end;background:#fff;border:2px solid var(--gold-bright);border-radius:20px;padding:16px;width:min(330px,94%);box-shadow:0 12px 28px rgba(5,38,89,.12)}
+.offer .amt{font-family:"Readex Pro",sans-serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1.25;margin:6px 0}
+.composer{display:flex;gap:8px;padding:13px;border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;border:1.5px solid #B9D9F2;border-radius:14px;padding:12px 16px;min-width:0;background:#F7FBFF;color:var(--ink)}
+.composer input:focus{outline:none;border-color:var(--mid);box-shadow:0 0 0 4px rgba(193,232,255,.75)}
+.icon-btn{width:48px;height:48px;flex:0 0 auto;border-radius:14px;border:1.5px solid #B9D9F2;background:#fff;font-size:1.15rem;display:grid;place-items:center;color:var(--deep)}
+.icon-btn.send{background:var(--deep);border-color:var(--deep);color:var(--foam)}
+.icon-btn.send:hover{background:var(--abyss)}
+.pay-grid{display:grid;gap:18px}
+.bill{padding:26px;border-radius:26px}
+.bill-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.bill-row.total{border-bottom:0;font-size:1.18rem;font-weight:700;color:var(--gold)}
+.bill-row .neg{color:var(--deep);font-weight:700}
+.timeline{display:grid}
+.tl{display:flex;gap:15px;position:relative;padding-bottom:24px}
+.tl::before{content:"";position:absolute;inset-inline-start:16px;top:36px;bottom:0;width:2px;background:var(--foam)}
+.tl:last-child::before{display:none}
+.tl .pt{width:34px;height:34px;border-radius:50%;background:#E3F2FF;color:var(--deep);display:grid;place-items:center;font-weight:700;flex:0 0 auto;z-index:1;border:1.5px solid var(--foam)}
+.tl.done .pt{background:var(--deep);color:var(--foam);border-color:var(--deep)}
+.tl.now .pt{background:var(--gold-bright);color:var(--abyss);border-color:var(--gold-bright);box-shadow:0 0 0 5px rgba(217,154,0,.25)}
+.tl p{margin:3px 0 0;color:var(--ink2);font-size:.94rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--muted);font-size:.84rem}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check li{display:flex;gap:11px;align-items:flex-start}
+.check li::before{content:"✓";background:var(--gold-soft);color:var(--gold);font-weight:900;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font-size:.82rem;margin-top:2px}
+.two{display:grid;gap:18px}
+#view-plans .two>.card:last-child{background:linear-gradient(162deg,var(--deep),var(--abyss) 88%);color:#EAF6FF;border-color:var(--deep);box-shadow:0 26px 52px rgba(2,16,36,.3)}
+#view-plans .two>.card:last-child .meta{color:#B9D9F2}
+#view-plans .two>.card:last-child .hint{color:#B9D9F2}
+#view-plans .two>.card:last-child .serif{color:var(--gold-bright)!important}
+#view-plans .two>.card:last-child .check li::before{background:var(--gold-bright);color:var(--abyss)}
+#view-plans .two>.card:last-child .btn{background:var(--gold-bright);color:var(--abyss);border-color:var(--gold-bright)}
+#view-plans .two>.card:last-child .btn:hover{background:#E8AC1A}
+.toast{position:fixed;inset-inline:16px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
+background:var(--abyss);color:var(--foam);border:1px solid rgba(193,232,255,.4);border-radius:16px;padding:14px 20px;font-weight:700;box-shadow:0 20px 44px rgba(2,16,36,.4);
+opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;max-width:520px;margin:0 auto;text-align:center}
+.toast.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(2,16,36,.64);backdrop-filter:blur(4px);display:none;place-items:end center;padding:0}
+.modal.on{display:grid}
+.sheet{background:#fff;border-radius:28px 28px 0 0;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:26px;
+padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{background:linear-gradient(180deg,var(--deep),var(--abyss));background-size:100% 230%;animation:heroSea 18s ease-in-out infinite alternate;color:#B9D9F2;padding:46px 0 26px}
+footer .btn.ghost{color:var(--foam);border-color:rgba(193,232,255,.5)}
+footer .btn.ghost:hover{background:rgba(193,232,255,.14)}
+.credit{font-size:.81rem;color:var(--soft);margin-top:16px}
+.credit a{color:var(--foam)}
+#scrollProgress{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;z-index:65;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:0 4px 4px 0}
+#toTop{position:fixed;inset-inline-end:16px;z-index:64;width:52px;height:52px;border-radius:16px;border:1.5px solid var(--gold-bright);background:var(--gold-bright);color:var(--abyss);font-size:1.3rem;display:none;place-items:center;box-shadow:0 16px 34px rgba(2,16,36,.35);
+bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#toTop.show{display:grid;animation:fadeUp .35s ease both}
+body.js-anim .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.js-anim .reveal.rv-side-a{transform:translateX(40px)}
+body.js-anim .reveal.rv-side-b{transform:translateX(-40px)}
+body.js-anim .reveal.rv-zoom{transform:translateY(20px) scale(.96)}
+body.js-anim .reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sea{position:fixed;inset:-14% 0;z-index:0;pointer-events:none;opacity:.8;background:radial-gradient(45% 30% at 12% 8%,rgba(217,154,0,.3),transparent 70%),radial-gradient(60% 42% at 85% 100%,rgba(5,38,89,.55),transparent 70%),linear-gradient(180deg,#D6EEFF,var(--foam) 18%,#8FB8DC 42%,var(--soft) 66%,var(--mid) 88%,var(--deep) 115%);animation:seaDrift 18s ease-in-out infinite alternate}
+@keyframes seaDrift{from{transform:translateY(-4.5%)}to{transform:translateY(4.5%)}}
+.sea::before,.sea::after{content:"";position:absolute;left:0;width:200%;background-repeat:repeat-x;animation:seaWave var(--wd,9s) linear infinite}
+.sea::before{bottom:10%;height:104px;opacity:.55;--wp:720px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70 Q90 35 180 70 T360 70 T540 70 T720 70 V120 H0 Z' fill='%23C1E8FF'/%3E%3C/svg%3E");background-size:720px 100%}
+.sea::after{bottom:9.2%;height:148px;opacity:.35;--wp:960px;--wd:15s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 120' preserveAspectRatio='none'%3E%3Cpath d='M0 74 Q120 38 240 74 T480 74 T720 74 T960 74 V120 H0 Z' fill='%235483B3'/%3E%3C/svg%3E");background-size:960px 100%}
+@keyframes seaWave{to{transform:translateX(calc(var(--wp)*-1))}}
+.sea i{position:absolute;bottom:7%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.85);opacity:0;animation:bubble var(--t) linear var(--d) infinite}
+@keyframes bubble{12%{opacity:.75}50%{transform:translate(14px,-46vh)}85%{opacity:.55}100%{transform:translate(-8px,-94vh);opacity:0}}
+main,footer,.notice{position:relative;z-index:1}
+body.intro-lock .sea,body.intro-lock .sea i,body.intro-lock .sea::before,body.intro-lock .sea::after{animation-play-state:paused}
+@keyframes heroSea{from{background-position:0 0}to{background-position:100% 100%}}
+body.intro-lock{overflow:hidden;height:100dvh}
+#intro{position:fixed;inset:0;z-index:200;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+background:linear-gradient(180deg,var(--foam) 0%,var(--soft) 30%,var(--mid) 52%,var(--deep) 78%,var(--abyss) 100%);
+background-size:100% 230%;animation:introSea 7.4s ease both,introAuto .7s cubic-bezier(.7,0,.2,1) 7.55s forwards}
+@keyframes introSea{0%{background-position:50% 0}55%{background-position:50% 58%}100%{background-position:50% 100%}}
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 58% at 50% 40%,transparent 30%,rgba(2,16,36,.45) 100%)}
+#intro.exit{animation:none;transform:translateY(-101%);transition:transform .7s cubic-bezier(.7,0,.2,1) .15s}
+@keyframes introAuto{to{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-101%)}}
+.sky i{position:absolute;bottom:-4vh;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:var(--gold-bright);
+box-shadow:0 0 12px 2px rgba(217,154,0,.55);opacity:0;pointer-events:none;animation:spark var(--t,3.6s) linear var(--d,0s) infinite}
+.sky i:nth-child(even){background:var(--foam);box-shadow:0 0 12px 2px rgba(193,232,255,.5)}
+@keyframes spark{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.95}55%{transform:translate(3vw,-54vh) scale(1)}100%{transform:translate(-2vw,-106vh) scale(.35);opacity:0}}
+.ring{position:absolute;top:41%;left:50%;width:330px;height:330px;margin:-165px;border:1.5px solid rgba(217,154,0,.4);border-radius:50%;pointer-events:none;animation:ringOut 3.6s ease-out infinite}
+.ring.r2{border-color:rgba(193,232,255,.35);animation-delay:1.8s}
+@keyframes ringOut{0%{transform:scale(.32);opacity:0}25%{opacity:.85}100%{transform:scale(2);opacity:0}}
+.wave{position:absolute;bottom:-8px;left:0;width:200%;height:96px;pointer-events:none;animation:waveSlide 7s linear infinite}
+.wave.w2{opacity:.45;animation-duration:11s;animation-direction:reverse}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-16.666%)}}
+.fly{position:absolute;z-index:1;width:122px;padding:6px 6px 5px;background:#FFFDF6;border-radius:10px;box-shadow:0 26px 50px rgba(2,16,36,.5);pointer-events:none;animation:fly 7.4s cubic-bezier(.22,.9,.26,1) both;will-change:transform,opacity}
+.fly img{width:100%;height:108px;object-fit:cover;border-radius:6px}
+.fly span{display:block;text-align:center;font-size:.8rem;font-weight:700;color:#33587F;line-height:1.5;padding-top:3px}
+.f1{top:9%;inset-inline-start:6%;--fx:-58vw;--fy:44vh;--fr:-160deg;--ex:-58vw;--ey:-44vh}
+.f1 img{object-position:72% 50%}
+.f2{top:12%;inset-inline-end:6%;--fx:58vw;--fy:40vh;--fr:150deg;--ex:58vw;--ey:-40vh;animation-delay:.16s;animation-duration:7.24s}
+.f2 img{object-position:62% 50%}
+.f3{bottom:17%;inset-inline-start:5%;--fx:-58vw;--fy:-30vh;--fr:140deg;--ex:-58vw;--ey:42vh;animation-delay:.32s;animation-duration:7.08s}
+.f3 img{object-position:74% 50%}
+.f4{bottom:20%;inset-inline-end:7%;--fx:58vw;--fy:-34vh;--fr:-140deg;--ex:58vw;--ey:40vh;animation-delay:.48s;animation-duration:6.92s}
+.f4 img{object-position:68% 50%}
+@keyframes fly{
+0%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.35);opacity:0}
+11%{opacity:1}
+17%{transform:translate(calc(var(--fx)*-.045),-13px) rotate(9deg) scale(1.08)}
+23%{transform:translate(0,0) rotate(-4deg) scale(1)}
+40%{transform:translate(-10px,-18px) rotate(6deg)}
+57%{transform:translate(12px,10px) rotate(-7deg)}
+74%{transform:translate(-8px,-14px) rotate(5deg)}
+87%{transform:translate(0,0) rotate(0);opacity:1}
+100%{transform:translate(var(--ex),var(--ey)) rotate(calc(var(--fr)*-1.15)) scale(.38);opacity:0}}
+#intro.exit .fly{animation:flyExit .65s cubic-bezier(.5,0,.8,.4) both}
+@keyframes flyExit{to{transform:translate(var(--ex),var(--ey)) rotate(220deg) scale(.4);opacity:0}}
+#intro.exit .ring,#intro.exit .wave,#intro.exit .sky{opacity:0;transition:opacity .4s}
+.intro-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+#intro.exit .intro-in{animation:inOut .6s ease both}
+@keyframes inOut{to{opacity:0;transform:translateY(-58px) scale(.96);filter:blur(5px)}}
+.intro-kicker{color:#EAF6FF;font-weight:700;letter-spacing:.02em;text-shadow:0 3px 16px rgba(2,16,36,.55);animation:kickFly 7.4s ease both}
+@keyframes kickFly{0%{opacity:0;transform:translateY(-46px)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+.intro-title{font-family:"Readex Pro",sans-serif;font-size:clamp(3rem,14vw,6rem);font-weight:700;line-height:1.2;color:#fff;text-shadow:0 16px 46px rgba(2,16,36,.6)}
+.intro-title .w{display:inline-block;will-change:transform,opacity}
+.intro-title .w1{animation:wordR 7.4s cubic-bezier(.2,.9,.25,1) both}
+.intro-title .w2{font-style:normal;color:var(--gold-bright);animation:wordL 7.4s cubic-bezier(.2,.9,.25,1) both}
+@keyframes wordR{0%{transform:translateX(64vw) rotate(7deg);opacity:0;filter:blur(10px)}14%{transform:translateX(-9px) rotate(-1deg);opacity:1;filter:blur(0)}20%,87%{transform:none;opacity:1;filter:blur(0)}100%{transform:translateY(-70px) scale(.93);opacity:0;filter:blur(6px)}}
+@keyframes wordL{0%{transform:translateX(-64vw) rotate(-7deg);opacity:0;filter:blur(10px)}16%{transform:translateX(9px) rotate(1deg);opacity:1;filter:blur(0)}22%,87%{transform:none;opacity:1;filter:blur(0)}100%{transform:translateY(-70px) scale(.93);opacity:0;filter:blur(6px)}}
+.intro-phase{min-height:1.9em;font-size:clamp(1.08rem,4.6vw,1.45rem);font-weight:700;color:#EAF6FF;text-shadow:0 4px 18px rgba(2,16,36,.6);transition:opacity .32s ease,transform .32s ease,filter .32s ease}
+.intro-phase.pre{opacity:0;transform:translateY(20px);filter:blur(4px)}
+.intro-phase.swap{opacity:0;transform:translateY(-20px) scale(.97);filter:blur(4px)}
+.intro-trades{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.intro-trades span{background:rgba(2,16,36,.42);border:1.5px solid rgba(217,154,0,.75);color:#fff;border-radius:999px;padding:9px 24px;font-weight:700;font-size:1.02rem;backdrop-filter:blur(3px);animation:chipFly 5.7s cubic-bezier(.22,.9,.26,1) 1.5s both;will-change:transform,opacity}
+.intro-trades span:nth-child(1){--cr:-14deg;--cx:-34vw}
+.intro-trades span:nth-child(2){--cr:10deg;--cx:0vw;animation-delay:1.7s;animation-duration:5.5s}
+.intro-trades span:nth-child(3){--cr:-9deg;--cx:34vw;animation-delay:1.9s;animation-duration:5.3s}
+@keyframes chipFly{
+0%{transform:translateY(48vh) rotate(var(--cr)) scale(.6);opacity:0}
+13%{transform:translateY(-12px) rotate(calc(var(--cr)*-.4)) scale(1.06);opacity:1}
+19%{transform:none}
+42%{transform:translateY(-9px) rotate(2deg)}
+64%{transform:translateY(6px) rotate(-2deg)}
+84%{transform:none;opacity:1}
+100%{transform:translate(var(--cx),-42vh) rotate(calc(var(--cr)*2.4)) scale(.55);opacity:0}}
+@keyframes skipFly{0%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(36px)}}
+#introSkip{position:relative;z-index:2;margin-top:20px;background:rgba(2,16,36,.72);color:var(--gold-bright);border:1.5px solid var(--gold-bright);border-radius:14px;padding:12px 32px;font-weight:700;min-height:50px;animation:skipFly 7.4s ease both}
+#introSkip:hover{background:var(--abyss)}
+@media(max-width:640px){
+.fly{width:86px;padding:5px 5px 4px}.fly img{height:76px}.fly span{font-size:.72rem}
+.f1{top:7%;inset-inline-start:4%}.f2{top:10%;inset-inline-end:4%}
+.f3{bottom:14%;inset-inline-start:3%}.f4{bottom:17%;inset-inline-end:4%}
+.ring{width:250px;height:250px;margin:-125px}
+}
+@media(max-width:640px){
+.logo{font-size:1.2rem;white-space:nowrap}
+section{padding:36px 0 48px}
+.form,.bill{padding:20px}
+.hero{padding-top:44px;padding-bottom:52px}
+.trust div{padding-inline:8px}
+.msg{max-width:88%}
+}
+@media(min-width:760px){
+.trust{grid-template-columns:repeat(4,1fr)}
+.trade{grid-template-columns:.92fr 1.08fr}
+.trade img{height:100%;min-height:250px}
+.trade.flip img{order:2}
+.steps{grid-template-columns:repeat(2,1fr);column-gap:36px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.modal{place-items:center;padding:20px}
+.sheet{border-radius:28px}
+.form.narrow{max-width:600px;margin:0 auto}
+}
+@media(min-width:900px){
+.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+.hero-img img{height:500px}
+.chat-layout{grid-template-columns:320px 1fr}
+.pay-grid,.two{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(min-width:1040px){
+.grid{grid-template-columns:repeat(3,1fr)}
+.steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}
+#intro{animation:introAuto .9s ease .9s forwards!important}
+body.js-anim .reveal{opacity:1;transform:none}
+.marquee-track{animation:none!important}
+}
+@media print{
+#intro,#scrollProgress,#toTop,.marquee,.sea{display:none!important}
+body{overflow:visible!important;height:auto!important}
+body.js-anim .reveal{opacity:1!important;transform:none!important}
+.hero{background:#fff;color:var(--ink);width:auto;margin:0}
+.hero p,.trust div{color:var(--ink2)}
+.hero h1 em{color:var(--deep)}
+}
+</style>
 </head>
-<body>
-
-<div class="veil" aria-hidden="true">
-  <svg class="mark" viewBox="0 0 560 112" role="presentation" focusable="false">
-    <g class="mk-paper">
-      <text class="mk-stroke" x="280" y="82">ورشة العريش</text>
-      <text class="mk-fill" x="280" y="82">ورشة العريش</text>
-    </g>
-  </svg>
+<body class="intro-lock">
+<div id="scrollProgress" aria-hidden="true"></div>
+<div class="sea" aria-hidden="true"><i style="--x:9%;--s:7px;--d:0s;--t:11s"></i><i style="--x:24%;--s:5px;--d:3.5s;--t:9s"></i><i style="--x:41%;--s:8px;--d:1.5s;--t:12s"></i><i style="--x:58%;--s:5px;--d:5s;--t:10s"></i><i style="--x:73%;--s:7px;--d:2.5s;--t:11.5s"></i><i style="--x:89%;--s:5px;--d:6s;--t:9.5s"></i></div>
+<div id="intro" role="dialog" aria-label="دخلة ورشة العريش">
+<div class="sky" aria-hidden="true"><i style="--x:7%;--s:6px;--d:0s;--t:3.8s"></i><i style="--x:16%;--s:4px;--d:1.2s;--t:3.2s"></i><i style="--x:27%;--s:7px;--d:.5s;--t:4.1s"></i><i style="--x:38%;--s:4px;--d:2s;--t:3.4s"></i><i style="--x:49%;--s:6px;--d:.9s;--t:3.9s"></i><i style="--x:59%;--s:4px;--d:1.6s;--t:3.1s"></i><i style="--x:69%;--s:7px;--d:.3s;--t:4.2s"></i><i style="--x:79%;--s:5px;--d:2.3s;--t:3.5s"></i><i style="--x:88%;--s:6px;--d:1s;--t:3.7s"></i><i style="--x:94%;--s:4px;--d:.7s;--t:3.3s"></i></div>
+<div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+<svg class="wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 Q60 30 120 62 T240 62 T360 62 T480 62 T600 62 T720 62 T840 62 T960 62 T1080 62 T1200 62 T1320 62 T1440 62 V120 H0 Z" fill="#7DA0CA"/></svg>
+<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74 Q60 44 120 74 T240 74 T360 74 T480 74 T600 74 T720 74 T840 74 T960 74 T1080 74 T1200 74 T1320 74 T1440 74 V120 H0 Z" fill="#C1E8FF" opacity=".55"/></svg>
+<div class="fly f1" aria-hidden="true"><img src="assets/electric.webp" alt=""><span>كهرباء</span></div>
+<div class="fly f2" aria-hidden="true"><img src="assets/plumb.webp" alt=""><span>سباكة</span></div>
+<div class="fly f3" aria-hidden="true"><img src="assets/carp.webp" alt=""><span>نجارة</span></div>
+<div class="fly f4" aria-hidden="true"><img src="assets/hero.webp" alt=""><span>من العريش</span></div>
+<div class="intro-in">
+<div class="intro-kicker">بنخدم العريش كلها</div>
+<div class="intro-title"><span class="w w1">ورشة</span> <span class="w w2">العريش</span></div>
+<div class="intro-phase pre" id="introPhase">كهرباء · سباكة · نجارة</div>
+<div class="intro-trades" aria-hidden="true"><span>كهرباء</span><span>سباكة</span><span>نجارة</span></div>
+<button id="introSkip" type="button">تخطي الدخلة ←</button>
 </div>
-
-<header class="hd">
-  <div class="wrap hd-in">
-    <a class="brand" href="#top">
-      <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
-      <div class="brand-text">
-        <b>ورشة العريش</b>
-        <span>العريش · شمال سيناء</span>
-      </div>
-    </a>
-    <nav aria-label="أقسام الصفحة">
-      <a href="#trades">الأقسام</a>
-      <a href="#how">إزاي بنشتغل</a>
-      <a href="#testimonials">آراء العملاء</a>
-      <a href="#privacy">الخصوصية</a>
-    </nav>
-    <div class="hd-actions">
-      <a class="hd-login" href="#sheet" data-sheet="login">دخول</a>
-      <a class="btn btn--ghost btn--sm hd-btn-ghost" href="#join" data-sheet="join">انضم كصنايعي</a>
-      <a class="btn btn--primary btn--sm" href="#client" data-sheet="request">اطلب صنايعي</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <img src="hero.png" alt="عدة وأدوات ورشة العريش" width="2048" height="1152" decoding="async">
-    <span class="hero-scrim"></span>
-    <span class="deco-ring deco-ring--1"></span>
-    <span class="deco-ring deco-ring--2"></span>
-  </div>
-  <div class="wrap">
-    <div class="hero-badge">أهلًا — منصة الصنايعية الأولى في العريش</div>
-    <h1>
-      <span class="ln"><span class="ln-i">محتاج <span class="hl">صنايعي</span> في العريش؟</span></span>
-    </h1>
-    <p class="lede">
-      أي صنايعي في العريش.. في أي وقت، في دقايق
-      <span class="lede-sub">كهرباء · سباكة · نجارة — وكل ده من موبايلك</span>
-    </p>
-    <div class="actions">
-      <a class="btn btn--primary btn--lg" href="#client" data-sheet="request">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
-        اطلب صنايعي دلوقتي
-      </a>
-      <a class="btn btn--ghost btn--lg" href="#trades">دور بنفسك على صنايعي ←</a>
-    </div>
-    <div class="hero-stats" aria-label="إحصائيات المنصة">
-      <div class="stat">
-        <div class="stat-num" dir="ltr">+40</div>
-        <div class="stat-label">صنايعي معانا</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" dir="ltr">+1200</div>
-        <div class="stat-label">شغلانة اتعملت</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" dir="ltr">4.8 <span class="star">★</span></div>
-        <div class="stat-label">تقييم العملاء</div>
-      </div>
-    </div>
-  </div>
+</div>
+<button id="toTop" type="button" aria-label="العودة للأعلى">↑</button>
+<div class="notice"><div class="wrap">نموذج تصميم تفاعلي للاعتماد قبل التوصيل الفعلي — الأسماء والأرقام والأسعار المعروضة تجريبية لعرض الشاشات، ولا يتم أي دفع حقيقي هنا.</div></div>
+<main>
+<div class="view" id="view-home">
+<div class="wrap">
+<div class="hero">
+<div class="hero-grid">
+<div>
+<h1>الصنايعي الصح،<br>بسعر استرشادي واضح،<br><em>من غير ما رقمك يظهر</em></h1>
+<p>كهرباء وسباكة ونجارة في العريش كلها. انشر طلبك، استقبل عروض أسعار استرشادية مكتوبة في الشات، واتفق مع الصنايعي على السعر النهائي والدفع بينكم في الواقع — المنصة لا تستقبل ولا تحوّل ثمن الشغلانة نهائيًا.</p>
+<form class="searchbar" id="heroSearch">
+<input type="text" id="heroQ" placeholder="محتاج إيه؟ مثال: تسريب تحت الحوض…" aria-label="ابحث عن خدمة">
+<button class="btn" type="submit">ابحث</button>
+</form>
+<div class="hero-cta">
+<button class="btn" data-go="request">انشر طلبك دلوقتي</button>
+<button class="btn ghost" data-go="craftsmen">شوف الصنايعية</button>
+<button class="btn red" id="urgentBtn">طلب عاجل</button>
+</div>
+<div class="trust">
+<div><b>سعر استرشادي مكتوب</b>عرض واضح قبل ما تتفقوا في الواقع</div>
+<div><b>اتفاق مباشر بينكم</b>السعر النهائي والدفع في الواقع</div>
+<div><b>مفيش وسيط مالي</b>المنصة لا تستلم ثمن الشغلانة</div>
+<div><b>رقمك مخفي</b>التواصل كله داخل شات الموقع</div>
+</div>
+</div>
+<figure class="hero-img" style="margin:0">
+<img src="assets/hero.webp" alt="صنايعي يعمل بأدواته في ورشة خشبية بإضاءة دافئة">
+</figure>
+</div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>كهرباء <b>✦</b></span><span>سباكة <b>✦</b></span><span>نجارة <b>✦</b></span><span>بنخدم العريش كلها <b>✦</b></span><span>سعر استرشادي واضح <b>✦</b></span><span>رقمك يفضل مخفي <b>✦</b></span><span>كهرباء <b>✦</b></span><span>سباكة <b>✦</b></span><span>نجارة <b>✦</b></span><span>بنخدم العريش كلها <b>✦</b></span><span>سعر استرشادي واضح <b>✦</b></span><span>رقمك يفضل مخفي <b>✦</b></span></div></div>
+<section>
+<h2 class="sec-h">ثلاث حرف، متقنة</h2>
+<p class="lead">بدأنا بالكهرباء والسباكة والنجارة لأنها أكثر طلبات البيوت اليومية، وكل تخصص له صنايعية مراجَعين وأسعار استرشادية قبل ما تطلب.</p>
+<article class="card trade">
+<img src="assets/electric.webp" alt="كهربائي يصلح لوحة مفاتيح كهربائية في منزل">
+<div class="tb"><span class="chip">كهرباء</span><h3>أعطال وتركيبات كهرباء</h3>
+<p>لوحات مفاتيح، إضاءة، مراوح، سخانات، وتأسيس نقاط جديدة. وصفك وصور العطل يوصلوا للكهربائية المعتمدين فورًا.</p>
+<p class="price-hint">زيارة وكشف استرشادي: من ١٥٠ ج.م — السعر النهائي تتفقوا عليه في الواقع</p>
+<button class="btn sm" data-trade-go="كهرباء">اطلب كهربائي</button></div>
+</article>
+<article class="card trade flip">
+<img src="assets/plumb.webp" alt="سباك يصلح مواسير أسفل حوض مطبخ">
+<div class="tb"><span class="chip teal">سباكة</span><h3>تسريبات وتركيبات سباكة</h3>
+<p>تسريب تحت الحوض، خلاطات، سيفونات، مواتير مياه وخزانات. صوّر المشكلة وسيب الباقي على العروض.</p>
+<p class="price-hint">زيارة وكشف استرشادي: من ١٥٠ ج.م — السعر النهائي تتفقوا عليه في الواقع</p>
+<button class="btn sm" data-trade-go="سباكة">اطلب سباك</button></div>
+</article>
+<article class="card trade">
+<img src="assets/carp.webp" alt="نجار يقيس قطعة خشب في ورشته">
+<div class="tb"><span class="chip amber">نجارة</span><h3>نجارة وإصلاح أثاث</h3>
+<p>أبواب وشبابيك، دواليب، إصلاح كراسي وترابيزات، وشغل تفصيل حسب المقاس والاتفاق في الشات.</p>
+<p class="price-hint">معاينة استرشادية: من ١٠٠ ج.م — السعر النهائي تتفقوا عليه في الواقع</p>
+<button class="btn sm" data-trade-go="نجارة">اطلب نجار</button></div>
+</article>
 </section>
-
-<section class="sec" id="trades">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="sec-label">الأقسام</span>
-      <h2>اختار تخصصك</h2>
-      <p>صنايعية مجرّبين ومتقيّمين في كل تخصص</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <div class="card-media">
-          <figure class="plate"><img src="electric.png" width="1024" height="1024" alt="فني كهرباء في العريش" loading="lazy"></figure>
-          <span class="card-chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
-          </span>
-        </div>
-        <div class="card-b">
-          <h3>كهرباء</h3>
-          <p>أعطال وتأسيس كاملة — بالضمان</p>
-          <a class="card-link" href="#client" data-sheet="request" data-trade="كهرباء">اطلب دلوقتي ←</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card-media">
-          <figure class="plate"><img src="plumb.png" width="1024" height="1024" alt="فني سباكة في العريش" loading="lazy"></figure>
-          <span class="card-chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </span>
-        </div>
-        <div class="card-b">
-          <h3>سباكة</h3>
-          <p>أعطال وتأسيس — تسليك وتركيب</p>
-          <a class="card-link" href="#client" data-sheet="request" data-trade="سباكة">اطلب دلوقتي ←</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card-media">
-          <figure class="plate"><img src="carp.png" width="1024" height="1024" alt="نجار في العريش" loading="lazy"></figure>
-          <span class="card-chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </span>
-        </div>
-        <div class="card-b">
-          <h3>نجارة</h3>
-          <p>أبواب وأثاث — صيانة وتفصيل</p>
-          <a class="card-link" href="#client" data-sheet="request" data-trade="نجارة">اطلب دلوقتي ←</a>
-        </div>
-      </article>
-    </div>
-    <div class="more-pill-wrap">
-      <div class="more-pill">وأقسام تانية قريب</div>
-    </div>
-  </div>
+<section>
+<h2 class="sec-h">من الطلب للاتفاق، في خطوات واضحة</h2>
+<div class="steps">
+<div class="step"><div class="n">١</div><div><b>انشر طلبك</b><p>التخصص، وصف المشكلة، وصور اختيارية. الطلب يوصل للصنايعية المعتمدين في نفس التخصص.</p></div></div>
+<div class="step"><div class="n">٢</div><div><b>استقبل عروض أسعار</b><p>كل صنايعي يبعت عرض سعر مكتوب داخل الشات، وتقدر تسأل وتتفاوض من غير ما رقمك يظهر.</p></div></div>
+<div class="step"><div class="n">٣</div><div><b>اختار العرض المناسب</b><p>العرض سعر استرشادي مكتوب، والسعر النهائي وطريقة الدفع تتفقوا عليها بينكم في الواقع.</p></div></div>
+<div class="step"><div class="n">٤</div><div><b>الشغل يتنفذ</b><p>تتابع مع الصنايعي في الشات، وأي شغل إضافي تتفقوا على سعره قبل تنفيذه.</p></div></div>
+<div class="step"><div class="n">٥</div><div><b>أكّد الإنجاز وقيّم</b><p>بعد الشغل قيّم الصنايعي في المنصة عشان تساعد اللي بعدك، والدفع يتم بينكم مباشرة.</p></div></div>
+<div class="step"><div class="n">٦</div><div><b>إلغاء من غير تعقيد</b><p>تقدر تلغي الطلب أو تغيّر الصنايعي من الشات، لأن مفيش مبلغ محجوز داخل المنصة.</p></div></div>
+</div>
 </section>
-
-<section class="sec sec--dark" id="how">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>إزاي بنشتغل؟</h2>
-      <p>ثلاث خطوات وبتوصل للصنايعي المناسب</p>
-    </div>
-    <div class="steps-wrap">
-      <div class="step">
-        <div class="step-head">
-          <span class="step-circle">1</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </div>
-        <h3>اكتب طلبك</h3>
-        <p>حدد نوع الشغل والمنطقة واكتب التفاصيل</p>
-      </div>
-      <div class="step">
-        <div class="step-head">
-          <span class="step-circle">2</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-        </div>
-        <h3>اختار صنايعي</h3>
-        <p>شوف التقييمات والشغل واختار اللي يعجبك</p>
-      </div>
-      <div class="step">
-        <div class="step-head">
-          <span class="step-circle">3</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <h3>اتفق في الشات</h3>
-        <p>اتفقوا على السعر، والدفع كاش بعد الشغل</p>
-      </div>
-    </div>
-    <div class="guarantees">
-      <div class="g-pill">دفع كاش بعد الشغل</div>
-      <div class="g-pill">رقمك محمي ومش بيظهر</div>
-      <div class="g-pill">تقييم بعد كل شغلانة</div>
-    </div>
-  </div>
+<section>
+<div class="card" style="padding:24px;display:grid;gap:12px">
+<h2 class="sec-h" style="margin:0">صنايعي؟ انضم للورشة</h2>
+<p class="lead" style="margin:0">سجّل تخصصك وخبرتك، وحسابك يتراجع من الإدارة قبل ما يظهر للعملاء. هتوصلك طلبات حقيقية، تبعت عرض سعرك، وتتفق مع العميل على السعر النهائي والدفع مباشرة في الواقع.</p>
+<div><button class="btn teal" data-go="account">سجّل كصنايعي</button></div>
+</div>
 </section>
-
-<section class="sec" id="testimonials">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="sec-label">آراء العملاء</span>
-      <h2>عملاء قالوا إيه؟</h2>
-    </div>
-    <div class="testimonials">
-      <article class="t-card">
-        <div class="t-top">
-          <div class="t-stars" aria-label="5 من 5 نجوم">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <svg class="t-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v2a3 3 0 0 1-3 3H4v2h1a5 5 0 0 0 5-5V7zm12 0h-6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v2a3 3 0 0 1-3 3h-1v2h1a5 5 0 0 0 5-5V7z"/></svg>
-        </div>
-        <p class="t-quote">"طلبت سباك الساعة 10 بالليل ووصلني في ربع ساعة. خدمة أكتر من ممتازة!"</p>
-        <div class="t-author">
-          <span class="t-avatar t-avatar--accent">م</span>
-          <div>
-            <b>أم محمود</b>
-            <span>حي السلام · سباكة</span>
-          </div>
-        </div>
-      </article>
-      <article class="t-card">
-        <div class="t-top">
-          <div class="t-stars" aria-label="5 من 5 نجوم">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <svg class="t-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v2a3 3 0 0 1-3 3H4v2h1a5 5 0 0 0 5-5V7zm12 0h-6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v2a3 3 0 0 1-3 3h-1v2h1a5 5 0 0 0 5-5V7z"/></svg>
-        </div>
-        <p class="t-quote">"أخيرًا منصة تجمع صنايعية محترمين في العريش. الكهربائي شغل نظيف وبالضمان."</p>
-        <div class="t-author">
-          <span class="t-avatar t-avatar--primary">ع</span>
-          <div>
-            <b>الحاج عبد الرحمن</b>
-            <span>حي النصر · كهرباء</span>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="rating-chip-wrap">
-      <div class="rating-chip">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>4.8 من 5 — متوسط تقييم الصنايعية</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--dark" id="join">
-  <div class="wrap">
-    <div class="join">
-      <figure class="join-img">
-        <img src="join.png" width="1024" height="1536" alt="صنايعي محترف في ورشة العريش" loading="lazy">
-      </figure>
-      <div class="join-t">
-        <span class="sec-label">للصنايعية</span>
-        <h2>انضم كصنايعي واشتغل بحرية</h2>
-        <p>نظام زي أوبر — طلبات العملاء توصلك على طول، ومن غير أي عمولة مننا.</p>
-        <ul class="join-list">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-            <span>طلبات من منطقتك توصلك أول بأول</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
-            <span>صفر عمولة — الفلوس كاش بعد الشغل</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            <span>كل ما تقييمك يزيد، طلباتك تزيد</span>
-          </li>
-        </ul>
-        <a class="btn btn--accent btn--lg" href="#join" data-sheet="join">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          سجّل كصنايعي
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="areas">
-  <div class="wrap">
-    <div class="panel">
-      <div class="sec-h">
-        <h2>بنشتغل في أحياء العريش كلها</h2>
-      </div>
-      <div class="areas">
-        <div class="area"><span class="mono">01</span>حي أول العريش</div>
-        <div class="area"><span class="mono">02</span>حي ثاني العريش</div>
-        <div class="area"><span class="mono">03</span>حي ثالث العريش</div>
-        <div class="area"><span class="mono">04</span>حي رابع العريش</div>
-        <div class="area"><span class="mono">05</span>حي السلام</div>
-        <div class="area"><span class="mono">06</span>حي النصر</div>
-        <div class="area"><span class="mono">07</span>حي الزهور</div>
-        <div class="area"><span class="mono">08</span>حي المستقبل</div>
-        <div class="area"><span class="mono">09</span>وسط البلد</div>
-        <div class="area"><span class="mono">10</span>المنطقة الصناعية</div>
-        <div class="area"><span class="mono">11</span>كفر العريش الجديدة</div>
-        <div class="area"><span class="mono">12</span>أبو صقل</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="privacy">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>اللي بتوافق عليه قبل ما تسجّل أو تنشر طلب</h2>
-    </div>
-    <div class="legal">
-      <div class="legal-card">
-        <h3>إيه البيانات اللي بنجمعها؟</h3>
-        <p>اسمك ورقم موبايلك ومنطقتك وتفاصيل الطلبات اللي بتنشرها. وللصنايعية: التخصص وسنين الخبرة.</p>
-      </div>
-      <div class="legal-card">
-        <h3>بنخزنها فين وبنستخدمها في إيه؟</h3>
-        <p>بتتخزن في قاعدة بيانات مؤمّنة، وبنستخدمها بس عشان نوصّلك بالصنايعي المناسب أو نراجع طلب انضمامك كصنايعي.</p>
-      </div>
-      <div class="legal-card">
-        <h3>مين يشوف رقمك؟</h3>
-        <p>التواصل بيتم بالشات جوه الموقع ورقمك مش بيظهر للصنايعي، إلا لو إنت اديته له بنفسك.</p>
-      </div>
-      <div class="legal-card">
-        <h3>حذف البيانات</h3>
-        <p>تقدر تحذف حسابك وبياناتك نهائيًا بنفسك من صفحة «حسابي» (زرار «حذف الحساب نهائيًا»)، ولو احتجت مساعدة كلمنا من «تواصل معنا».</p>
-      </div>
-      <div class="legal-card">
-        <h3>شروط الاستخدام</h3>
-        <p>ورشة العريش بتوصّلك بصنايعي، لكن الاتفاق على السعر وتنفيذ الشغل بيتم بينك وبين الصنايعي مباشرة. الدفع كاش للصنايعي بعد ما الشغل يخلص. اتأكد من الشغل قبل ما تدفع.</p>
-      </div>
-      <div class="legal-card">
-        <h3>السلوك داخل المحادثات</h3>
-        <p>التحرش أو الألفاظ المسيئة أو محاولات النصب ممنوعة، وممكن تؤدي لإيقاف الحساب. تقدر تبلّغ عن أي مستخدم أو تحظره من جوه المحادثة، وإحنا بنراجع البلاغات.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
+</div>
+</div>
+<div class="view alt" id="view-craftsmen">
+<div class="wrap"><section>
+<h2 class="sec-h">اختار، قارن، واطلب عرض سعر</h2>
+<p class="lead">كل صنايعي هنا موثّق بالهوية ورقم الموبايل وصور شغل سابقة ومراجَع من الإدارة قبل الظهور. الأسعار الاسترشادية للزيارة والكشف، والسعر النهائي تتفقوا عليه بينكم في الواقع. <span class="chip grey">أسماء تجريبية لعرض التصميم</span></p>
+<form class="searchbar" id="craftSearch" style="margin:0 0 14px">
+<input type="text" id="craftQ" placeholder="ابحث باسم الصنايعي أو الخدمة…" aria-label="بحث في الصنايعية">
+<button class="btn" type="submit">ابحث</button>
+</form>
+<div class="filters" id="tradeFilters">
+<button class="on" data-f="الكل">الكل</button><button data-f="كهرباء">كهرباء</button>
+<button data-f="سباكة">سباكة</button><button data-f="نجارة">نجارة</button>
+<button data-f="متاح">المتاح دلوقتي</button>
+</div>
+<div class="grid" id="craftGrid"></div>
+<p class="hint" id="craftEmpty" style="display:none">لا نتائج مطابقة — جرّب تخصصًا آخر أو انشر طلبًا وسيصلك عروض من المتاحين.</p>
+</section></div>
+</div>
+<div class="view" id="view-request">
+<div class="wrap"><section>
+<h2 class="sec-h">قولنا المشكلة، وسيب العروض تيجي</h2>
+<p class="lead">طلبك يوصل للصنايعية المعتمدين في التخصص، وكل واحد يرد بعرض سعر مكتوب في الشات. العروض أسعار استرشادية، والاتفاق النهائي والدفع بينك وبين الصنايعي في الواقع.</p>
+<form class="card form" id="reqForm" novalidate>
+<div>
+<label>التخصص</label>
+<div class="pick" id="reqTrade">
+<button type="button" data-v="كهرباء">كهرباء</button>
+<button type="button" data-v="سباكة" class="on">سباكة</button>
+<button type="button" data-v="نجارة">نجارة</button>
+</div>
+</div>
+<div>
+<label for="reqDesc">وصف المشكلة</label>
+<textarea id="reqDesc" placeholder="مثال: تسريب مياه تحت حوض المطبخ من وصلة السيفون، والمياه بتتجمع في الدولاب…"></textarea>
+<div class="err" id="reqDescErr">اكتب وصفًا من ١٠ حروف على الأقل عشان الصنايعي يقدر يسعّر صح.</div>
+</div>
+<div>
+<label for="reqPhotos">صور المشكلة (اختياري، تساعد على سعر أدق)</label>
+<input type="text" id="reqPhotos" placeholder="في النسخة الفعلية: رفع صور من الموبايل مباشرة" readonly>
+<div class="hint">الصور تُحفظ بأمان ولا تظهر إلا للصنايعية المستلمين للطلب.</div>
+</div>
+<div>
+<label>درجة الاستعجال</label>
+<div class="pick" id="reqUrgency">
+<button type="button" data-v="عادي" class="on">عادي — خلال أيام</button>
+<button type="button" data-v="مهم">مهم — النهاردة</button>
+<button type="button" data-v="عاجل">عاجل — دلوقتي</button>
+</div>
+</div>
+<div>
+<label for="reqWhen">موعد الزيارة المفضل</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="text" id="reqWhen" placeholder="اليوم: مثال غدًا" aria-label="يوم الزيارة">
+<select id="reqTime" aria-label="وقت الزيارة"><option>صباحًا ٩–١٢</option><option>ظهرًا ١٢–٤</option><option>مساءً ٤–٨</option><option>مساءً ٨–١١</option></select>
+</div>
+<div class="hint">الموعد مبدئي ويتأكد مع الصنايعي في الشات، وتصلك تذكيرات قبل الزيارة.</div>
+</div>
+<div>
+<label for="reqBudget">ميزانية تقريبية (اختياري، بالجنيه)</label>
+<input type="number" id="reqBudget" min="0" inputmode="numeric" placeholder="مثال: ٤٠٠">
+<div class="hint">الميزانية استرشادية للصنايعية، والسعر النهائي تتفقوا عليه بينكم خارج المنصة.</div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;padding:8px 0">
+<input type="checkbox" id="reqConsent" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--copper)">
+<span>أوافق على <button type="button" class="btn sm ghost" data-go="policies" style="padding:2px 10px;min-height:32px">الشروط والسياسات</button> وأفهم أن السعر استرشادي، والاتفاق النهائي والدفع بيني وبين الصنايعي في الواقع خارج المنصة.</span>
+</label>
+<div class="err" id="reqConsentErr">لازم توافق على الشروط والسياسات قبل نشر الطلب.</div>
+<button class="btn" type="submit">انشر الطلب واستقبل العروض</button>
+<div id="reqDone"></div>
+</form>
+<div style="height:16px"></div>
+<div class="card" style="padding:20px">
+<h3 style="font-size:1.35rem">طلباتي</h3>
+<div id="myRequests" style="display:grid;gap:10px;margin-top:10px"></div>
+</div>
+<div class="card" style="padding:20px;margin-top:16px">
+<h3 style="font-size:1.35rem">حالات الطلب من النشر للإتمام</h3>
+<div class="timeline" style="margin-top:14px">
+<div class="tl done"><div class="pt">✓</div><div><b>منشور</b><p>وصل للصنايعية المعتمدين في التخصص.</p></div></div>
+<div class="tl done"><div class="pt">✓</div><div><b>عروض واردة</b><p>عروض أسعار استرشادية في الشات.</p></div></div>
+<div class="tl now"><div class="pt">٣</div><div><b>تم اختيار صنايعي وموعد زيارة</b><p>تأكيد الموعد في الشات وتذكير قبل الزيارة.</p></div></div>
+<div class="tl"><div class="pt">٤</div><div><b>قيد التنفيذ</b><p>الاتفاق النهائي والدفع بين الطرفين في الواقع.</p></div></div>
+<div class="tl"><div class="pt">٥</div><div><b>منجز ومقيّم — أو ملغي بسبب موثق</b><p>التقييم مرتبط بهذه الشغلانة فقط، والإلغاء يسجل سببه.</p></div></div>
+</div>
+</div>
+</section></div>
+</div>
+<div class="view alt" id="view-chat">
+<div class="wrap"><section>
+<h2 class="sec-h">اتفق على السعر هنا، بأمان</h2>
+<p class="lead">رقمك ورقم الصنايعي ما بيظهروش. بوت الإشراف يمنع تبادل الأرقام والروابط والشتائم تلقائيًا — جرّب تكتب رقم موبايل في الشات وشوف. <span class="chip grey">محادثة تجريبية</span></p>
+<div class="chat-layout">
+<div class="convos" id="convoList"></div>
+<div class="card thread">
+<div class="thread-head">
+<div class="avatar" id="thAvatar">م</div>
+<div style="flex:1;min-width:0"><b id="thName">—</b><div class="meta" id="thMeta">—</div></div>
+<button class="btn sm ghost" id="reportBtn">بلاغ</button>
+<button class="btn sm ghost" id="blockBtn">حظر</button>
+</div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="composer" id="composer">
+<button type="button" class="icon-btn" id="attachBtn" aria-label="إرفاق صورة">🖼</button>
+<input type="text" id="msgInput" placeholder="اكتب رسالتك…" autocomplete="off" aria-label="نص الرسالة">
+<button class="icon-btn send" type="submit" aria-label="إرسال">➤</button>
+</form>
+</div>
+</div>
+</section></div>
+</div>
+<div class="view" id="view-pay">
+<div class="wrap"><section>
+<h2 class="sec-h">سعر مبدئي واضح، واتفاق نهائي بينكم</h2>
+<p class="lead">المنصة تعرض سعرًا استرشاديًا في الطلب وعرض الصنايعي عشان تبدأوا الكلام على أرض واضحة. <b>لا يوجد دفع أو حجز أو تحويل لثمن الشغلانة داخل الموقع نهائيًا</b> — السعر النهائي والدفع يتم الاتفاق عليهما بين العميل والصنايعي في الواقع. الدفع الإلكتروني داخل الموقع لاشتراكات الصنايعية فقط.</p>
+<div class="pay-grid">
+<div class="card bill">
+<h3 style="font-size:1.4rem">مثال: عرض سعر استرشادي</h3>
+<p class="meta">إصلاح تسريب سيفون حوض مطبخ — سباكة</p>
+<div class="bill-row"><span>أجرة الصنايعي التقديرية</span><b id="billPrice">٤٥٠ ج.م</b></div>
+<div class="bill-row"><span>قطع غيار متوقعة (سيفون + وصلات)</span><b id="billParts">١٢٠ ج.م</b></div>
+<div class="bill-row total"><span>الإجمالي الاسترشادي</span><span id="billTotal">٥٧٠ ج.م</span></div>
+<p class="hint">ده تقدير مبدئي قد يتغير بعد المعاينة الفعلية وحالة الشغل. السعر النهائي وطريقة الدفع (كاش أو تحويل بينكم) اتفاق مباشر بين الطرفين خارج المنصة، والمنصة لا تستلم أي مبلغ من ثمن الشغلانة.</p>
+<label for="priceRange">جرّب تغيير الأجرة التقديرية لتشوف الإجمالي الاسترشادي</label>
+<input type="range" id="priceRange" min="150" max="3000" step="50" value="450" style="width:100%;accent-color:var(--copper)">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<button class="btn sm" data-go="chat">ناقش العرض في الشات</button>
+<button class="btn sm ghost" data-go="request">انشر طلبك بسعر استرشادي</button>
+</div>
+</div>
+<div style="display:grid;gap:16px">
+<div class="card bill">
+<h3 style="font-size:1.4rem">إزاي السعر بيتم في ورشة العريش؟</h3>
+<div class="timeline" style="margin-top:16px">
+<div class="tl done"><div class="pt">✓</div><div><b>العميل ينشر الطلب</b><p>مع ميزانية تقريبية اختيارية وصور للمشكلة.</p></div></div>
+<div class="tl done"><div class="pt">✓</div><div><b>الصنايعي يبعت عرضًا استرشاديًا</b><p>سعر مبدئي مكتوب في الشات، شامل أو غير شامل قطع الغيار كما هو موضح.</p></div></div>
+<div class="tl now"><div class="pt">٣</div><div><b>المعاينة والاتفاق النهائي في الواقع</b><p>بعد رؤية الشغل فعليًا تتفقوا على السعر النهائي قبل التنفيذ.</p></div></div>
+<div class="tl"><div class="pt">٤</div><div><b>الدفع مباشرة بين الطرفين</b><p>كاش أو بأي وسيلة تتفقوا عليها — خارج المنصة تمامًا.</p></div></div>
+<div class="tl"><div class="pt">٥</div><div><b>التقييم في المنصة</b><p>العميل يقيّم الشغلانة، والتقييم يبني سمعة الصنايعي.</p></div></div>
+</div>
+</div>
+<div class="card bill">
+<h3 style="font-size:1.4rem">نصايح اتفاق عادل</h3>
+<ul class="check" style="margin-top:12px">
+<li>اسأل العرض شامل قطع الغيار ولا الأجرة بس.</li>
+<li>اتفق على السعر النهائي قبل بدء الشغل، وأي إضافة بسعر متفق عليه.</li>
+<li>احتفظ بالمحادثة داخل المنصة؛ هي مرجعكم وإدارة المنصة عند أي خلاف.</li>
+<li>بلّغ الإدارة عن أي محاولة نصب أو طلب تحويل مشبوه قبل الشغل.</li>
+</ul>
+<p class="hint">الدفع الإلكتروني الوحيد داخل الموقع هو اشتراك الصنايعي في الخطة المدفوعة — شوف <button class="btn sm ghost" data-go="plans" style="padding:4px 12px;min-height:36px">خطط الاشتراك</button></p>
+</div>
+</div>
+</div>
+</section></div>
+</div>
+<div class="view alt" id="view-plans">
+<div class="wrap"><section>
+<h2 class="sec-h">ابدأ مجانًا، وارتقِ لما الشغل يكبر</h2>
+<p class="lead">الخطة المجانية تفتح لك الباب، والخطة المدفوعة تديلك أولوية وطلبات أكثر وأدوات أقوى. الدفع الإلكتروني داخل الموقع لاشتراكات الصنايعية فقط — ثمن الشغلانة نفسه اتفاق ودفع مباشر بينك وبين العميل في الواقع.</p>
+<div class="card" style="padding:18px;margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+<div style="flex:1;min-width:220px">
+<b>حالة اشتراكك الحالية</b>
+<div class="meta" id="subStatus">الخطة المجانية — نشطة منذ التسجيل، بلا تجديد ولا دفع.</div>
+</div>
+<span class="chip teal" id="subChip">مجانية · نشطة</span>
+<button class="btn sm" id="upgradeBtn">رقّي للمدفوعة</button>
+</div>
+<div class="two">
+<div class="card bill">
+<span class="chip grey">الخطة المجانية</span>
+<div class="serif" style="font-size:2.4rem;line-height:1.2">٠ ج.م</div>
+<p class="meta">للصنايعي اللي بيبدأ ويجرّب المنصة</p>
+<ul class="check" style="margin-top:14px">
+<li>صفحة عامة بالتخصص والخبرة والتقييمات</li>
+<li>استقبال طلبات في تخصصك والرد بعروض استرشادية</li>
+<li>عدد محدود من العروض النشطة شهريًا</li>
+<li>شات داخلي مع العملاء من غير إظهار رقمك</li>
+<li>حالة متاح / مشغول</li>
+</ul>
+<button class="btn ghost" style="width:100%;margin-top:18px" id="freeBtn">خطتك الحالية</button>
+</div>
+<div class="card bill" style="border:2.5px solid var(--copper);position:relative">
+<span class="chip" style="position:absolute;top:-14px;inset-inline-start:18px">الأكثر فائدة للصنايعي النشط</span>
+<span class="chip">الخطة المدفوعة — احترافية</span>
+<div class="serif" style="font-size:2.1rem;line-height:1.3;color:var(--copper-d)">سعر الإطلاق يُعلن قريبًا</div>
+<p class="meta">بعد دراسة السوق — شهري أو سنوي بسعر مخفض، ولسه ما اتحددش الرقم النهائي</p>
+<ul class="check" style="margin-top:14px">
+<li><b>أولوية ظهور</b> في نتائج البحث وقوائم الصنايعية</li>
+<li><b>إشعار فوري أولًا</b> بالطلبات الجديدة في تخصصك قبل المجانيين</li>
+<li><b>عروض نشطة أكثر</b> وحد شهري أعلى بكثير</li>
+<li>شارة «صنايعي محترف» على صفحتك وفي الشات</li>
+<li>معرض صور أعمال موسّع وروابط تقييمات مميزة</li>
+<li>إحصائيات حسابك: مشاهدات، طلبات، نسبة قبول عروضك</li>
+<li>دعم أولوية من الإدارة عند الخلافات والبلاغات</li>
+</ul>
+<button class="btn" style="width:100%;margin-top:18px" id="proBtn">رقّي للخطة المدفوعة</button>
+<p class="hint" style="text-align:center">إلغاء في أي وقت، والمزايا تفضل شغالة لنهاية فترة الاشتراك.</p>
+</div>
+</div>
+<div class="card bill" style="margin-top:16px;overflow-x:auto">
+<h3 style="font-size:1.4rem">مقارنة سريعة</h3>
+<table>
+<tr><th>الميزة</th><th>المجانية</th><th>المدفوعة</th></tr>
+<tr><td>الظهور في البحث</td><td>ترتيب عادي</td><td><b>أولوية ظهور</b></td></tr>
+<tr><td>إشعارات الطلبات</td><td>عادية</td><td><b>فورية وأولًا</b></td></tr>
+<tr><td>العروض النشطة</td><td>عدد محدود</td><td><b>حد أعلى بكثير</b></td></tr>
+<tr><td>شارة محترف</td><td>—</td><td>✓</td></tr>
+<tr><td>إحصائيات الحساب</td><td>أساسية</td><td>متقدمة</td></tr>
+<tr><td>عمولة على الشغلانات</td><td colspan="2">لا عمولة ولا دفع لثمن الشغلانة داخل الموقع في أي خطة — الاتفاق والدفع في الواقع</td></tr>
+</table>
+</div>
+<div class="card bill" id="subCheckout" style="margin-top:16px;display:none">
+<h3 style="font-size:1.4rem">إتمام اشتراك الخطة المدفوعة</h3>
+<p class="meta">نموذج تصميم فقط — لا دفع حقيقي ولا بيانات بطاقة حقيقية. عند الإطلاق: دفع بالبطاقة (ميزة/فيزا/ماستركارد) أو محفظة موبايل عبر بوابة دفع مصرية مرخصة، مع تجديد تلقائي اختياري وإيصال إلكتروني.</p>
+<div class="pick" id="subPeriod" style="margin:12px 0">
+<button type="button" data-v="شهري" class="on">شهري</button>
+<button type="button" data-v="سنوي">سنوي — أوفر</button>
+</div>
+<div class="bill-row"><span>الخطة المدفوعة (<span id="subPeriodLbl">شهري</span>)</span><b>سعر الإطلاق يُعلن قريبًا</b></div>
+<div class="bill-row"><span>التجديد</span><b>تلقائي اختياري — إلغاء في أي وقت</b></div>
+<div class="bill-row total"><span>الإجمالي عند الإطلاق</span><span>يُعلن مع السعر</span></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;padding:8px 0">
+<input type="checkbox" id="subConsent" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--copper)">
+<span>أوافق على <button type="button" class="btn sm ghost" data-go="policies" style="padding:2px 10px;min-height:32px">سياسة الاشتراكات والإلغاء والاسترداد</button> وباقي سياسات المنصة.</span>
+</label>
+<div class="err" id="subConsentErr">لازم توافق على سياسة الاشتراكات قبل التأكيد.</div>
+<button class="btn teal" id="subPayBtn" style="width:100%;margin-top:12px">تأكيد الاشتراك (تجريبي)</button>
+<div id="subResult" style="margin-top:12px"></div>
+</div>
+</section></div>
+</div>
+<div class="view" id="view-account">
+<div class="wrap"><section>
+<h2 class="sec-h">دخول آمن، من غير إيميلات مؤقتة</h2>
+<p class="lead">تسجيل بجوجل أو إيميل وكلمة مرور مع تحقق من الإيميل. نطاقات الإيميلات المؤقتة محظورة نهائيًا — جرّب إيميلًا مؤقتًا في نموذج التسجيل وشوف الرفض.</p>
+<div class="card form narrow">
+<div class="tabs" id="authTabs">
+<button class="on" data-t="login">تسجيل الدخول</button>
+<button data-t="register">حساب جديد</button>
+</div>
+<button class="gbtn" id="googleBtn"><span class="g">G</span> المتابعة بحساب جوجل</button>
+<div class="hint">دخول جوجل يمر أولًا بشاشة موافقة على السياسات واختيار نوع الحساب قبل تفعيل أي حساب جديد.</div>
+<div class="divider">أو بالإيميل</div>
+<div id="registerFields" style="display:none;gap:16px">
+<div><label for="accName">الاسم</label><input type="text" id="accName" placeholder="اسمك الكامل"></div>
+<div><label>نوع الحساب</label>
+<div class="pick" id="accRole">
+<button type="button" data-v="عميل" class="on">عميل</button>
+<button type="button" data-v="صنايعي">صنايعي</button>
+</div>
+<div class="hint" id="roleHint">العميل ينشر طلبات ويستقبل عروضًا استرشادية.</div>
+</div>
+</div>
+<div>
+<label for="accEmail">الإيميل</label>
+<input type="email" id="accEmail" placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:left">
+<div class="err" id="emailErr"></div>
+</div>
+<div>
+<label for="accPass">كلمة المرور</label>
+<input type="password" id="accPass" placeholder="٨ حروف على الأقل" autocomplete="current-password">
+<div class="meter"><i id="passMeter"></i></div>
+<div class="hint" id="passHint">استخدم حروفًا وأرقامًا ورمزًا لكلمة أقوى.</div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;padding:8px 0">
+<input type="checkbox" id="authConsent" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--copper)">
+<span>أوافق على <button type="button" class="btn sm ghost" data-go="policies" style="padding:2px 10px;min-height:32px">شروط الاستخدام والخصوصية والسياسات</button>، وأفهم أن المنصة وسيط تواصل فقط ولا تستلم ثمن الشغلانة. <b>زر إنشاء الحساب لا يعمل قبل هذه الموافقة الصريحة.</b></span>
+</label>
+<div class="err" id="authConsentErr">لازم توافق على الشروط والسياسات للمتابعة.</div>
+<button class="btn" id="authSubmit" style="width:100%">تسجيل الدخول</button>
+<div id="verifyBox" style="display:none">
+<label>رمز التحقق المرسل لإيميلك (نموذج — أي ٦ أرقام)</label>
+<div class="code-row" id="codeRow">
+<input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+<input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+</div>
+<button class="btn teal" id="verifyBtn" style="width:100%;margin-top:12px">تحقق وفعّل الحساب</button>
+</div>
+<div id="authDone"></div>
+</div>
+<div class="card form narrow" style="margin-top:16px">
+<h3 style="font-size:1.35rem">حسابي واشتراكي</h3>
+<div class="bill-row"><span>حالة الحساب</span><b id="accState">زائر — لم تسجل بعد</b></div>
+<div class="bill-row"><span>خطة الصنايعي</span><b id="accPlan">مجانية</b></div>
+<div class="bill-row"><span>التجديد</span><b id="accRenew">لا تجديد في الخطة المجانية</b></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn sm" data-go="plans">إدارة الاشتراك والترقية</button>
+<button class="btn sm ghost" id="availToggle">حالتي: متاح</button>
+<button class="btn sm ghost" id="deleteAcc">حذف الحساب</button>
+</div>
+<p class="hint">حذف الحساب يحذف بياناتك الشخصية ومحادثاتك وفق سياسة الخصوصية، مع الاحتفاظ بسجلات مجهولة للإحصائيات فقط.</p>
+</div>
+</section></div>
+</div>
+<div class="view" id="view-notify">
+<div class="wrap"><section>
+<h2 class="sec-h">كل جديد يوصلك، وكل مشكلة لها سجل</h2>
+<p class="lead">إشعارات داخل الموقع (ودفع للموبايل عند الإطلاق) للعروض والرسائل ومواعيد الزيارة وحالة الاشتراك. <span class="chip grey">بيانات تجريبية</span></p>
+<div class="two">
+<div class="card bill">
+<div style="display:flex;align-items:center;gap:10px"><h3 style="font-size:1.4rem;flex:1">إشعاراتي</h3>
+<button class="btn sm ghost" id="markRead">تعليم الكل كمقروء</button></div>
+<div id="notifList" style="display:grid;gap:10px;margin-top:14px"></div>
+</div>
+<div style="display:grid;gap:16px">
+<form class="card form" id="supportForm" style="padding:20px">
+<h3 style="font-size:1.4rem">افتح تذكرة دعم أو خلاف</h3>
+<div><label for="supType">النوع</label>
+<select id="supType"><option>خلاف مع صنايعي</option><option>خلاف مع عميل</option><option>مشكلة حساب</option><option>مشكلة اشتراك</option><option>استفسار عام</option></select></div>
+<div><label for="supDesc">اشرح المشكلة</label>
+<textarea id="supDesc" placeholder="اكتب التفاصيل، واربطها برقم الطلب إن وجد…"></textarea>
+<div class="err" id="supErr">اكتب شرحًا من ١٠ حروف على الأقل.</div></div>
+<button class="btn" type="submit">إرسال للإدارة</button>
+<div id="supDone"></div>
+</form>
+<div class="card bill">
+<h3 style="font-size:1.35rem">حالات فارغة وأخطاء مصممة</h3>
+<div style="display:grid;gap:10px;margin-top:12px">
+<div style="border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center">
+<b>لا عروض بعد</b><p class="hint">طلبك منشور، وأول عرض هيوصلك إشعار فورًا. جرّب تعديل الوصف أو إضافة صور.</p>
+<button class="btn sm ghost" data-go="request">عدّل طلبك</button></div>
+<div style="border:1.5px dashed var(--red);border-radius:14px;padding:16px;text-align:center;background:var(--red-soft)">
+<b>انقطع الاتصال</b><p class="hint">رسالتك محفوظة كمسودة، وهنبعتها أول ما النت يرجع.</p>
+<button class="btn sm ghost" id="retryBtn">حاول تاني</button></div>
+</div>
+</div>
+</div>
+</div>
+</section></div>
+</div>
+<div class="view alt" id="view-policies">
+<div class="wrap"><section>
+<h2 class="sec-h">قواعد واضحة تحمي الشركة والطرفين</h2>
+<p class="lead">مسودة سياسات لمرحلة التصميم، تُراجع قانونيًا وتُعتمد بصيغتها النهائية قبل الإطلاق. الموافقة عليها شرط عند التسجيل ونشر الطلب والاشتراك، وتُحفظ نسخة وتاريخ الموافقة مع كل حساب.</p>
+<div class="filters" id="policyNav">
+<button class="on" data-pol="terms">شروط الاستخدام</button>
+<button data-pol="privacy">الخصوصية</button>
+<button data-pol="craft">سياسة الصنايعية</button>
+<button data-pol="client">سياسة العملاء</button>
+<button data-pol="price">السعر والدفع خارج المنصة</button>
+<button data-pol="disputes">الإلغاء والخلافات</button>
+<button data-pol="conduct">المحتوى والسلوك المحظور</button>
+<button data-pol="moderation">البلاغ والحظر والإيقاف</button>
+<button data-pol="subs">الاشتراكات والاسترداد</button>
+<button data-pol="deletion">حذف البيانات</button>
+</div>
+<div class="card bill" id="policyBody"></div>
+</section></div>
+</div>
 </main>
-
-<footer class="ft">
-  <div class="wrap">
-    <div class="ft-in">
-      <div class="ft-right">
-        <a class="brand" href="#top">
-          <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
-          <div class="brand-text">
-            <b>ورشة العريش</b>
-          </div>
-        </a>
-        <p>صنايعية العريش في أي وقت</p>
-      </div>
-      <div class="ft-left">
-        <ul class="ft-links">
-          <li><a href="#trades">الأقسام</a></li>
-          <li><a href="#how">إزاي بنشتغل</a></li>
-          <li><a href="#join" data-sheet="join">انضم كصنايعي</a></li>
-          <li><a href="#privacy">الخصوصية</a></li>
-        </ul>
-        <a class="ft-wa" href="https://wa.me/201508207016" dir="ltr">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.08c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.35-5.16-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.99.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
-          <span>+20 150 820 7016</span>
-        </a>
-      </div>
-    </div>
-    <p class="copy">© 2026 ورشة العريش — صُنع بحب في العريش</p>
-  </div>
-</footer>
-
-<!-- join + request, in place. Preserved 100% for join.js and Supabase/backend config -->
-<div class="sheet" id="sheet">
-  <div class="sheet-veil" data-close></div>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-join-title">
-    <button class="sheet-x" type="button" data-close aria-label="إغلاق">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
-    </button>
-
-    <div class="sheet-view is-active" data-view="join">
-      <h2 id="sheet-join-title">انضم كصنايعي</h2>
-      <p class="sheet-sub">خمس حاجات وبس. بنراجع كل طلب، والحساب بيفتح بعد المراجعة.</p>
-      <form class="form" data-form="join" novalidate>
-        <div class="field field--wide">
-          <label for="j-name">الاسم بالكامل</label>
-          <input id="j-name" name="name" type="text" autocomplete="name" required>
-          <span class="err">اكتب اسمك</span>
-        </div>
-        <div class="field">
-          <label for="j-trade">التخصص</label>
-          <select id="j-trade" name="trade" required>
-            <option value="" selected disabled>اختار التخصص</option>
-            <option>كهرباء</option>
-            <option>سباكة</option>
-            <option>نجارة</option>
-          </select>
-          <span class="err">اختار التخصص</span>
-        </div>
-        <div class="field">
-          <label for="j-area">المنطقة</label>
-          <select id="j-area" name="area" required>
-            <option value="" selected disabled>اختار المنطقة</option>
-            <option>حي أول العريش</option>
-            <option>حي ثاني العريش</option>
-            <option>حي ثالث العريش</option>
-            <option>حي رابع العريش</option>
-            <option>حي السلام</option>
-            <option>حي النصر</option>
-            <option>حي الزهور</option>
-            <option>حي المستقبل</option>
-            <option>وسط البلد</option>
-            <option>المنطقة الصناعية</option>
-            <option>كفر العريش الجديدة</option>
-            <option>أبو صقل</option>
-          </select>
-          <span class="err">اختار المنطقة</span>
-        </div>
-        <div class="field">
-          <label for="j-years">سنين الخبرة</label>
-          <input id="j-years" name="years" type="number" min="0" max="60" inputmode="numeric" required>
-          <span class="err">اكتب عدد سنين الخبرة</span>
-        </div>
-        <div class="field">
-          <label for="j-phone">رقم الموبايل</label>
-          <input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-          <span class="err">اكتب رقم موبايل صحيح</span>
-        </div>
-        <div class="field field--wide">
-          <label for="j-note">حاجة تحب تضيفها؟ <span class="opt">اختياري</span></label>
-          <textarea id="j-note" name="note" rows="3"></textarea>
-        </div>
-        <button class="btn btn--primary btn--block" type="submit">ابعت طلب الانضمام</button>
-        <p class="form-note">رقمك مش بيظهر للعملاء. التواصل بيتم على الشات جوه الموقع.</p>
-      </form>
-      <p class="form-note switch-line">عندك حساب خلاص؟ <a class="linkish" href="#sheet" data-sheet="login">ادخل من هنا</a></p>
-      <div class="sheet-done" hidden>
-        <h2>وصلنا طلبك</h2>
-        <p class="done-msg"></p>
-        <p class="done-ref mono"></p>
-        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
-      </div>
-    </div>
-
-    <div class="sheet-view" data-view="login">
-      <h2 id="sheet-login-title">دخول الصنايعي</h2>
-      <p class="sheet-sub">ادخل برقم الموبايل وكلمة السر اللي جالك بعد ما طلب انضمامك اتقبل.</p>
-      <form class="form form--login" data-form="login" novalidate>
-        <div class="field field--float">
-          <input id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required>
-          <label for="l-phone">رقم الموبايل</label>
-          <span class="err">اكتب رقم موبايل صح</span>
-        </div>
-        <div class="field field--float">
-          <input id="l-pass" name="password" type="password" autocomplete="current-password" placeholder=" " required>
-          <label for="l-pass">كلمة السر</label>
-          <span class="err">كلمة السر ٦ حروف على الأقل</span>
-        </div>
-        <div class="login-row">
-          <label class="check"><input type="checkbox" name="remember" value="1"><span>افتكرني على الجهاز ده</span></label>
-          <button class="linkish" type="button" data-forgot aria-expanded="false" aria-controls="forgot-note">نسيت كلمة السر؟</button>
-        </div>
-        <p class="forgot-note" id="forgot-note">الاسترجاع التلقائي لسه مش متوصل. ابعتلنا على واتساب من نفس الرقم اللي سجلت بيه، وهنرجعلك كلمة السر بعد ما نتأكد منك.</p>
-        <button class="btn btn--primary btn--block" type="submit">دخول</button>
-        <p class="form-note switch-line">معندكش حساب؟ <a class="linkish" href="#sheet" data-sheet="join">انضم كصنايعي</a></p>
-      </form>
-      <div class="sheet-done" hidden>
-        <h2>الدخول لسه مش شغال</h2>
-        <p class="done-msg"></p>
-        <p class="done-ref mono"></p>
-        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
-      </div>
-    </div>
-
-    <div class="sheet-view" data-view="request">
-      <h2 id="sheet-request-title">انشر طلبك</h2>
-      <p class="sheet-sub">الطلب مجاني، ورقمك مش بيظهر. الصنايعية في نفس التخصص هيتواصلوا معاك على الشات.</p>
-      <form class="form" data-form="request" novalidate>
-        <div class="field">
-          <label for="r-name">الاسم</label>
-          <input id="r-name" name="name" type="text" autocomplete="name" required>
-          <span class="err">اكتب اسمك</span>
-        </div>
-        <div class="field">
-          <label for="r-phone">رقم الموبايل</label>
-          <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-          <span class="err">اكتب رقم موبايل صحيح</span>
-        </div>
-        <div class="field">
-          <label for="r-trade">التخصص المطلوب</label>
-          <select id="r-trade" name="trade" required>
-            <option value="" selected disabled>اختار التخصص</option>
-            <option>كهرباء</option>
-            <option>سباكة</option>
-            <option>نجارة</option>
-          </select>
-          <span class="err">اختار التخصص</span>
-        </div>
-        <div class="field">
-          <label for="r-area">المنطقة</label>
-          <select id="r-area" name="area" required>
-            <option value="" selected disabled>اختار المنطقة</option>
-            <option>حي أول العريش</option>
-            <option>حي ثاني العريش</option>
-            <option>حي ثالث العريش</option>
-            <option>حي رابع العريش</option>
-            <option>حي السلام</option>
-            <option>حي النصر</option>
-            <option>حي الزهور</option>
-            <option>حي المستقبل</option>
-            <option>وسط البلد</option>
-            <option>المنطقة الصناعية</option>
-            <option>كفر العريش الجديدة</option>
-            <option>أبو صقل</option>
-          </select>
-          <span class="err">اختار المنطقة</span>
-        </div>
-        <div class="field field--wide">
-          <label for="r-desc">الشغل المطلوب</label>
-          <textarea id="r-desc" name="description" rows="4" required placeholder="مثال: عايز أظبط سباكة الحمام كله"></textarea>
-          <span class="err">اكتب الشغل المطلوب</span>
-        </div>
-        <button class="btn btn--primary btn--block" type="submit">انشر الطلب</button>
-        <p class="form-note">رقمك مش بيظهر للصنايعي. الدفع كاش بعد ما الشغل يخلص.</p>
-      </form>
-      <div class="sheet-done" hidden>
-        <h2>وصلنا طلبك</h2>
-        <p class="done-msg"></p>
-        <p class="done-ref mono"></p>
-        <button class="btn btn--ghost btn--block" type="button" data-close>تمام</button>
-      </div>
-    </div>
-  </div>
+<footer>
+<div class="wrap">
+<div class="logo">ورشة <span style="color:var(--gold-bright)">العريش</span></div>
+<p style="max-width:56ch">منصة محلية تصل عميل العريش بصنايعي كهرباء أو سباكة أو نجارة معتمد، بسعر استرشادي واضح وشات آمن من غير إظهار الأرقام. الاتفاق النهائي والدفع بين الطرفين في الواقع.</p>
+<p><button class="btn sm ghost" data-go="policies" style="color:#C1E8FF;border-color:#7DA0CA">الشروط والسياسات والخصوصية</button></p>
+<p class="credit">صور توضيحية من الإنترنت لمرحلة التصميم، تُستبدل أو تُرخص نهائيًا قبل الإطلاق: <a href="https://stockcake.com/i/craftsman-at-work_3502127_1721031" target="_blank" rel="noopener">StockCake</a> · صور حرفيين من مصادر ويب عامة.</p>
 </div>
-
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var toastT;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3400)}
+function ar(n){return Number(n).toLocaleString('ar-EG')}
+function go(v){
+var el=document.getElementById('view-'+v); if(!el)return;
+if($('#modal').classList.contains('on'))closeSheet();
+el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-go]'); if(b){go(b.dataset.go)}
+var tg=e.target.closest('[data-trade-go]');
+if(tg){setReqTrade(tg.dataset.tradeGo);go('request');toast('اخترنا تخصص '+tg.dataset.tradeGo+' — اكتب وصف المشكلة')}
+});
+$('#urgentBtn').addEventListener('click',function(){setPick('#reqUrgency','عاجل');go('request');toast('طلب عاجل: هيوصل أولًا للصنايعية المتاحين دلوقتي')});
+function setPick(sel,v){$$(sel+' button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)})}
+function pickVal(sel){var b=$(sel+' button.on');return b?b.dataset.v:''}
+['#reqTrade','#reqUrgency','#accRole','#subPeriod'].forEach(function(sel){
+var el=$(sel); if(!el)return;
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setPick(sel,b.dataset.v);
+if(sel==='#accRole')$('#roleHint').textContent=b.dataset.v==='صنايعي'?'حساب الصنايعي يتراجع من الإدارة قبل الظهور للعملاء، ويبدأ بالخطة المجانية.':'العميل ينشر طلبات ويستقبل عروضًا استرشادية.';
+if(sel==='#subPeriod')$('#subPeriodLbl').textContent=b.dataset.v;
+});
+});
+function setReqTrade(v){setPick('#reqTrade',v)}
+var crafts=[
+{n:'محمود السيد',t:'سباكة',y:9,r:4.9,rev:132,avail:true,visit:150,pro:true,desc:'تسريبات وخلاطات ومواتير مياه وخزانات في العريش كلها.'},
+{n:'أحمد رضوان',t:'كهرباء',y:7,r:4.8,rev:98,avail:true,visit:150,pro:true,desc:'لوحات مفاتيح وإضاءة وسخانات وتأسيس نقاط جديدة.'},
+{n:'خالد منصور',t:'نجارة',y:12,r:4.9,rev:176,avail:false,visit:100,pro:false,desc:'أبواب ودواليب وإصلاح أثاث وشغل تفصيل بالمقاس.'},
+{n:'سامح إبراهيم',t:'سباكة',y:5,r:4.6,rev:61,avail:true,visit:150,pro:false,desc:'سيفونات وتركيبات حمامات ومطابخ وصيانة دورية.'},
+{n:'يوسف حمدي',t:'كهرباء',y:6,r:4.7,rev:74,avail:true,visit:150,pro:false,desc:'أعطال مفاجئة ومراوح ونجف وكشف تسريب كهرباء.'},
+{n:'عمر الشاذلي',t:'نجارة',y:8,r:4.8,rev:89,avail:true,visit:100,pro:true,desc:'مطابخ خشبية وترميم أثاث قديم وتشطيبات.'}
+];
+var craftFilter='الكل',craftQ='';
+function renderCrafts(){
+var list=crafts.filter(function(c){
+var okF=craftFilter==='الكل'||c.t===craftFilter||(craftFilter==='متاح'&&c.avail);
+var okQ=!craftQ||(c.n+' '+c.t+' '+c.desc).indexOf(craftQ)>-1;
+return okF&&okQ;
+}).sort(function(a,b){return (b.pro-a.pro)||(b.r-a.r)});
+$('#craftGrid').innerHTML=list.map(function(c,i){
+return '<article class="card craft"><div class="top"><div class="avatar">'+c.n[0]+'</div><div>'+
+'<h3>'+c.n+(c.pro?' <span class="chip amber">محترف</span>':'')+'</h3><div class="meta">'+c.t+' · خبرة '+ar(c.y)+' سنوات · العريش كلها</div></div></div>'+
+'<div><span class="stars">★★★★★</span> <b>'+ar(c.r)+'</b> <span class="meta">('+ar(c.rev)+' تقييمًا)</span></div>'+
+'<p style="margin:0;color:var(--ink2)">'+c.desc+'</p>'+
+'<div class="meta">زيارة وكشف استرشادي: <b style="color:var(--gold)">'+ar(c.visit)+' ج.م</b> · السعر النهائي اتفاق في الواقع</div>'+
+'<div class="avail '+(c.avail?'yes':'no')+'">'+(c.avail?'● متاح دلوقتي':'● مشغول — يرد لاحقًا')+'</div>'+
+'<div class="acts"><button class="btn sm" data-chat-with="'+c.n+'">اطلب عرض سعر</button>'+
+'<button class="btn sm ghost" data-profile="'+i+'">الصفحة العامة</button></div></article>';
+}).join('');
+$('#craftEmpty').style.display=list.length?'none':'block';
+$$('#craftGrid [data-chat-with]').forEach(function(b){b.addEventListener('click',function(){openChatWith(b.dataset.chatWith)})});
+$$('#craftGrid [data-profile]').forEach(function(b){b.addEventListener('click',function(){showProfile(list[+b.dataset.profile])})});
+}
+$('#tradeFilters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+$$('#tradeFilters button').forEach(function(x){x.classList.toggle('on',x===b)});craftFilter=b.dataset.f;renderCrafts()});
+$('#craftSearch').addEventListener('submit',function(e){e.preventDefault();craftQ=$('#craftQ').value.trim();renderCrafts()});
+$('#heroSearch').addEventListener('submit',function(e){e.preventDefault();craftQ=$('#heroQ').value.trim();$('#craftQ').value=craftQ;go('craftsmen');renderCrafts()});
+function showProfile(c){
+openSheet('<span class="chip">'+c.t+'</span><h2 class="sec-h">'+c.n+'</h2>'+
+'<p class="lead">'+c.desc+'</p>'+
+'<div class="bill-row"><span>الخبرة</span><b>'+ar(c.y)+' سنوات</b></div>'+
+'<div class="bill-row"><span>التقييم</span><b>'+ar(c.r)+' من ٥ ('+ar(c.rev)+' تقييمًا)</b></div>'+
+'<div class="bill-row"><span>نطاق الخدمة</span><b>العريش كلها</b></div>'+
+'<div class="bill-row"><span>الخطة</span><b>'+(c.pro?'مدفوعة — أولوية ظهور':'مجانية')+'</b></div>'+
+'<div class="bill-row"><span>الحالة</span><b>'+(c.avail?'متاح دلوقتي':'مشغول')+'</b></div>'+
+'<p class="hint">في النسخة الفعلية: معرض صور أعمال، تقييمات مكتوبة، وسجل شغلانات منجزة.</p>'+
+'<button class="btn" style="width:100%" id="sheetChat">اطلب عرض سعر استرشادي</button>');
+$('#sheetChat').addEventListener('click',function(){closeSheet();openChatWith(c.n)});
+}
+function openSheet(html){$('#sheet').innerHTML=html+'<button class="btn ghost" style="width:100%;margin-top:14px" onclick="closeSheet()">إغلاق</button>';$('#modal').classList.add('on')}
+function closeSheet(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+var myReqs=[{t:'سباكة',d:'تسريب تحت حوض المطبخ من وصلة السيفون',s:'عروض واردة',u:'مهم'}];
+function renderMyReqs(){
+$('#myRequests').innerHTML=myReqs.map(function(r){
+return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#EEF6FF">'+
+'<span class="chip">'+r.t+'</span><span style="flex:1;min-width:160px">'+r.d+'</span>'+
+'<span class="chip amber">'+r.u+'</span><span class="chip teal">'+r.s+'</span>'+
+'<button class="btn sm ghost" data-go="chat">الشات والعروض</button></div>';
+}).join('')||'<p class="hint">لا طلبات بعد.</p>';
+}
+$('#reqForm').addEventListener('submit',function(e){
+e.preventDefault();
+var desc=$('#reqDesc').value.trim();
+$('#reqDescErr').style.display=desc.length>=10?'none':'block';
+var cons=$('#reqConsent').checked;
+$('#reqConsentErr').style.display=cons?'none':'block';
+if(desc.length<10||!cons){toast('راجع الوصف والموافقة على السياسات');return}
+myReqs.unshift({t:pickVal('#reqTrade'),d:desc,s:'بانتظار العروض',u:pickVal('#reqUrgency')});
+renderMyReqs();
+$('#reqDone').innerHTML='<div class="card" style="padding:16px;background:var(--teal-soft);border-color:var(--teal)"><b>اتنشر طلبك (نموذج تصميم).</b><br>في النسخة الفعلية يوصل فورًا للصنايعية المعتمدين في '+pickVal('#reqTrade')+'، وكل عرض سعر استرشادي يوصلك في الشات. <button class="btn sm teal" data-go="chat">شوف الشات</button></div>';
+toast('اتنشر الطلب — العروض هتوصلك في الشات');
+});
+var convos=[
+{n:'محمود السيد',meta:'سباكة · متاح دلوقتي',unread:1,msgs:[
+{who:'me',x:'مساء الخير، عندي تسريب تحت حوض المطبخ والمياه بتتجمع في الدولاب.'},
+{who:'them',x:'مساء النور، صوّر لي وصلة السيفون لو تقدر، وغالبًا المشكلة جوان أو شرخ في السيفون نفسه.'},
+{who:'me',x:'تمام، بعت الصورة. التكلفة تقريبًا كام؟'},
+{who:'offer',amt:450,parts:120,x:'عرض سعر استرشادي: أجرة ٤٥٠ ج.م + قطع غيار متوقعة ١٢٠ ج.م. السعر النهائي نتفق عليه بعد المعاينة في الواقع، والدفع بينا مباشرة.'}
+]},
+{n:'أحمد رضوان',meta:'كهرباء · متاح دلوقتي',unread:0,msgs:[
+{who:'them',x:'لوحة المفاتيح بتفصل لما السخان يشتغل؟ ده غالبًا حمل زائد أو قاطع ضعيف.'},
+{who:'offer',amt:300,parts:0,x:'عرض سعر استرشادي: كشف وإصلاح ٣٠٠ ج.م من غير قطع غيار. النهائي بعد المعاينة.'}
+]},
+{n:'خالد منصور',meta:'نجارة · مشغول',unread:0,msgs:[
+{who:'them',x:'باب الدولاب محتاج مفصلات جديدة وضبط. أقدر أعدي بكرة للمعاينة.'}
+]}
+];
+var curConvo=0,blocked=false;
+function renderConvos(){
+$('#convoList').innerHTML=convos.map(function(c,i){
+return '<button class="convo'+(i===curConvo?' on':'')+'" data-i="'+i+'"><span class="avatar">'+c.n[0]+'</span>'+
+'<span style="flex:1;min-width:0"><b>'+c.n+'</b><small>'+c.meta+'</small></span>'+
+(c.unread?'<span class="badge">'+ar(c.unread)+'</span>':'')+'</button>';
+}).join('');
+$$('#convoList .convo').forEach(function(b){b.addEventListener('click',function(){curConvo=+b.dataset.i;convos[curConvo].unread=0;blocked=false;renderConvos();renderThread()})});
+}
+function renderThread(){
+var c=convos[curConvo];
+$('#thAvatar').textContent=c.n[0];$('#thName').textContent=c.n;$('#thMeta').textContent=c.meta+' · رقم الطرفين مخفي';
+$('#msgs').innerHTML=c.msgs.map(function(m){
+if(m.who==='offer')return '<div class="offer"><span class="chip">عرض سعر استرشادي</span><div class="amt">'+ar(m.amt+m.parts)+' ج.م</div><p style="margin:4px 0">'+m.x+'</p>'+
+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-accept-offer>قبول مبدئي</button><button class="btn sm ghost" data-go="pay">تفاصيل السعر</button></div></div>';
+if(m.who==='sys')return '<div class="msg sys">'+m.x+'</div>';
+return '<div class="msg '+m.who+'">'+m.x+'<time>'+(m.who==='me'?'أنت':'الصنايعي')+' · الآن</time></div>';
+}).join('');
+$('#msgs').scrollTop=$('#msgs').scrollHeight;
+$$('#msgs [data-accept-offer]').forEach(function(b){b.addEventListener('click',function(){
+c.msgs.push({who:'sys',x:'قبول مبدئي للعرض الاسترشادي. السعر النهائي والدفع اتفاق بين الطرفين في الواقع خارج المنصة.'});
+renderThread();toast('تم القبول المبدئي — اتفقوا على النهائي في الواقع');
+setTimeout(function(){
+openSheet('<span class="chip teal">شغلانة منجزة (نموذج)</span><h2 class="sec-h">قيّم الصنايعي</h2><p class="lead">التقييم مرتبط بهذه الشغلانة المنجزة فقط، فلا تقييمات وهمية.</p><div class="pick" id="rateStars"><button type="button">★</button><button type="button">★★</button><button type="button">★★★</button><button type="button">★★★★</button><button type="button" class="on">★★★★★</button></div><button class="btn" style="width:100%;margin-top:16px" id="rateSend">إرسال التقييم</button>');
+$$('#rateStars button').forEach(function(b){b.addEventListener('click',function(){$$('#rateStars button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+$('#rateSend').addEventListener('click',function(){closeSheet();toast('شكرًا — اتسجل تقييمك على الشغلانة')});
+},1200);
+})});
+}
+function openChatWith(name){
+var i=convos.findIndex(function(c){return c.n===name});
+if(i<0){var cr=crafts.filter(function(x){return x.n===name})[0];
+convos.unshift({n:name,meta:(cr?cr.t:'')+' · '+(cr&&cr.avail?'متاح دلوقتي':'يرد لاحقًا'),unread:0,
+msgs:[{who:'sys',x:'بدأت محادثة جديدة. اطلب عرض سعر استرشادي، ورقمك يفضل مخفيًا.'}]});
+i=0;}
+curConvo=i;blocked=false;renderConvos();renderThread();go('chat');
+}
+var badWords=['شتيمة','غبي','نصاب','حرامي'];
+$('#composer').addEventListener('submit',function(e){
+e.preventDefault();
+var v=$('#msgInput').value.trim(); if(!v)return;
+if(blocked){toast('حظرت هذا المستخدم — لا يمكن إرسال رسائل');return}
+var c=convos[curConvo];
+var phone=/(01[0-9]{9})|(\+?20\s?1[0-9]{9})/.test(v.replace(/[\s-]/g,''));
+var link=/(https?:\/\/|www\.|\.com|\.net)/i.test(v);
+var bad=badWords.some(function(w){return v.indexOf(w)>-1});
+if(phone||link||bad){
+c.msgs.push({who:'sys',x:'بوت الإشراف منع رسالتك: '+(phone?'تبادل أرقام الموبايل ممنوع لحماية الطرفين.':link?'الروابط الخارجية ممنوعة داخل الشات.':'ألفاظ مسيئة ممنوعة.')+' تكرار المخالفة قد يوقف الحساب.'});
+$('#msgInput').value='';renderThread();return;
+}
+c.msgs.push({who:'me',x:v.replace(/</g,'&lt;')});
+$('#msgInput').value='';renderThread();
+setTimeout(function(){
+c.msgs.push({who:'them',x:'تمام، وصلتني رسالتك. أقدر أعدي للمعاينة وأكد لك السعر النهائي على الطبيعة قبل أي شغل.'});
+renderThread();
+},900);
+});
+$('#attachBtn').addEventListener('click',function(){toast('في النسخة الفعلية: إرفاق صورة من الموبايل داخل الشات')});
+$('#reportBtn').addEventListener('click',function(){
+openSheet('<h2 class="sec-h">بلاغ عن المحادثة</h2><p class="lead">اختار سبب البلاغ، والإدارة تراجع المحادثة المعلّمة فقط.</p>'+
+'<div class="pick" id="repWhy"><button type="button" class="on">محاولة نصب</button><button type="button">إساءة لفظية</button><button type="button">طلب تحويل مشبوه</button><button type="button">سبام</button></div>'+
+'<button class="btn red" style="width:100%;margin-top:16px" id="repSend">إرسال البلاغ للإدارة</button>');
+$('#repSend').addEventListener('click',function(){closeSheet();toast('وصل البلاغ للإدارة — شكرًا لحماية المنصة')});
+});
+$('#blockBtn').addEventListener('click',function(){blocked=true;convos[curConvo].msgs.push({who:'sys',x:'حظرت هذا المستخدم. لن تصلك رسائله، ويمكنك إلغاء الحظر من إعدادات الحساب.'});renderThread();toast('تم الحظر')});
+$('#priceRange').addEventListener('input',function(){
+var v=+this.value;
+$('#billPrice').textContent=ar(v)+' ج.م';
+$('#billTotal').textContent=ar(v+120)+' ج.م';
+});
+function openSubCheckout(){$('#subCheckout').style.display='block';$('#subCheckout').scrollIntoView({behavior:'smooth'})}
+$('#upgradeBtn').addEventListener('click',openSubCheckout);
+$('#proBtn').addEventListener('click',openSubCheckout);
+$('#freeBtn').addEventListener('click',function(){toast('أنت على الخطة المجانية — تقدر ترقّي في أي وقت')});
+$('#subPayBtn').addEventListener('click',function(){
+var cons=$('#subConsent').checked;
+$('#subConsentErr').style.display=cons?'none':'block';
+if(!cons){toast('لازم توافق على سياسة الاشتراكات أولًا');return}
+var per=pickVal('#subPeriod');
+$('#subResult').innerHTML='<div class="card" style="padding:16px;background:var(--teal-soft);border-color:var(--teal)"><b>اشتراك تجريبي مفعّل ('+per+').</b><br>عند الإطلاق يتم الدفع عبر بوابة مرخصة بالبطاقة أو المحفظة، ويصلك إيصال إلكتروني، والتجديد تلقائي اختياري مع إلغاء في أي وقت.</div>';
+$('#subStatus').textContent='الخطة المدفوعة — نشطة ('+per+')، التجديد التلقائي مفعّل في النموذج، والإلغاء متاح في أي وقت.';
+$('#subChip').textContent='مدفوعة · نشطة';
+$('#accPlan').textContent='مدفوعة ('+per+')';
+$('#accRenew').textContent='تجديد تلقائي — إلغاء في أي وقت من إدارة الاشتراك';
+toast('اتفعّل الاشتراك التجريبي');
+});
+var authMode='login';
+var disposable=['tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com','mailinator.com','yopmail.com','throwaway.email','fakeinbox.com','getnada.com','sharklasers.com','dispostable.com','maildrop.cc'];
+function syncAuthBtn(){
+var cons=$('#authConsent').checked;
+var btn=$('#authSubmit');
+btn.disabled=!cons;
+btn.textContent=authMode==='register'?'إنشاء الحساب':'تسجيل الدخول';
+}
+$('#authConsent').addEventListener('change',function(){$('#authConsentErr').style.display='none';syncAuthBtn()});
+$('#authTabs').addEventListener('click',function(e){
+var b=e.target.closest('button');if(!b)return;
+$$('#authTabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+authMode=b.dataset.t;
+$('#registerFields').style.display=authMode==='register'?'grid':'none';
+syncAuthBtn();
+});
+$('#accPass').addEventListener('input',function(){
+var v=this.value,score=0;
+if(v.length>=8)score++; if(/[A-Z]|[؀-ۿ]/.test(v)&&/[a-z]/.test(v))score++;
+if(/[0-9]/.test(v))score++; if(/[^A-Za-z0-9]/.test(v))score++;
+var m=$('#passMeter');m.style.width=(score*25)+'%';
+m.style.background=['#052659','#052659','#C1E8FF','#C1E8FF','#C1E8FF'][score];
+$('#passHint').textContent=['كلمة ضعيفة جدًا','كلمة ضعيفة','كلمة متوسطة','كلمة جيدة','كلمة قوية'][score];
+});
+function checkEmail(){
+var v=$('#accEmail').value.trim().toLowerCase(),err=$('#emailErr');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err.textContent='اكتب إيميلًا صحيحًا.';err.style.display='block';return false}
+var dom=v.split('@')[1];
+if(disposable.indexOf(dom)>-1){err.textContent='الإيميلات المؤقتة محظورة نهائيًا في ورشة العريش. استخدم إيميلك الحقيقي.';err.style.display='block';return false}
+err.style.display='none';return true;
+}
+$('#authSubmit').addEventListener('click',function(){
+if(!$('#authConsent').checked){$('#authConsentErr').style.display='block';toast('لا إنشاء حساب قبل الموافقة على السياسات');return}
+if(!checkEmail())return;
+if($('#accPass').value.length<8){toast('كلمة المرور ٨ حروف على الأقل');return}
+if(authMode==='register'){
+$('#verifyBox').style.display='block';
+toast('أرسلنا رمز تحقق لإيميلك (نموذج)');
+$('#verifyBox').scrollIntoView({behavior:'smooth'});
+}else{
+$('#accState').textContent='مسجل الدخول (نموذج)';
+$('#authDone').innerHTML='<div class="card" style="padding:14px;background:var(--teal-soft)"><b>أهلًا بيك في ورشة العريش.</b></div>';
+toast('تم تسجيل الدخول (نموذج)');
+}
+});
+$$('#codeRow input').forEach(function(inp,i,arr){
+inp.addEventListener('input',function(){inp.value=inp.value.replace(/\D/g,'');if(inp.value&&arr[i+1])arr[i+1].focus()});
+});
+$('#verifyBtn').addEventListener('click',function(){
+var code=$$('#codeRow input').map(function(i){return i.value}).join('');
+if(code.length<6){toast('اكتب رمز التحقق من ٦ أرقام');return}
+var role=pickVal('#accRole');
+var now=new Date().toLocaleString('ar-EG');
+$('#accState').textContent='حساب '+role+' مفعّل — الإيميل متحقق منه';
+$('#authDone').innerHTML='<div class="card" style="padding:14px;background:var(--teal-soft)"><b>اتفعّل حسابك كـ'+role+'.</b><br>'+
+(role==='صنايعي'?'حسابك بانتظار مراجعة الإدارة قبل الظهور للعملاء، وبدأت بالخطة المجانية.':'تقدر تنشر طلبك دلوقتي وتستقبل عروضًا استرشادية.')+
+'<br><span class="meta">موافقة السياسات مسجلة: النسخة ١٫٠ — '+now+'</span></div>';
+toast('اتفعّل الحساب واتسجلت موافقة السياسات');
+});
+$('#googleBtn').addEventListener('click',function(){
+openSheet('<span class="chip">دخول جوجل</span><h2 class="sec-h">قبل تفعيل الحساب</h2>'+
+'<p class="lead">خطوة أخيرة: اختار نوع الحساب ووافق على السياسات. لا يُنشأ أي حساب قبل موافقتك الصريحة.</p>'+
+'<label>نوع الحساب</label><div class="pick" id="gRole"><button type="button" class="on" data-v="عميل">عميل</button><button type="button" data-v="صنايعي">صنايعي</button></div>'+
+'<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;padding:12px 0">'+
+'<input type="checkbox" id="gConsent" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--copper)">'+
+'<span>أوافق على شروط الاستخدام والخصوصية وسياسات ورشة العريش، وأفهم أن المنصة وسيط تواصل فقط ولا تستلم ثمن الشغلانة.</span></label>'+
+'<button class="btn" style="width:100%" id="gConfirm" disabled>موافقة وتفعيل الحساب</button>');
+$$('#gRole button').forEach(function(b){b.addEventListener('click',function(){$$('#gRole button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+$('#gConsent').addEventListener('change',function(){$('#gConfirm').disabled=!this.checked});
+$('#gConfirm').addEventListener('click',function(){
+var role=$('#gRole button.on').dataset.v;
+var now=new Date().toLocaleString('ar-EG');
+closeSheet();
+$('#accState').textContent='حساب '+role+' بجوجل — مفعّل';
+$('#authDone').innerHTML='<div class="card" style="padding:14px;background:var(--teal-soft)"><b>اتفعّل حسابك بجوجل كـ'+role+'.</b><br><span class="meta">موافقة السياسات مسجلة: النسخة ١٫٠ — '+now+'</span></div>';
+toast('اتفعّل حساب جوجل بعد الموافقة');
+});
+});
+var avail=true;
+$('#availToggle').addEventListener('click',function(){avail=!avail;this.textContent='حالتي: '+(avail?'متاح':'مشغول');toast(avail?'بقيت ظاهرًا كمتاح للطلبات':'بقيت مشغولًا — لن تصلك طلبات عاجلة')});
+$('#deleteAcc').addEventListener('click',function(){
+openSheet('<h2 class="sec-h">حذف الحساب</h2><p class="lead">سيُحذف حسابك وبياناتك الشخصية ومحادثاتك نهائيًا، مع الاحتفاظ بسجلات مجهولة للإحصائيات والالتزامات القانونية فقط. لا يمكن التراجع.</p>'+
+'<button class="btn red" style="width:100%" id="delConfirm">أفهم، احذف حسابي (نموذج)</button>');
+$('#delConfirm').addEventListener('click',function(){closeSheet();$('#accState').textContent='زائر — لم تسجل بعد';toast('اتحذف الحساب في النموذج')});
+});
+var POLICIES={
+terms:['شروط الاستخدام',['ورشة العريش منصة تواصل تصل العملاء بالصنايعية المعتمدين في العريش كلها، وهي ليست طرفًا في عقد الشغل بين العميل والصنايعي ولا ضامنًا لتنفيذه.','باستخدامك المنصة توافق على هذه الشروط وكل السياسات المرتبطة بها، ولا يُنشأ حسابك قبل موافقتك الصريحة عليها.','يحق للشركة تعديل الشروط مع إشعار المستخدمين، واستمرار الاستخدام بعد التعديل موافقة عليه.','يُمنع استخدام المنصة لأي غرض غير قانوني أو بما يضر الشركة أو المستخدمين أو سمعة المنصة.']],
+privacy:['سياسة الخصوصية',['نجمع الحد الأدنى اللازم: بيانات الحساب، الطلبات، المحادثات داخل المنصة، والتقييمات، وبيانات تحليل زوار مجهولة الهوية.','رقم موبايل العميل والصنايعي لا يظهر للطرف الآخر، ولا نبيع البيانات الشخصية لأي جهة.','تُحفظ البيانات على خوادم آمنة بصلاحيات صارمة، ولا يطلع على المحادثات إلا أطرافها، والإدارة تراجع المحادثات المعلّمة أو المُبلّغ عنها فقط.','لك حق طلب نسخة من بياناتك أو تصحيحها أو حذفها وفق سياسة حذف البيانات.']],
+craft:['سياسة الصنايعية',['حساب الصنايعي لا يظهر للعملاء قبل مراجعة الإدارة واعتماده، ويحق للشركة رفض أو إيقاف أي حساب دون إبداء أسباب تفصيلية عند الاشتباه في مخالفة.','الصنايعي مسؤول عن صحة بياناته وخبرته وصور أعماله، وعن جودة شغله وسلامته والتزامه بالمواعيد المتفق عليها.','العروض المرسلة أسعار استرشادية، والاتفاق النهائي والدفع بين الصنايعي والعميل في الواقع خارج المنصة.','يُمنع طلب تحويلات مشبوهة قبل المعاينة، أو استدراج العميل خارج المنصة للتهرب من قواعدها، أو أي سلوك يضر بسمعة الشركة.']],
+client:['سياسة العملاء',['العميل مسؤول عن دقة وصف الطلب وصوره، وعن الاتفاق النهائي على السعر والدفع مع الصنايعي في الواقع.','المنصة لا تستلم ثمن الشغلانة ولا تضمن جودة التنفيذ أو مواعيده، ودورها التواصل والمراجعة والإشراف على السلوك داخلها.','يُمنع إساءة استخدام الطلبات أو البلاغات الكيدية أو مضايقة الصنايعية، ويحق للشركة إيقاف الحساب المخالف.']],
+price:['السعر المبدئي والدفع خارج المنصة',['كل الأسعار المعروضة في الطلبات والعروض أسعار مبدئية استرشادية قد تتغير بعد المعاينة الفعلية.','لا يوجد دفع أو حجز أو تحويل لثمن الشغلانة داخل الموقع نهائيًا، والاتفاق النهائي والدفع يتمّان بين العميل والصنايعي في الواقع على مسؤوليتهما.','الشركة غير مسؤولة عن أي مبلغ يُدفع خارج المنصة أو عن خلافات السعر والجودة الناشئة عن الاتفاق الخارجي، مع احتفاظها بحق مراجعة المحادثات والبلاغات واتخاذ إجراءات حسابية.','الدفع الإلكتروني الوحيد داخل الموقع هو اشتراكات الصنايعية في الخطة المدفوعة.']],
+disputes:['الإلغاء والخلافات',['يمكن إلغاء الطلب أو تغيير الصنايعي قبل الاتفاق النهائي في الواقع دون رسوم من المنصة.','عند خلاف، يُشجع الطرفان على الحل الودي موثقًا داخل شات المنصة، ويمكن للإدارة مراجعة المحادثة والصور واتخاذ إجراء حسابي (تحذير أو إيقاف) دون أن تكون ملزمة بتعويض أي طرف.','أي نزاع مالي عن اتفاق خارج المنصة يُحسم بين الطرفين أو بالطرق القانونية، والشركة ليست طرفًا فيه.']],
+conduct:['المحتوى والسلوك المحظور',['يُحظر: الشتائم والتهديد والتحرش، النصب والاحتيال، تبادل أرقام التواصل أو الروابط داخل الشات، السبام والإعلانات، انتحال الشخصية، ونشر صور أو بيانات لا تملك حق نشرها.','بوت إشراف آلي يمنع أو يعلّم المخالفات، وتكرارها يؤدي لتحذير ثم إيقاف مؤقت ثم حظر نهائي.']],
+moderation:['البلاغ والحظر وإيقاف الحساب',['لأي مستخدم بلاغ أي محادثة أو حساب، وحظر أي مستخدم من مراسلته.','تراجع الإدارة البلاغات والمحادثات المعلّمة فقط، ويحق لها التحذير أو الإيقاف المؤقت أو الحظر النهائي أو حذف المحتوى المخالف، خاصة عند النصب أو الإساءة أو تكرار المخالفات.','قرارات الإدارة لحماية المنصة والمستخدمين، ويمكن التظلم مرة واحدة عبر قناة الدعم الرسمية.']],
+subs:['الاشتراكات والإلغاء والاسترداد',['الخطة المجانية بلا مقابل، والخطة المدفوعة بمزايا إضافية وسعر يُعلن عند الإطلاق ويظهر بوضوح قبل أي دفع.','دفع الاشتراك إلكتروني عبر بوابة مرخصة بالبطاقة أو المحفظة، والتجديد التلقائي اختياري ويمكن إلغاؤه في أي وقت مع بقاء المزايا لنهاية الفترة المدفوعة.','لا يُسترد مقابل فترة اشتراك مستخدمة إلا عند خطأ تقني مثبت من المنصة أو خصم مكرر، ويُرد المبلغ لوسيلة الدفع نفسها.','إيقاف حساب مخالف لا يمنح حق استرداد مقابل الاشتراك.']],
+deletion:['حذف البيانات',['يمكن للمستخدم حذف حسابه من الإعدادات، فتُحذف بياناته الشخصية ومحادثاته وصوره نهائيًا خلال مدة معلنة، مع الاحتفاظ بسجلات مجهولة للإحصائيات وما يلزم قانونيًا.','طلبات حذف أو تصحيح البيانات تُرسل لقناة الدعم الرسمية وتُنفذ بعد التحقق من هوية صاحب الحساب.']]
+};
+function renderPolicy(k){
+var p=POLICIES[k];
+$('#policyBody').innerHTML='<h3 style="font-size:1.6rem">'+p[0]+'</h3><p class="meta">نسخة السياسات ١٫٠ — مسودة مرحلة التصميم، تُراجع قانونيًا قبل الإطلاق</p>'+
+p[1].map(function(x){return '<p style="color:var(--ink2)">'+x+'</p>'}).join('');
+}
+$('#policyNav').addEventListener('click',function(e){
+var b=e.target.closest('button');if(!b)return;
+$$('#policyNav button').forEach(function(x){x.classList.toggle('on',x===b)});
+renderPolicy(b.dataset.pol);
+});
+var notifs=[
+{x:'عرض سعر استرشادي جديد من محمود السيد على طلب السباكة',t:'قبل ١٠ دقائق',unread:true},
+{x:'تذكير: موعد زيارة الصنايعي غدًا مساءً ٤–٨',t:'قبل ساعة',unread:true},
+{x:'اشتراكك المدفوع يتجدد بعد ٥ أيام — تقدر تلغي التجديد في أي وقت',t:'أمس',unread:false}
+];
+function renderNotifs(){
+$('#notifList').innerHTML=notifs.length?notifs.map(function(n){
+return '<div style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:'+(n.unread?'var(--copper-soft)':'#EEF6FF')+'"><b>'+n.x+'</b><div class="meta">'+n.t+(n.unread?' · جديد':'')+'</div></div>';
+}).join(''):'<div style="text-align:center;padding:20px"><b>لا إشعارات</b><p class="hint">أي عرض أو رسالة أو تذكير موعد هيظهر هنا.</p></div>';
+}
+$('#markRead').addEventListener('click',function(){notifs.forEach(function(n){n.unread=false});renderNotifs();toast('اتعلمت كل الإشعارات كمقروءة')});
+$('#retryBtn').addEventListener('click',function(){toast('رجع الاتصال في النموذج — اتبعتت المسودة')});
+var ticketSeq=104;
+$('#supportForm').addEventListener('submit',function(e){
+e.preventDefault();
+var v=$('#supDesc').value.trim();
+$('#supErr').style.display=v.length>=10?'none':'block';
+if(v.length<10)return;
+var id=++ticketSeq;
+$('#supDone').innerHTML='<div class="card" style="padding:14px;background:var(--teal-soft)"><b>اتفتحت تذكرة #'+ar(id)+'.</b> هتوصلك تحديثاتها في الإشعارات، وسجلها محفوظ عند الإدارة.</div>';
+toast('اتفتحت تذكرة الدعم');
+});
+renderCrafts();renderMyReqs();renderConvos();renderThread();renderPolicy('terms');syncAuthBtn();renderNotifs();
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var animStarted=false;
+function startScrollAnim(){
+if(animStarted)return; animStarted=true;
+var els=$$('.hero h1,.hero p,.searchbar,.hero-cta,.trust>div,.hero-img,.marquee,.sec-h,.lead,.trade,.step,.craft,.form,.convo,.thread,.bill,.kpi,.qitem,.arch .box,footer .wrap>*');
+els.forEach(function(el,i){
+el.classList.add('reveal');
+if(el.classList.contains('trade'))el.classList.add(el.classList.contains('flip')?'rv-side-a':'rv-side-b');
+if(el.classList.contains('craft')||el.classList.contains('hero-img'))el.classList.add('rv-zoom');
+el.style.transitionDelay=((i%3)*70)+'ms';
+});
+document.body.classList.add('js-anim');
+if(reducedMotion||!('IntersectionObserver' in window)){
+els.forEach(function(el){el.classList.add('in')});return;
+}
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+});
+},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){io.observe(el)});
+}
+var heroImg=$('.hero-img img'),prog=$('#scrollProgress'),toTop=$('#toTop'),ticking=false;
+function onScroll(){
+var y=window.scrollY||0;
+var max=document.documentElement.scrollHeight-window.innerHeight;
+if(prog)prog.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+if(toTop)toTop.classList.toggle('show',y>900);
+if(heroImg&&!reducedMotion&&y<1100)heroImg.style.transform='scale(1.14) translateY('+(y*0.055)+'px)';
+ticking=false;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'})});
+(function(){
+var intro=$('#intro'); if(!intro){document.body.classList.remove('intro-lock');startScrollAnim();return}
+var phases=['كهرباء · سباكة · نجارة','سعر استرشادي واضح قبل الاتفاق','رقمك يفضل مخفي، والشات داخل الموقع','الاتفاق النهائي والدفع بينكم في الواقع'];
+var phaseEl=$('#introPhase'),pi=0,done=false;
+var DURATION=reducedMotion?900:8000;
+if(phaseEl)setTimeout(function(){phaseEl.classList.remove('pre')},1000);
+var phaseTimer=setInterval(function(){
+pi=(pi+1)%phases.length;
+if(phaseEl){phaseEl.classList.add('swap');
+setTimeout(function(){phaseEl.textContent=phases[pi];phaseEl.classList.remove('swap');phaseEl.classList.add('pre');
+void phaseEl.offsetWidth;phaseEl.classList.remove('pre')},320);}
+},1750);
+function finish(){
+if(done)return; done=true;
+clearInterval(phaseTimer);
+intro.classList.add('exit');
+document.body.classList.remove('intro-lock');
+startScrollAnim();onScroll();
+setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro)},1000);
+}
+var endTimer=setTimeout(finish,reducedMotion?DURATION:7150);
+var skip=$('#introSkip');
+if(skip)skip.addEventListener('click',function(){clearTimeout(endTimer);finish()});
+setTimeout(startScrollAnim,DURATION+600);
+})();
+</script>
 </body>
 </html>
