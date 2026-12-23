@@ -404,7 +404,7 @@ body{background:#f9f2e4}
 .banner-txt p{font-size:15px;line-height:1.9;color:#77574a}
 .cta{border-radius:999px;padding:16px 48px;background:#4a3a34;box-shadow:none}
 .benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 20px 0}
-.benefit{background:#fffaf0;border:1px solid #d0ae92;border-radius:20px;padding:20px 12px;text-align:center;font-size:14px;color:#4a3a34}
+.benefit{display:flex;align-items:center;justify-content:center;min-height:64px;background:#fffaf0;border:1px solid #d0ae92;border-radius:20px;padding:16px 12px;text-align:center;font-size:14px;font-weight:700;line-height:1.6;color:#4a3a34}
 .sec{margin:36px 20px 0}
 .sec-h h2{font-size:26px}
 .svc-cards{gap:16px}

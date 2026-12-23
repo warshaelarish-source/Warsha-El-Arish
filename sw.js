@@ -1,4 +1,4 @@
-const CACHE_NAME = "warsha-arish-v3";
+const CACHE_NAME = "warsha-arish-v4";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -44,6 +44,20 @@ self.addEventListener("fetch", event => {
           return res;
         })
         .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // ملفات التصميم والكود: الشبكة أولًا حتى لا يظهر تصميم قديم مع صفحة جديدة
+  if (/\.(css|js)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(event.request))
     );
     return;
   }
