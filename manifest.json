@@ -4,12 +4,12 @@
   "description": "انشر طلبك وتواصل مع صنايعي كهرباء أو سباكة أو نجارة في العريش.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/Warsha-El-Arish/",
-  "scope": "/Warsha-El-Arish/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f5f9",
-  "theme_color": "#0891b2",
+  "background_color": "#f9f2e4",
+  "theme_color": "#4a3a34",
   "icons": [
     {
       "src": "favicon.png",
