@@ -44,7 +44,7 @@
   <div class="searchwrap">
     <div class="searchbox">
       <svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="home-search" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة… (كهربائي، سباك، نجار)" aria-label="ابحث عن خدمة" data-input="homeSearch">
+      <input id="home-search" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch">
     </div>
   </div>
 
@@ -52,54 +52,41 @@
     <img class="banner-img" src="assets/hero.webp" alt="صنايعية من العريش" width="384" height="366" fetchpriority="high">
     <div class="banner-txt">
       <h1>صنايعية العريش<br>بلمسة فاخرة</h1>
-      <p>كهرباء وسباكة ونجارة في العريش — انشر طلبك والصنايعية يتواصلوا معاك.</p>
+      <p>كهرباء وسباكة ونجارة في العريش كلها، اطلب وتواصل مع الصنايعي في الشات من غير ما رقمك يظهر.</p>
       <button class="cta" type="button" data-act="goRequest">اطلب الآن</button>
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></b><span>الطلب مجاني</span></div>
-    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg></b><span>الدفع كاش بعد الشغل</span></div>
-    <div class="stat"><b><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></b><span>داخل العريش</span></div>
+  <div class="benefits" aria-label="مزايا ورشة العريش">
+    <div class="benefit">طلب مجاني</div>
+    <div class="benefit"><b>الدفع كاش بعد الشغل</b></div>
+    <div class="benefit">شات داخل الموقع</div>
+    <div class="benefit">العريش كلها</div>
   </div>
 
   <p id="search-empty" class="search-empty hidden" role="status">مفيش خدمة مطابقة لبحثك. جرّب: كهرباء، سباكة، أو نجارة.</p>
 
   <div class="sec svc-sec" id="services">
-    <div class="sec-h"><h2>الخدمات</h2><span class="mut sec-note">وأقسام تانية قريب</span></div>
-    <div class="cats">
-      <button class="cat" type="button" data-act="quickRequest" data-arg="كهرباء" data-search="كهرباء كهربائي أعطال أسلاك تأسيس تشطيب لوحات سخانات"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><b>كهرباء</b><small>أعطال وتأسيس</small></button>
-      <button class="cat" type="button" data-act="quickRequest" data-arg="سباكة" data-search="سباكة سباك أعطال تسريبات تأسيس سخانات مياه حمامات مطابخ"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span><b>سباكة</b><small>أعطال وتأسيس</small></button>
-      <button class="cat" type="button" data-act="quickRequest" data-arg="نجارة" data-search="نجارة نجار أبواب شبابيك غرف أثاث مطابخ خشبية تصليح صيانة"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-saw"/></svg></span><b>نجارة</b><small>أبواب وأثاث</small></button>
-    </div>
-  </div>
-
-  <div class="sec svc-sec">
-    <div class="sec-h"><h2>خدمات تقدر تطلبها</h2></div>
+    <div class="sec-h"><h2>خدماتنا</h2></div>
     <div class="svc-cards">
       <button class="svc-card" type="button" data-act="quickRequest" data-arg="كهرباء" data-search="كهرباء كهربائي أعطال أسلاك تأسيس تشطيب لوحات سخانات">
         <img src="assets/electric.webp" alt="صنايعي كهرباء أثناء الشغل" width="540" height="318" loading="lazy">
-        <span class="svc-body"><b>أعطال وتأسيس كهرباء</b><small>أسلاك ولوحات وتركيب سخانات وأجهزة</small><span class="svc-cta">اطلب الخدمة</span></span>
+        <span class="svc-body"><b>كهرباء</b><small>أعطال وتركيبات كهربائية</small></span>
       </button>
       <button class="svc-card" type="button" data-act="quickRequest" data-arg="سباكة" data-search="سباكة سباك أعطال تسريبات تأسيس سخانات مياه حمامات مطابخ">
         <img src="assets/plumb.webp" alt="صنايعي سباكة أثناء الشغل" width="540" height="318" loading="lazy">
-        <span class="svc-body"><b>تأسيس وصيانة سباكة</b><small>تسريبات وسخانات وأطقم حمامات ومطابخ</small><span class="svc-cta">اطلب الخدمة</span></span>
+        <span class="svc-body"><b>سباكة</b><small>تسريبات وتركيبات صحية</small></span>
       </button>
       <button class="svc-card" type="button" data-act="quickRequest" data-arg="نجارة" data-search="نجارة نجار أبواب شبابيك غرف أثاث مطابخ خشبية تصليح صيانة">
         <img src="assets/carp.webp" alt="صنايعي نجارة أثناء الشغل" width="540" height="318" loading="lazy">
-        <span class="svc-body"><b>تركيب وتشطيب نجارة</b><small>أبواب وغرف وأثاث ومطابخ خشبية</small><span class="svc-cta">اطلب الخدمة</span></span>
+        <span class="svc-body"><b>نجارة</b><small>أبواب وأثاث وإصلاحات</small></span>
       </button>
     </div>
   </div>
 
-  <div class="sec">
-    <div class="sec-h"><h2>لماذا تختار ورشة العريش؟</h2></div>
-    <div class="why">
-      <div class="why-item"><svg class="i nm" aria-hidden="true"><use href="#i-gift"/></svg><span>الطلب مجاني</span></div>
-      <div class="why-item"><svg class="i nm" aria-hidden="true"><use href="#i-cash"/></svg><span>الدفع كاش للصنايعي بعد الشغل</span></div>
-      <div class="why-item"><svg class="i nm" aria-hidden="true"><use href="#i-chat"/></svg><span>شات جوه الموقع ورقمك مش بيظهر</span></div>
-      <div class="why-item"><svg class="i nm" aria-hidden="true"><use href="#i-pin"/></svg><span>صنايعية من العريش</span></div>
-    </div>
+  <div class="why-band">
+    <h2>ليه ورشة العريش؟</h2>
+    <p>السعر المبدئي باين قبل الاتفاق، والاتفاق والدفع النهائي بينك وبين الصنايعي على الطبيعة.</p>
   </div>
 
   <div class="sec sec-steps">
@@ -123,34 +110,44 @@
 
 <!-- ============ AUTH ============ -->
 <section id="s-auth" class="screen">
-  <div class="pad">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
+  <div class="pad auth-pad">
     <button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button>
-    <h1 style="margin-bottom:4px">أهلاً بيك</h1>
-    <p class="mut" id="auth-msg" style="margin-bottom:16px">ادخل برقم موبايلك وكلمة السر، أو اعمل حساب جديد</p>
+    <h1 class="page-title">الدخول والتسجيل</h1>
+    <p class="mut page-sub" id="auth-msg">ادخل بحساب جوجل أو برقم موبايلك وكلمة السر.</p>
     <div class="tabs">
       <button type="button" id="t-login" class="on" data-act="authTab" data-arg="login">دخول</button>
-      <button type="button" id="t-signup" data-act="authTab" data-arg="signup">حساب جديد</button>
+      <button type="button" id="t-signup" data-act="authTab" data-arg="signup">إنشاء حساب</button>
     </div>
-
-    <form class="card" id="f-login" data-submit="doLogin" novalidate>
+    <div class="auth-grid">
+    <form class="card auth-card" id="f-login" data-submit="doLogin" novalidate>
+      <h2>دخول</h2>
+      <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
+      <div class="or">أو</div>
       <div class="field"><label for="l-phone">رقم الموبايل</label><input class="inp" id="l-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
       <div class="field"><label for="l-pass">كلمة السر</label><div class="pw"><input class="inp" id="l-pass" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="l-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
-      <button class="btn btn-pri" id="l-btn" type="submit">دخول</button>
       <button class="forgot" type="button" data-act="forgotPw">نسيت كلمة السر؟</button>
-      <div class="or">أو</div>
-      <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
+      <button class="btn btn-pri" id="l-btn" type="submit">دخول</button>
+      <p class="auth-note">الدخول بجوجل أسرع: اختار حسابك وكمّل بياناتك مرة واحدة بس.</p>
+      <button class="auth-switch" type="button" data-act="authTab" data-arg="signup">لسه معندكش حساب؟ إنشاء حساب</button>
     </form>
-
-    <form class="card hidden" id="f-signup" data-submit="doSignup" novalidate>
+    <form class="card auth-card hidden" id="f-signup" data-submit="doSignup" novalidate>
+      <h2>إنشاء حساب</h2>
+      <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>التسجيل بحساب جوجل</span></button>
+      <div class="or">أو</div>
+      <div class="field"><label for="s-name">الاسم بالكامل</label><input class="inp" id="s-name" maxlength="18" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
+      <div class="field"><label for="s-phone">رقم الموبايل</label><input class="inp" id="s-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="s-pass">كلمة السر</label><div class="pw"><input class="inp" id="s-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل (احفظها كويس)"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="s-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <div class="field"><label>أنا:</label>
         <div class="radio-row">
           <label><input type="radio" name="s-role" value="customer" checked data-change="roleChange"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>عميل</span></label>
           <label><input type="radio" name="s-role" value="craftsman" data-change="roleChange"><span><svg class="i" aria-hidden="true"><use href="#i-hat"/></svg>صنايعي</span></label>
         </div>
       </div>
-      <div class="field"><label for="s-name">الاسم بالكامل</label><input class="inp" id="s-name" maxlength="18" autocomplete="name" placeholder="مثال: أحمد محمود"></div>
-      <div class="field"><label for="s-phone">رقم الموبايل</label><input class="inp" id="s-phone" type="tel" autocomplete="username" inputmode="tel" maxlength="25" placeholder="01xxxxxxxxx"></div>
-      <div class="field"><label for="s-pass">كلمة السر</label><div class="pw"><input class="inp" id="s-pass" type="password" autocomplete="new-password" placeholder="8 حروف أو أرقام على الأقل (احفظها كويس)"><button type="button" class="eye" aria-label="إظهار كلمة السر" data-act="togglePw" data-arg="s-pass"><svg class="i nm" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
       <div id="craft-fields" class="hidden">
         <div class="field"><label for="s-cat">التخصص</label><select class="inp" id="s-cat"><option>كهرباء</option><option>سباكة</option><option>نجارة</option></select></div>
         <div class="field"><label for="s-area">منطقتك في العريش</label><select class="inp" id="s-area"></select></div>
@@ -158,10 +155,9 @@
         <div class="field"><label for="s-bio">نبذة عن شغلك (اختياري)</label><textarea class="inp" id="s-bio" rows="3" maxlength="500"></textarea></div>
         <p class="mut" style="margin-bottom:12px"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>حساب الصنايعي بيتراجع قبل التفعيل، وبعدها تشوف الطلبات.</p>
       </div>
-      <button class="btn btn-pri" id="s-btn" type="submit">إنشاء الحساب</button>
-      <div class="or">أو</div>
-      <button class="btn-google" type="button" data-act="googleLogin"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>التسجيل بحساب جوجل</span></button>
+      <button class="btn btn-pri" id="s-btn" type="submit">إنشاء حساب</button>
     </form>
+    </div>
   </div>
 </section>
 
@@ -194,18 +190,16 @@
 
 <!-- ============ REQUEST ============ -->
 <section id="s-request" class="screen">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
   <div class="pad">
     <button class="back" type="button" data-act="showScreen" data-arg="s-home"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button>
-    <h1 style="margin-bottom:4px">انشر طلبك</h1>
-    <p class="mut" style="margin-bottom:16px">اكتب طلبك بالتفصيل عشان الصنايعي يوصلك جاهز</p>
-    <div class="guide">
-      <h3>إيه اللي هيحصل بعد ما تنشر؟</h3>
-      <ul>
-        <li><span class="num">1</span><span>طلبك بيظهر في <b>طلباتي</b> بكل التفاصيل، وتقدر تلغيه في أي وقت.</span></li>
-        <li><span class="num">2</span><span>الصنايعية المعتمدين في نفس التخصص بيشوفوا الطلب.</span></li>
-        <li><span class="num">3</span><span>التواصل بيتم في <b>شات جوه الموقع</b>، ورقمك مش بيظهر لأي صنايعي.</span></li>
-      </ul>
-    </div>
+    <h1 class="page-title">انشر طلبك</h1>
+    <p class="mut page-sub">اكتب تفاصيل الشغل والصنايعية في التخصص هيشوفوا الطلب.</p>
+    <div class="request-grid">
     <form class="card" data-submit="submitRequest" novalidate>
       <div class="field"><label for="q-cat">نوع الشغل</label>
         <select class="inp" id="q-cat">
@@ -214,37 +208,63 @@
           <optgroup label="نجارة"><option>نجارة — أبواب وشبابيك</option><option>نجارة — غرف وأثاث</option><option>نجارة — مطابخ خشبية</option><option>نجارة — تصليح وصيانة</option></optgroup>
         </select>
       </div>
-      <div class="field"><label for="q-area">المكان (العريش)</label><select class="inp" id="q-area"></select></div>
+      <div class="field"><label for="q-area">المكان</label><select class="inp" id="q-area"></select></div>
       <div class="field"><label for="q-details">تفاصيل الشغل</label>
         <textarea class="inp" id="q-details" rows="4" maxlength="1000" placeholder="مثال: السخان بيسرّب مياه ومحتاج حد يشوفه النهاردة"></textarea>
       </div>
-      <button class="btn btn-pri" id="q-btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-post"/></svg>انشر طلبك</button>
+      <button class="btn btn-pri" id="q-btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-post"/></svg>انشر الطلب مجانًا</button>
     </form>
+    <aside class="guide">
+      <h3>إيه اللي هيحصل بعد النشر؟</h3>
+      <ul>
+        <li><span class="dot"></span><span>الصنايعية في التخصص هيشوفوا طلبك</span></li>
+        <li><span class="dot"></span><span>هتكلموا في الشات ورقمك مش ظاهر</span></li>
+        <li><span class="dot"></span><span>السعر المبدئي للاسترشاد بس</span></li>
+        <li><span class="dot"></span><span>الاتفاق والدفع النهائي على الطبيعة</span></li>
+      </ul>
+    </aside>
+    </div>
   </div>
 </section>
 
 <!-- ============ MY REQUESTS ============ -->
 <section id="s-myreq" class="screen">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
   <div class="pad">
-    <h1 style="margin-bottom:4px">طلباتي</h1>
-    <p class="mut" style="margin-bottom:16px">كل الطلبات اللي نشرتها</p>
+    <h1 class="page-title">طلباتي</h1>
+    <p class="mut page-sub">كل الطلبات اللي نشرتها</p>
     <div id="myreq-list"></div>
   </div>
 </section>
 
 <!-- ============ JOBS (craftsman) ============ -->
 <section id="s-jobs" class="screen">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
   <div class="pad">
-    <h1 style="margin-bottom:4px">الطلبات</h1>
-    <p class="mut" id="jobs-sub" style="margin-bottom:16px"></p>
+    <h1 class="page-title">طلبات الشغل في تخصصك</h1>
+    <p class="mut page-sub" id="jobs-sub"></p>
     <div id="jobs-list"></div>
   </div>
 </section>
 
 <!-- ============ ACCOUNT ============ -->
 <section id="s-account" class="screen">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
   <div class="pad">
-    <h1 style="margin-bottom:16px">حسابي</h1>
+    <h1 class="page-title">حسابي</h1>
+    <p class="mut page-sub">بيانات حسابك وإعداداته</p>
     <div id="acc-box"></div>
   </div>
 </section>
@@ -269,7 +289,13 @@
   </div>
 </section>
 
-<section id="s-chats" class="screen"><div class="pad"><h1 style="margin-bottom:4px">المحادثات</h1><p class="mut" style="margin-bottom:16px">كل محادثاتك جوه الموقع</p><div id="chats-list" style="max-width:760px"></div></div></section>
+<section id="s-chats" class="screen">
+  <header class="topbar inner-topbar">
+    <div class="brand-lockup"><img class="brand-ic" src="logo.png" alt="شعار ورشة العريش" width="44" height="44"><div class="brand-txt"><b>ورشة العريش</b><small>خدمات وصيانة</small></div></div>
+    <div class="loc"><span>العريش، شمال سينا</span></div>
+  </header>
+  <div class="searchwrap"><div class="searchbox"><svg class="i nm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن خدمة: كهرباء، سباكة، نجارة" aria-label="ابحث عن خدمة" data-input="homeSearch"></div></div>
+  <div class="pad"><h1 class="page-title">المحادثات</h1><p class="mut page-sub">كل محادثاتك جوه الموقع</p><div id="chats-list"></div></div></section>
 <section id="s-chat" class="screen">
   <div class="chat-head"><button class="back" style="margin:0" type="button" data-act="showScreen" data-arg="s-chats" aria-label="رجوع"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><div style="flex:1;min-width:0"><b id="ch-name"></b><div class="mut" id="ch-sub" style="font-size:12px"></div></div><button class="btn-s ok hidden" id="ch-done" type="button" style="flex:none;padding:12px" data-act="finishJob"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>تم الشغل</button><button class="icon-btn" id="ch-menu" type="button" data-act="chatMenu" aria-label="خيارات المحادثة (إبلاغ / حظر)"><svg class="i nm" aria-hidden="true"><use href="#i-more"/></svg></button></div>
   <div class="chat-msgs" id="ch-msgs"></div>

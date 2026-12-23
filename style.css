@@ -383,3 +383,120 @@ body.in-chat #tabbar{display:none}
   #chats-list{max-width:900px!important}
   .req{padding:20px 24px;border-radius:20px}
 }
+
+/* ===== تنفيذ تصميم Penpot: الشكل والتوزيع ===== */
+body{background:#f9f2e4}
+.phone{background:#f9f2e4;box-shadow:none}
+.topbar{background:transparent;border-bottom:0;padding:24px 20px 8px;align-items:flex-start}
+#s-home .topbar{padding-left:20px}
+.brand-ic{width:52px;height:52px}
+.brand-txt b{font-size:20px}
+.brand-txt small{font-size:12px}
+.loc{justify-content:flex-end;font-size:13px;color:#77574a;padding-top:8px}
+.top-ic{display:none}
+.searchwrap{padding:12px 20px 0;display:flex;justify-content:center}
+.searchbox{width:min(640px,100%);border-radius:999px;border:1px solid #d0ae92;box-shadow:none;padding:0 20px;background:#fffaf0}
+.searchbox input{padding:12px 0;text-align:right}
+.banner{margin:24px 20px 0;background:#ebd7be;border:0;border-radius:32px;box-shadow:none;grid-template-columns:1fr;overflow:hidden}
+.banner-img{order:2;min-height:240px;border-radius:32px}
+.banner-txt{order:1;background:transparent;padding:32px 24px 24px;gap:16px}
+.banner-txt h1{font-size:34px;line-height:1.35;color:#4a3a34}
+.banner-txt p{font-size:15px;line-height:1.9;color:#77574a}
+.cta{border-radius:999px;padding:16px 48px;background:#4a3a34;box-shadow:none}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 20px 0}
+.benefit{background:#fffaf0;border:1px solid #d0ae92;border-radius:20px;padding:20px 12px;text-align:center;font-size:14px;color:#4a3a34}
+.sec{margin:36px 20px 0}
+.sec-h h2{font-size:26px}
+.svc-cards{gap:16px}
+.svc-card{display:flex;flex-direction:column;background:#fffaf0;border:1px solid #d0ae92;border-radius:28px;padding:16px;box-shadow:none}
+.svc-card img{width:100%;height:140px;min-height:0;border-radius:20px;object-fit:cover}
+.svc-body{padding:16px 4px 4px;gap:8px}
+.svc-body b{font-size:20px;color:#4a3a34}
+.svc-body small{font-size:13px;color:#77574a}
+.why-band{margin:36px 20px 0;background:#4a3a34;color:#ebd7be;border-radius:28px;padding:32px 24px}
+.why-band h2{color:#f9f2e4;font-size:26px;margin-bottom:12px}
+.why-band p{line-height:1.9;font-size:15px}
+.sec-steps .step{background:#fffaf0;border:1px solid #d0ae92;border-radius:24px;box-shadow:none;padding:24px}
+.sec-steps .step .n{background:#4a3a34;border-radius:50%}
+.footer{background:#4a3a34;border-radius:32px 32px 0 0;margin-top:44px}
+.page-title{font-size:32px;margin-bottom:8px}
+.page-sub{margin-bottom:24px;font-size:15px}
+.card{background:#fffaf0;border:1px solid #d0ae92;border-radius:28px;box-shadow:none;padding:24px}
+.inp{background:#fffaf0;border:1px solid #d0ae92;border-radius:16px;padding:16px}
+.btn{border-radius:999px;padding:16px}
+.btn-pri{background:#4a3a34;box-shadow:none}
+.btn-google{border-radius:999px;padding:16px;background:#fffaf0;border:1px solid #a8836c;font-size:16px;margin-top:0}
+.or{margin:20px 0}
+.or::before,.or::after{height:1px;background:#d0ae92}
+.tabs{max-width:560px;margin:0 auto 24px;background:#fffaf0;border:1px solid #d0ae92;border-radius:999px;padding:4px}
+.tabs button{border-radius:999px;padding:12px}
+.tabs button.on{background:#4a3a34;color:#f9f2e4;box-shadow:none}
+.auth-card h2{font-size:24px;margin-bottom:20px}
+.auth-note{background:#ebd7be;border-radius:20px;padding:20px;line-height:1.9;margin-top:20px;color:#4a3a34;font-weight:700}
+.auth-switch{display:block;margin:20px auto 0;background:none;border:0;color:#77574a;font-weight:800;cursor:pointer;padding:8px}
+.radio-row label{border-radius:999px;background:#fffaf0}
+.radio-row label:has(input:checked){background:#4a3a34;color:#f9f2e4;border-color:#4a3a34}
+.guide{background:#ebd7be;border:0;border-radius:32px;padding:32px 24px;margin:0}
+.guide h3{font-size:22px;color:#4a3a34;margin-bottom:24px}
+.guide li{font-size:15px;color:#4a3a34;align-items:center;gap:12px;margin-bottom:24px;line-height:1.8}
+.guide .dot{width:20px;height:20px;border-radius:50%;background:#4a3a34;flex:none}
+.request-grid{display:grid;gap:20px}
+.empty{background:#fffaf0;border:1px solid #d0ae92;border-radius:28px;box-shadow:none}
+.req{background:#fffaf0;border:1px solid #d0ae92;border-radius:24px;box-shadow:none}
+#tabbar{max-width:none;background:#fffaf0;border-top:1px solid #d0ae92;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+#tabbar button{border-radius:16px;padding:8px 4px}
+#tabbar button.on{background:#ebd7be;color:#4a3a34}
+#tabbar button[data-t="s-request"] .ic,#tabbar button[data-t="s-jobs"] .ic{background:#4a3a34;border-color:#f9f2e4;box-shadow:none}
+@media (min-width:700px){
+  .topbar{padding:32px 32px 8px}
+  #s-home .topbar{padding-left:32px}
+  .searchwrap{padding:16px 32px 0}
+  .banner{margin:28px 32px 0;grid-template-columns:54% 46%}
+  .banner-txt{padding:48px 40px}
+  .banner-img{min-height:360px}
+  .benefits{grid-template-columns:repeat(4,1fr);margin:20px 32px 0;gap:16px}
+  .sec{margin:40px 32px 0}
+  .why-band{margin:40px 32px 0;padding:36px 40px}
+  .svc-card img{height:160px}
+}
+@media (min-width:900px){
+  .phone{max-width:1200px}
+  .topbar{padding:36px 0 8px}
+  #s-home .topbar{padding:36px 0 8px}
+  .brand-ic{width:60px;height:60px}
+  .brand-txt b{font-size:24px}
+  .searchwrap{padding:20px 0 0}
+  .banner{margin:32px 0 0;grid-template-columns:56% 44%;min-height:400px}
+  .banner-txt{padding:56px 48px;justify-content:center}
+  .banner-txt h1{font-size:48px}
+  .banner-txt p{font-size:17px;max-width:520px}
+  .banner-img{min-height:400px;height:100%}
+  .benefits{margin:20px 0 0}
+  .benefit{padding:24px 12px;font-size:15px;border-radius:24px}
+  .sec{margin:44px 0 0}
+  .svc-cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc-card{padding:20px}
+  .svc-card img{height:172px}
+  .why-band{margin:44px 0 0}
+  .pad{padding:36px 0 120px}
+  #s-auth .pad{max-width:1200px}
+  .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .auth-grid .card.hidden{display:block!important}
+  .request-grid{grid-template-columns:1fr 360px;gap:24px;align-items:start}
+  #s-request .pad{max-width:1200px}
+  #s-myreq .pad,#s-jobs .pad,#s-account .pad,#s-chats .pad{max-width:1200px}
+  .footer{margin-top:52px;padding:44px 40px 120px}
+  #bell{left:24px;top:24px}
+}
+
+.loc{padding-left:52px}
+@media (max-width:699px){
+  .topbar{gap:4px;padding:20px 16px 4px}
+  .brand-ic{width:44px;height:44px}
+  .brand-txt b{font-size:17px}
+  .loc{font-size:11px;padding-left:0;padding-top:4px}
+  .searchwrap{padding:12px 16px 0}
+  .banner{margin:20px 16px 0}
+  .benefits{margin:16px 16px 0}
+  .sec,.why-band{margin-right:16px;margin-left:16px}
+}

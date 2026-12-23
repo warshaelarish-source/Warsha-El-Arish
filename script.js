@@ -935,6 +935,14 @@ const ACT_ARGS = {
 /* بحث الرئيسية: فلترة محلية فقط لخدمات كهرباء/سباكة/نجارة، من غير أي طلب شبكة */
 const normSearch = t => String(t || "").replace(/[\u064b-\u0652]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
 function homeSearch(el){
+  /* إضافة لتنفيذ تصميم Penpot: البحث موجود في كل الشاشات، فنزامن قيمته
+     ونرجع للرئيسية عشان نتيجة الفلترة تبان، من غير تغيير منطق الفلترة نفسه */
+  document.querySelectorAll('[data-input="homeSearch"]').forEach(i => { if(i !== el) i.value = el.value; });
+  if(current !== "s-home"){
+    showScreen("s-home");
+    const main = $("home-search");
+    if(main){ main.focus(); main.setSelectionRange(main.value.length, main.value.length); }
+  }
   const q = normSearch(el.value);
   let shown = 0;
   document.querySelectorAll("[data-search]").forEach(c => {
