@@ -561,6 +561,13 @@ async function fpReset(){
 let myReqs = [];
 const DAY = 864e5;
 const jobVisible = j => !j.held && !(j.expires_at && new Date(j.expires_at) < new Date());
+async function notDoneJob(){
+  if(!confirm("الشغل ماتمش مع " + cur.other_name + "؟ الطلب هيتنشر تاني.")) return;
+  const { error } = await sb.rpc("release_request", { p_request_id: cur.req_id });
+  if(error) return toast("ماقدرناش نحدّث الطلب، جرب تاني");
+  toast("الطلب رجع ظاهر للصنايعية");
+  showScreen("s-chats");
+}
 const reqExpired = r => r.status === "open" && !r.held && r.expires_at && new Date(r.expires_at) < new Date();
 function reqBadge(r){
   if(r.status === "open"){
@@ -571,7 +578,7 @@ function reqBadge(r){
 }
 function reqNote(r){
   if(r.status !== "open") return "";
-  if(r.held) return `<div class="holdbox">${I("clock")}صنايعي بدأ يتواصل معاك، والطلب معلّق لحد ما تقرر. الشغل خلص؟<div class="acts"><button class="btn-s ok" type="button" data-id="${esc(r.id)}" data-act="holdDone">${I("check")}تم الشغل</button><button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="holdNotDone">لسه ماخلصش</button></div></div>`;
+  if(r.held) return `<div class="holdbox">${I("clock")}صنايعي بدأ يتواصل معاك، والطلب معلّق لحد ما تقرر. الشغل خلص؟<div class="acts"><button class="btn-s ok" type="button" data-id="${esc(r.id)}" data-act="holdDone">${I("check")}تم الشغل</button><button class="btn-s g" type="button" data-id="${esc(r.id)}" data-act="holdNotDone">لم يتم الشغل</button></div></div>`;
   if(reqExpired(r)) return `<div class="holdbox">${I("clock")}الطلب عدّى أسبوعين وبطّل يظهر للصنايعية.<div class="acts"><button class="btn-s ok" type="button" data-id="${esc(r.id)}" data-act="renewRequest">جدّد الطلب</button></div></div>`;
   if(r.expires_at){ const d = Math.max(1, Math.ceil((new Date(r.expires_at) - Date.now()) / DAY)); return `<div class="meta">${I("clock")}بيفضل ظاهر للصنايعية ${d} يوم كمان</div>`; }
   return "";
@@ -711,6 +718,7 @@ function paintChatBar(){
   const c = cur; if(!c) return;
   const open = c.req_status === "open", bl = c.blocked || null;
   $("ch-done").classList.toggle("hidden", !(open && !isCraft() && !bl));
+  $("ch-notdone").classList.toggle("hidden", !(open && !isCraft() && !bl));
   $("ch-comp").classList.toggle("hidden", !(open && !bl));
   $("ch-closed").classList.toggle("hidden", open || !!bl);
   $("ch-closed").textContent = c.req_status === "cancelled" ? "الطلب اتلغى" : "الطلب خلص — المحادثة للقراءة فقط";
