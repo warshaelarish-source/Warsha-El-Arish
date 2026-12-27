@@ -282,8 +282,8 @@ async function fetchMyRequests(){
   if(r.error) return null;
   const ids = r.data.map(x => x.id), counts = {}, crafts = {};
   if(ids.length){
-    const c = await sb.from("contacts").select("request_id,craftsman_id").in("request_id", ids);
-    (c.data || []).forEach(x => { counts[x.request_id] = (counts[x.request_id] || 0) + 1; (crafts[x.request_id] = crafts[x.request_id] || []).push(x.craftsman_id); });
+    const c = await sb.from("contacts").select("request_id,craftsman_id,released_at").in("request_id", ids);
+    (c.data || []).forEach(x => { counts[x.request_id] = (counts[x.request_id] || 0) + 1; if(!x.released_at) (crafts[x.request_id] = crafts[x.request_id] || []).push(x.craftsman_id); });
   }
   const rv = await sb.from("reviews").select("request_id,rating").eq("customer_id", me.id), rm = {};
   (rv.data || []).forEach(v => rm[v.request_id] = v.rating);
@@ -328,12 +328,13 @@ async function loadJobs(){
   box.innerHTML = '<p class="mut" style="text-align:center">جاري التحميل...</p>';
   let [r, c] = await Promise.all([
     sb.from("requests").select("id,work_type,area,details,created_at,held,expires_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false }),
-    sb.from("contacts").select("request_id").eq("craftsman_id", me.id)
+    sb.from("contacts").select("request_id,released_at").eq("craftsman_id", me.id)
   ]);
   if(r.error) r = await sb.from("requests").select("id,work_type,area,details,created_at").eq("status","open").eq("category", profile.category).order("created_at", { ascending:false });
   if(r.error) return box.innerHTML = '<div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></div><p>مقدرناش نحمّل الطلبات، حدّث الصفحة</p></div>';
-  contacted = new Set((c.data || []).map(x => x.request_id));
-  jobs = r.data;
+  contacted = new Set((c.data || []).filter(x => !x.released_at).map(x => x.request_id));
+  const gone = new Set((c.data || []).filter(x => x.released_at).map(x => x.request_id));
+  jobs = r.data.filter(x => !gone.has(x.id));
   renderJobs();
 }
 function renderJobs(){
@@ -721,7 +722,7 @@ function paintChatBar(){
   $("ch-notdone").classList.toggle("hidden", !(open && !isCraft() && !bl));
   $("ch-comp").classList.toggle("hidden", !(open && !bl));
   $("ch-closed").classList.toggle("hidden", open || !!bl);
-  $("ch-closed").textContent = c.req_status === "cancelled" ? "الطلب اتلغى" : "الطلب خلص — المحادثة للقراءة فقط";
+  $("ch-closed").textContent = c.req_status === "cancelled" ? "الطلب اتلغى" : c.req_status === "released" ? "الشغل ماتمش — المحادثة اتقفلت" : "الطلب خلص — المحادثة للقراءة فقط";
   $("ch-blocked").classList.toggle("hidden", !bl);
   $("ch-unblock").classList.toggle("hidden", bl !== "me");
   $("ch-blocked-t").textContent = bl === "me" ? "حظرت المستخدم ده، ومش هتقدر تتبادل معاه رسايل." : "المحادثة دي متوقفة.";
